@@ -8,7 +8,9 @@ import {SubmitButton} from "../../components/submit-button/submit-button";
 import {firstValueFrom} from "rxjs";
 import {NotificationService} from "../../components/notifications/NotificationService";
 import {OkStatusMessage} from "../../../model/OkStatusMessage";
-import {TranslatePipe} from "@ngx-translate/core";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
+import {ForgotPassword} from "../forgot-password/forgot-password";
+import {DialogService} from "../../components/dialogs/DialogService";
 
 @Component({
   selector: 'app-login',
@@ -21,7 +23,9 @@ export class LoginComponent implements OnInit {
     private http: HttpClient,
     private userService: UserService,
     private router: Router,
-    private notification: NotificationService
+    private notification: NotificationService,
+    private dialog: DialogService,
+    private translate: TranslateService
   ) { }
 
   @ViewChild('loginForm') private loginForm!: NgForm;
@@ -50,5 +54,10 @@ export class LoginComponent implements OnInit {
         }
       }
     )
+  }
+
+  openForgotPassword(event: MouseEvent): void {
+    event.preventDefault();
+    this.dialog.openComponent(ForgotPassword, { title: this.translate.instant('forgot-password.title') });
   }
 }

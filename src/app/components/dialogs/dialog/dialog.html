@@ -1,0 +1,18 @@
+@if (open) {
+  <div class="dialog-backdrop" (mousedown)="onBackdropMouseDown($event)">
+    <div
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      (mousedown)="$event.stopPropagation()"
+      [style.--dialog-dx.px]="dx"
+      [style.--dialog-dy.px]="dy"
+    >
+      <div class="dialog-title-bar" (pointerdown)="onTitleBarPointerDown($event)">
+        <div class="title">{{ title }}</div>
+        <button type="button" class="dialog-close" (click)="close()">×</button>
+      </div>
+      <ng-content/>
+    </div>
+  </div>
+}

@@ -31,6 +31,10 @@
     "title": "Prijava",
     "button": "Prijavi"
   },
+  "forgot-password": {
+    "title": "Zaboravljena lozinka",
+    "button": "Resetirajte lozinku"
+  },
   "register": {
     "hello": "Dobrodošli",
     "button": "Registriraj se",
@@ -65,7 +69,6 @@
   },
   "contact": {
     "success-message": "Hvala za poruku! Javit ću se uskoro.",
-    "error-message": "Ups, dogodila je se greška. Pokušajte ponovno kasnije.",
     "contact-me": "Kontakt",
     "prompt": "Slobodno se javite!",
     "name-label": "Tko pita",

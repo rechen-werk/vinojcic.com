@@ -5,11 +5,12 @@ import {FooterComponent} from "./footer/footer.component";
 import {Notification} from "./components/notifications/notification/notification";
 import {TranslateService} from "@ngx-translate/core";
 import {UserService} from "../services/auth-service/user.service";
+import {DialogHost} from "./components/dialogs/dialog-host";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [HeaderComponent, RouterOutlet, FooterComponent, Notification],
+  imports: [HeaderComponent, RouterOutlet, FooterComponent, Notification, DialogHost],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

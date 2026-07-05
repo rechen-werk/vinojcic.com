@@ -28,7 +28,7 @@ export class ContactComponent {
       await firstValueFrom(this.http.post(`${environment.API_BASE_URL}/contact`, this.contactForm.value));
       this.notification.success(this.translate.instant('contact.success-message'));
     } catch (err: any) {
-      this.notification.error(this.translate.instant('contact.error-message'));
+      this.notification.error(this.translate.instant(err.error.message));
     }
   };
 }

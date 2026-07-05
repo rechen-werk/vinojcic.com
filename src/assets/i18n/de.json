@@ -31,6 +31,10 @@
     "title": "Login",
     "button": "Log in"
   },
+  "forgot-password": {
+    "title": "Passwort vergessen",
+    "button": "Passwort zurücksetzen"
+  },
   "register": {
     "hello": "Hallo",
     "button": "Registrieren",
@@ -64,7 +68,6 @@
   },
   "contact": {
     "success-message": "Danke für deine Nachricht! Ich melde mich in kürze.",
-    "error-message": "Ups, etwas ist schief gelaufen. Versuche es später erneut.",
     "contact-me": "Kontakt",
     "prompt": "Melde dich gerne!",
     "name-label": "Wer fragt",

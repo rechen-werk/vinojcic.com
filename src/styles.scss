@@ -46,6 +46,13 @@ $xl-screen: 1200px;
   }
   .link {
     color: theme($link-color, $theme);
+    cursor: pointer;
+  }
+  .small {
+    font-size: small;
+  }
+  .tiny {
+    font-size: smaller;
   }
 
   .center-vertical {
@@ -176,17 +183,21 @@ $xl-screen: 1200px;
   h1 {
     text-transform: uppercase;
     font-size: 48px;
+    margin: 16px 0;
   }
   h2 {
     text-align: center;
     font-size: 38px;
+    margin: 8px 0;
   }
   h3 {
     text-align: center;
     font-size: 24px;
+    margin: 4px 0;
   }
   h4 {
     font-size: 18px;
+    margin: 4px 0;
   }
 
   select {

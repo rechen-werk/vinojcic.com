@@ -6,5 +6,6 @@
     <label for="password">{{ 'base.password' | translate }}: </label>
     <input type="password" id="password" name="password" placeholder="{{ 'base.password' | translate }}" ngModel required>
     <submit-button text="{{ 'login.button' | translate }}" [action]="loginAction"/>
+    <span class="tiny link" (click)="openForgotPassword($event)">{{ 'forgot-password.title' | translate }}</span>
   </form>
 </div>
