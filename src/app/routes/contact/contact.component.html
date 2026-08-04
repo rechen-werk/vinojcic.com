@@ -10,7 +10,7 @@
     <input type="text" id="subject" name="subject" placeholder="{{ 'contact.subject' | translate }}" ngModel>
     <label for="message">{{ 'contact.message-label' | translate }}:</label>
     <textarea id="message" name="message" placeholder="{{ 'contact.message' | translate }}" ngModel required></textarea>
-    <submit-button text="{{ 'contact.button' | translate }}" [action]="sendAction"/>
+    <submit-button [disabled]=true text="{{ 'contact.button' | translate }}" [action]="sendAction"/>
   </form>
   <p>{{ 'contact.alternative-method-text' | translate }} <a href="mailto:adrian.vinojcic@gmail.com">adrian.vinojcic&#64;gmail.com</a>.</p>
 </div>

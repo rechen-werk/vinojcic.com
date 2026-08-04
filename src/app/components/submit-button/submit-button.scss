@@ -28,4 +28,8 @@ button {
   &:hover {
     opacity: 0.9;
   }
+  &:disabled {
+    cursor: not-allowed;
+    background-color: #3f3f3f;
+  }
 }

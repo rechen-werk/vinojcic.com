@@ -24,11 +24,11 @@ export class ContactComponent {
   ) {}
 
   sendAction = async (): Promise<void> => {
-    try {
-      await firstValueFrom(this.http.post(`${environment.API_BASE_URL}/contact`, this.contactForm.value));
-      this.notification.success(this.translate.instant('contact.success-message'));
-    } catch (err: any) {
-      this.notification.error(this.translate.instant(err.error.message));
-    }
+    //try {
+    //  await firstValueFrom(this.http.post(`${environment.API_BASE_URL}/contact`, this.contactForm.value));
+    //  this.notification.success(this.translate.instant('contact.success-message'));
+    //} catch (err: any) {
+    //  this.notification.error(this.translate.instant(err.error.message));
+    //}
   };
 }

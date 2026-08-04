@@ -10,6 +10,7 @@ export class SubmitButton {
   inProgress = false;
   @Input({required: true}) text!: string;
   @Input({required: true}) action!: () => Promise<void>;
+  @Input() disabled = false;
 
   async run() {
     if (this.inProgress) return;

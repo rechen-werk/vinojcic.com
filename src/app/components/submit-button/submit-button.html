@@ -3,5 +3,5 @@
     <div class="spinner"></div>
   </div>
 } @else {
-  <button (click)="run()">{{text}}</button>
+  <button [disabled]=disabled (click)="run()">{{text}}</button>
 }
