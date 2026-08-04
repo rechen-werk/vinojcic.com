@@ -6,7 +6,10 @@
     "language": "Language",
     "image-alt-profile": "Profile Picture",
     "email": "E-Mail",
-    "name": "Name"
+    "name": "Name",
+    "invalid-url": "Invalid URL.",
+    "passwords-no-match": "Passwords do not match.",
+    "repeat-password": "Repeat Password"
   },
   "header": {
     "home": "Home",
@@ -37,8 +40,11 @@
   },
   "register": {
     "hello": "Hello",
-    "button": "Sign up",
-    "repeat-password": "Repeat Password"
+    "button": "Sign up"
+  },
+  "reset-password": {
+    "text": "The password can be set here.",
+    "button": "Reset password"
   },
   "dashboard": {
     "no-apps-message": "Contact me to be unlocked for applications."
@@ -53,7 +59,6 @@
     "create-role": "Create Role"
   },
   "settings": {
-    "passwords-no-match": "Passwords do not match.",
     "change-picture": "Change profile picture",
     "theme": "Theme",
     "light": "Light",

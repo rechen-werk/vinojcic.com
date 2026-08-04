@@ -6,7 +6,10 @@
     "language": "Jezik",
     "image-alt-profile": "Profilna slika",
     "email": "E-Mail",
-    "name": "Ime"
+    "name": "Ime",
+    "invalid-url": "Nevažeća URL.",
+    "passwords-no-match": "Lozinke nisu skladne.",
+    "repeat-password": "Ponovi lozinku"
   },
   "header": {
     "home": "Početna",
@@ -37,8 +40,11 @@
   },
   "register": {
     "hello": "Dobrodošli",
-    "button": "Registriraj se",
-    "repeat-password": "Ponovi lozinku"
+    "button": "Registriraj se"
+  },
+  "reset-password": {
+    "text": "Lozinka ovde more biti resetirana.",
+    "button": "Resetirajte lozinku"
   },
   "dashboard": {
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
@@ -54,7 +60,6 @@
     "create-role": "Stvori ulogu"
   },
   "settings": {
-    "passwords-no-match": "Lozinke nisu skladne.",
     "change-picture": "Prominite profilnu sliku",
     "theme": "Šema boja",
     "light": "Svjetlo",

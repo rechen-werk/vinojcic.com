@@ -2,9 +2,11 @@ import { Injectable } from "@angular/core";
 import {HttpClient} from "@angular/common/http";
 import {environment} from "../../environments/environment";
 import {User} from "../../model/User";
-import {BehaviorSubject, catchError, firstValueFrom, of} from "rxjs";
+import {BehaviorSubject, catchError, firstValueFrom, of, tap} from "rxjs";
 import {NotificationService} from "../../app/components/notifications/NotificationService";
 import {OkStatusMessage} from "../../model/OkStatusMessage";
+import {TranslateService} from "@ngx-translate/core";
+import {Language} from "../../model/Language";
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -18,12 +20,24 @@ export class UserService {
   private imageLoaded = false;
   private imageLoading = false;
 
+  private readonly loggedOutLanguageSubject = new BehaviorSubject<Language>("EN");
+  readonly loggedOutLanguage$ = this.loggedOutLanguageSubject.asObservable();
+
   constructor(
     private http: HttpClient,
-    private notification: NotificationService
+    private notification: NotificationService,
+    private translate: TranslateService
   ) {
+    this.loggedOutLanguageSubject.next((localStorage.getItem('lang') ?? this.translate.getBrowserLang() ?? 'EN').toUpperCase() as Language);
     this.fetchUser();
     this.fetchImage();
+  }
+
+  setLang(language: string) {
+    const lang = language.toLowerCase();
+    this.translate.use(lang || 'en');
+    this.loggedOutLanguageSubject.next(language as Language);
+    localStorage.setItem('lang', lang);
   }
 
   logout() {
@@ -38,6 +52,7 @@ export class UserService {
           this.clearCachedImage();
         }
       });
+    this.setLang(this.loggedOutLanguageSubject.getValue());
   }
 
   fetchUser() {
@@ -98,8 +113,13 @@ export class UserService {
     return this.http.get<boolean>(`${environment.API_BASE_URL}/auth/hi`, { withCredentials: true });
   }
 
-  checkInviteUUID(uuid: string) {
-    return this.http.get<boolean>(`${environment.API_BASE_URL}/auth/check/${uuid}`, { withCredentials: true });
+  checkUUID(uuid: string, purpose: string) {
+    return this.http.get<boolean>(`${environment.API_BASE_URL}/auth/check/${purpose}/${uuid}`, { withCredentials: true })
+      .pipe(
+        tap(valid => {
+          if (!valid)
+            this.notification.error(this.translate.instant('base.invalid-url'));
+        }));
   }
 
   async updateUserSettings(user: User, updateImage: boolean, image: File | undefined) {

@@ -24,17 +24,16 @@ import {Language} from "../../model/Language";
 export class HeaderComponent {
   isUserMenuOpen = false;
   currentUser: User | null = null;
-  loggedOutLanguage: Language;
+  loggedOutLanguage: Language = "EN";
 
   constructor(
     private router: Router,
-    protected userService: UserService,
-    private readonly translate: TranslateService
+    protected userService: UserService
   ) {
     if (window.self === window.top) {
       this.userService.user$.subscribe(cu => this.currentUser = cu);
+      this.userService.loggedOutLanguage$.subscribe(l => this.loggedOutLanguage = l);
     }
-    this.loggedOutLanguage = (localStorage.getItem('lang') ?? this.translate.getBrowserLang() ?? 'EN').toUpperCase() as Language;
   }
 
   async clickOnLogo() {
@@ -51,7 +50,6 @@ export class HeaderComponent {
 
   async onLogout() {
     this.userService.logout();
-    this.setLanguage(this.loggedOutLanguage)
     await this.router.navigateByUrl("/");
   }
 
@@ -62,12 +60,8 @@ export class HeaderComponent {
 
   setLanguage(language: string): void {
     if (!language) return;
-    console.log(language);
     this.closeUserMenu();
-    const lang = language.toLowerCase()
-    this.translate.use(lang);
-    this.loggedOutLanguage = language as Language;
-    localStorage.setItem('lang', lang);
+    this.userService.setLang(language);
   }
 
 }

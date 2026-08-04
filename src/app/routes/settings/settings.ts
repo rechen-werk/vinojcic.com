@@ -72,7 +72,7 @@ export class Settings {
 
   changePasswordAction = async () => {
     if (this.password.newPassword !== this.password.confirmPassword) {
-      this.notification.info(this.translate.instant('settings.passwords-no-match'));
+      this.notification.info(this.translate.instant('base.passwords-no-match'));
       return;
     }
     await this.userService.updatePassword(this.password.currentPassword, this.password.newPassword)

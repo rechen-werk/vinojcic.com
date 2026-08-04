@@ -11,6 +11,7 @@ import {RegisteredGuard} from "../services/guards/RegisteredGuard";
 import {AdminPanel} from "./routes/dashboard/admin-panel/admin-panel";
 import {UUIDGuard} from "../services/guards/UUIDGuard";
 import {Settings} from "./routes/settings/settings";
+import {ResetPassword} from "./routes/reset-password/reset-password";
 
 export const routes: Routes = [
   {path: 'contact', component: ContactComponent},
@@ -19,6 +20,7 @@ export const routes: Routes = [
   {path: 'dashboard', component: DashboardComponent, canActivate: mapToCanActivate([RegisteredGuard])},
 
   {path: 'register/:uuid', component: RegisterComponent, canActivate: mapToCanActivate([UUIDGuard])},
+  {path: 'reset-password/:uuid', component: ResetPassword, canActivate: mapToCanActivate([UUIDGuard])},
   {path: 'settings', component: Settings, canActivate: mapToCanActivate([RegisteredGuard])},
 
   // Apps

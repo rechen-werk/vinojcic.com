@@ -6,7 +6,10 @@
     "language": "Sprache",
     "image-alt-profile": "Profilbild",
     "email": "E-Mail",
-    "name": "Name"
+    "name": "Name",
+    "invalid-url": "Ungültige URL.",
+    "passwords-no-match": "Passwörter stimmen nicht überein.",
+    "repeat-password": "Passwort wiederholen"
   },
   "header": {
     "home": "Startseite",
@@ -37,8 +40,11 @@
   },
   "register": {
     "hello": "Hallo",
-    "button": "Registrieren",
-    "repeat-password": "Passwort wiederholen"
+    "button": "Registrieren"
+  },
+  "reset-password": {
+    "text": "Hier kann das Passwort neu vergeben werden.",
+    "button": "Passwort zurücksetzen"
   },
   "dashboard": {
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
@@ -53,7 +59,6 @@
     "create-role": "Rolle erstellen"
   },
   "settings": {
-    "passwords-no-match": "Passwörter stimmen nicht überein.",
     "change-picture": "Profilbild ändern",
     "theme": "Farbschema",
     "light": "Hell",

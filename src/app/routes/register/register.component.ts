@@ -8,7 +8,7 @@ import {SubmitButton} from "../../components/submit-button/submit-button";
 import {firstValueFrom} from "rxjs";
 import {NotificationService} from "../../components/notifications/NotificationService";
 import {OkStatusMessage} from "../../../model/OkStatusMessage";
-import {TranslatePipe} from "@ngx-translate/core";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-register',
@@ -22,7 +22,8 @@ export class RegisterComponent {
     private readonly http: HttpClient,
     private readonly route: ActivatedRoute,
     private readonly userService: UserService,
-    private readonly notification: NotificationService
+    private readonly notification: NotificationService,
+    private readonly translate: TranslateService
     ) {
     this.uuid = this.route.snapshot.paramMap.get('uuid');
     this.getInvitation();
@@ -45,7 +46,7 @@ export class RegisterComponent {
 
   registerAction = async (): Promise<void> => {
     if (this.registerForm.value.password !== this.registerForm.value.confirmPassword) {
-      this.notification.warning('Passwörter stimmen nicht überein')
+      this.notification.warning(this.translate.instant('base.passwords-no-match'))
       return;
     }
     try {

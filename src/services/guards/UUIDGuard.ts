@@ -12,8 +12,9 @@ export class UUIDGuard implements CanActivate {
   ) {}
 
   canActivate(route: ActivatedRouteSnapshot): Observable<boolean> {
+    const purpose = route.url[0].path;
     const uuid = route.params['uuid'];
-    return this.auth.checkInviteUUID(uuid).pipe(
+    return this.auth.checkUUID(uuid, purpose).pipe(
       map(valid => {
         if (!valid)
           this.router.navigate(['']);
