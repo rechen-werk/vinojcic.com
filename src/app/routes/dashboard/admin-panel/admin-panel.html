@@ -1,10 +1,23 @@
-<app-developer-todos/>
+<app-agent-access (backlogChanged)="developerTodos.ngOnInit()" />
+<app-developer-todos #developerTodos />
 <div class="panel users-panel">
   <h2>{{ 'admin-panel.users' | translate }}</h2>
   <form class="invite-form" #inviteForm="ngForm">
-    <input type="text" id="name" name="name" placeholder="{{ 'admin-panel.mustermann' | translate }}" ngModel required>
-    <input type="email" id="invite-email" name="email" placeholder="{{ 'admin-panel.mustermail' | translate }}" ngModel required>
-    <submit-button text="{{ 'admin-panel.invite' | translate }}" [action]="inviteUserAction"/>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="{{ 'admin-panel.mustermann' | translate }}"
+      ngModel
+      required />
+    <input
+      type="email"
+      id="invite-email"
+      name="email"
+      placeholder="{{ 'admin-panel.mustermail' | translate }}"
+      ngModel
+      required />
+    <submit-button text="{{ 'admin-panel.invite' | translate }}" [action]="inviteUserAction" />
   </form>
   @if (invitedUsers.length > 0) {
     <div class="list invite-list">
@@ -18,37 +31,40 @@
       }
     </div>
   }
-    <div class="list">
-      @for (user of users; track user.username) {
-        <details class="user-card" (dragover)="allowDrop($event)" (drop)="dropRole($event, user.username)">
-          <summary class="user-card-summary">
-            <div class="user-info">
-              <h3>{{ user.name }}</h3>
-              <span>{{ user.username }}</span>
-            </div>
-            <button
-              class="danger-btn"
-              (click)="deleteUser($event, user.username)">
-              {{ 'base.delete' | translate }}
-            </button>
-          </summary>
-          <div class="roles">
-            @for (role of user.roles; track role) {
-              <div class="role-chip">
-                <span>{{ role }}</span>
-                <button class="close-btn" (click)="removeRoleFromUser(user.username, role)">✕</button>
-              </div>
-            }
+  <div class="list">
+    @for (user of users; track user.username) {
+      <details class="user-card" (dragover)="allowDrop($event)" (drop)="dropRole($event, user.username)">
+        <summary class="user-card-summary">
+          <div class="user-info">
+            <h3>{{ user.name }}</h3>
+            <span>{{ user.username }}</span>
           </div>
-        </details>
-      }
-    </div>
+          <button class="danger-btn" (click)="deleteUser($event, user.username)">
+            {{ 'base.delete' | translate }}
+          </button>
+        </summary>
+        <div class="roles">
+          @for (role of user.roles; track role) {
+            <div class="role-chip">
+              <span>{{ role }}</span>
+              <button class="close-btn" (click)="removeRoleFromUser(user.username, role)">✕</button>
+            </div>
+          }
+        </div>
+      </details>
+    }
+  </div>
 </div>
 <div class="panel roles-panel">
   <h2>{{ 'admin-panel.roles' | translate }}</h2>
   <form class="create-role-form">
-    <input type="text" [(ngModel)]="newRoleName" name="newRole" placeholder="{{ 'admin-panel.new-role-name' | translate }}" required>
-    <submit-button text="{{ 'admin-panel.create-role' | translate }}" [action]="createRoleAction"/>
+    <input
+      type="text"
+      [(ngModel)]="newRoleName"
+      name="newRole"
+      placeholder="{{ 'admin-panel.new-role-name' | translate }}"
+      required />
+    <submit-button text="{{ 'admin-panel.create-role' | translate }}" [action]="createRoleAction" />
   </form>
   <div class="list">
     @for (role of roles; track role) {

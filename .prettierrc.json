@@ -1,0 +1,15 @@
+{
+  "singleQuote": true,
+  "printWidth": 120,
+  "tabWidth": 2,
+  "bracketSameLine": true,
+  "singleAttributePerLine": false,
+  "overrides": [
+    {
+      "files": "src/**/*.html",
+      "options": {
+        "parser": "angular"
+      }
+    }
+  ]
+}

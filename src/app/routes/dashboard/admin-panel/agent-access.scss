@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+section {
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+article {
+  border-top: 1px solid currentColor;
+  padding: 1rem 0;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+button {
+  font-size: 1rem;
+  margin: 0.25rem;
+}
+output {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+  padding: 1rem;
+}

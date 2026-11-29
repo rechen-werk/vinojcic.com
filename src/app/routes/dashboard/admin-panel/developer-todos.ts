@@ -1,8 +1,10 @@
-import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {HttpClient} from '@angular/common/http';
-import {firstValueFrom} from 'rxjs';
-import {environment} from '../../../../environments/environment';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+import { SubmitButton } from '../../../components/submit-button/submit-button';
+import { NotificationService } from '../../../components/notifications/NotificationService';
 
 interface DeveloperTodo {
   id: number;
@@ -13,10 +15,10 @@ interface DeveloperTodo {
 
 @Component({
   selector: 'app-developer-todos',
-  imports: [FormsModule],
+  imports: [FormsModule, SubmitButton],
   templateUrl: './developer-todos.html',
   styleUrl: './developer-todos.scss',
-  changeDetection: ChangeDetectionStrategy.Eager
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DeveloperTodos implements OnInit {
   todos: DeveloperTodo[] = [];
@@ -26,16 +28,18 @@ export class DeveloperTodos implements OnInit {
   completed = false;
   loading = true;
   saving = false;
-  error = '';
   private readonly url = `${environment.API_BASE_URL}/admin/developer-todos`;
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    private readonly notification: NotificationService,
+  ) {}
 
   async ngOnInit() {
     try {
-      this.todos = await firstValueFrom(this.http.get<DeveloperTodo[]>(this.url, {withCredentials: true}));
+      this.todos = await firstValueFrom(this.http.get<DeveloperTodo[]>(this.url, { withCredentials: true }));
     } catch {
-      this.error = 'Die Developer-Todos konnten nicht geladen werden.';
+      this.notification.error('Die Developer-Todos konnten nicht geladen werden.');
     } finally {
       this.loading = false;
     }
@@ -55,37 +59,43 @@ export class DeveloperTodos implements OnInit {
     this.completed = false;
   }
 
-  async save() {
+  save = async () => {
     if (this.saving || this.loading || !this.title.trim()) return;
     this.saving = true;
-    this.error = '';
-    const input = {title: this.title.trim(), description: this.description, completed: this.completed};
+    const input = { title: this.title.trim(), description: this.description, completed: this.completed };
     try {
-      const saved = await firstValueFrom(this.editingId === null
-        ? this.http.post<DeveloperTodo>(this.url, input, {withCredentials: true})
-        : this.http.put<DeveloperTodo>(`${this.url}/${this.editingId}`, input, {withCredentials: true}));
-      this.todos = this.editingId === null
-        ? [...this.todos, saved]
-        : this.todos.map(todo => todo.id === saved.id ? saved : todo);
+      const saved = await firstValueFrom(
+        this.editingId === null
+          ? this.http.post<DeveloperTodo>(this.url, input, { withCredentials: true })
+          : this.http.put<DeveloperTodo>(`${this.url}/${this.editingId}`, input, { withCredentials: true }),
+      );
+      this.todos =
+        this.editingId === null
+          ? [...this.todos, saved]
+          : this.todos.map((todo) => (todo.id === saved.id ? saved : todo));
       this.reset();
     } catch {
-      this.error = 'Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten.';
+      this.notification.error('Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten.');
     } finally {
       this.saving = false;
     }
-  }
+  };
 
   async toggle(todo: DeveloperTodo) {
     if (this.saving) return;
     this.saving = true;
-    this.error = '';
     try {
-      const saved = await firstValueFrom(this.http.put<DeveloperTodo>(
-        `${this.url}/${todo.id}`, {...todo, completed: !todo.completed}, {withCredentials: true}));
-      this.todos = this.todos.map(item => item.id === saved.id ? saved : item);
+      const saved = await firstValueFrom(
+        this.http.put<DeveloperTodo>(
+          `${this.url}/${todo.id}`,
+          { ...todo, completed: !todo.completed },
+          { withCredentials: true },
+        ),
+      );
+      this.todos = this.todos.map((item) => (item.id === saved.id ? saved : item));
       if (this.editingId === saved.id) this.completed = saved.completed;
     } catch {
-      this.error = 'Der Status konnte nicht gespeichert werden.';
+      this.notification.error('Der Status konnte nicht gespeichert werden.');
     } finally {
       this.saving = false;
     }

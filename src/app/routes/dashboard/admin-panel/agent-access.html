@@ -1,0 +1,51 @@
+<section aria-labelledby="agent-access-title">
+  <h2 id="agent-access-title">KI-Agenten: Backlog-Zugang</h2>
+  <p>Nur Backlog lesen, offene Todos anlegen und Änderungen vorschlagen. Änderungen benötigen Admin-Freigabe.</p>
+  <form #form="ngForm" (ngSubmit)="issue()">
+    <label for="agent-name">Agentenname</label>
+    <input id="agent-name" name="agentName" [(ngModel)]="name" required maxlength="100" [disabled]="busy" />
+    <label for="agent-days">Gültigkeit in Tagen (1–90)</label>
+    <input id="agent-days" name="days" type="number" [(ngModel)]="days" min="1" max="90" required [disabled]="busy" />
+    <submit-button text="Token erstellen" [action]="issue" [disabled]="busy || form.invalid || !name.trim()" />
+  </form>
+  @if (token) {
+    <p role="status">Token wird nur jetzt angezeigt. Sicher speichern, nicht in Chat, Logs oder Git ablegen.</p>
+    <output aria-label="Neues Agenten-Token">{{ token }}</output>
+    <button type="button" (click)="token = ''">Token ausblenden</button>
+  }
+  <h3>Zugänge</h3>
+  @for (agent of credentials; track agent.id) {
+    <article>
+      <strong>{{ agent.name }}</strong> – gültig bis {{ agent.expires_at }}
+      @if (agent.revoked) {
+        <span>Widerrufen</span>
+      } @else {
+        <button type="button" [disabled]="busy" (click)="revoke(agent)">Widerrufen</button>
+      }
+    </article>
+  }
+  <h3>Änderungsvorschläge</h3>
+  <button type="button" [disabled]="busy" (click)="load()">Aktualisieren</button>
+  @for (proposal of proposals; track proposal.id) {
+    <article>
+      <p>Todo #{{ proposal.todo_id }} · {{ proposal.agent_name }} · {{ proposal.status }}</p>
+      <strong>{{ proposal.title }}</strong>
+      <pre>{{ proposal.description }}</pre>
+      @if (proposal.status === 'PENDING') {
+        <button type="button" [disabled]="busy" (click)="review(proposal, true)">Übernehmen</button>
+        <button type="button" [disabled]="busy" (click)="review(proposal, false)">Ablehnen</button>
+      }
+    </article>
+  } @empty {
+    <p>Keine Vorschläge vorhanden.</p>
+  }
+  <details>
+    <summary>Änderungsprotokoll (letzte 200 Aktionen)</summary>
+    @for (event of audit; track event.id) {
+      <article>
+        <p>{{ event.created_at }} · {{ event.actor }} · {{ event.action }}</p>
+        <pre>{{ event.details }}</pre>
+      </article>
+    }
+  </details>
+</section>

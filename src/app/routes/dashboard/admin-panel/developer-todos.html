@@ -1,9 +1,6 @@
 <section aria-labelledby="developer-todos-title">
   <h2 id="developer-todos-title">Developer-Todos</h2>
   <p>Gemeinsame Entwicklungsliste für Administratoren. Änderungen werden dauerhaft gespeichert.</p>
-  @if (error) {
-    <p role="alert">{{ error }}</p>
-  }
   @if (loading) {
     <p role="status">Todos werden geladen …</p>
   }
@@ -11,10 +8,13 @@
     <fieldset [disabled]="saving || loading">
       <legend>{{ editingId === null ? 'Todo hinzufügen' : 'Todo bearbeiten' }}</legend>
       <label for="todo-title">Titel</label>
-      <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200">
+      <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200" />
       <label for="todo-description">Beschreibung</label>
       <textarea id="todo-description" name="description" [(ngModel)]="description" maxlength="5000" rows="4"></textarea>
-      <button type="submit" [disabled]="todoForm.invalid || !title.trim()">Speichern</button>
+      <submit-button
+        text="Speichern"
+        [action]="save"
+        [disabled]="saving || loading || todoForm.invalid || !title.trim()" />
       @if (editingId !== null) {
         <button type="button" (click)="reset()">Abbrechen</button>
       }
@@ -32,7 +32,7 @@
         </button>
       </li>
     } @empty {
-      @if (!loading && !error) {
+      @if (!loading) {
         <li>Noch keine Todos vorhanden.</li>
       }
     }
