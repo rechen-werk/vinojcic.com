@@ -9,10 +9,11 @@ import { Role } from "../../../../model/Role";
 import {OkStatusMessage} from "../../../../model/OkStatusMessage";
 import {NgClass} from "@angular/common";
 import {TranslatePipe} from "@ngx-translate/core";
+import {DeveloperTodos} from "./developer-todos";
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, SubmitButton, NgClass, TranslatePipe],
+  imports: [FormsModule, SubmitButton, NgClass, TranslatePipe, DeveloperTodos],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-panel.scss',

@@ -1,0 +1,40 @@
+<section aria-labelledby="developer-todos-title">
+  <h2 id="developer-todos-title">Developer-Todos</h2>
+  <p>Gemeinsame Entwicklungsliste für Administratoren. Änderungen werden dauerhaft gespeichert.</p>
+  @if (error) {
+    <p role="alert">{{ error }}</p>
+  }
+  @if (loading) {
+    <p role="status">Todos werden geladen …</p>
+  }
+  <form (ngSubmit)="save()" #todoForm="ngForm">
+    <fieldset [disabled]="saving || loading">
+      <legend>{{ editingId === null ? 'Todo hinzufügen' : 'Todo bearbeiten' }}</legend>
+      <label for="todo-title">Titel</label>
+      <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200">
+      <label for="todo-description">Beschreibung</label>
+      <textarea id="todo-description" name="description" [(ngModel)]="description" maxlength="5000" rows="4"></textarea>
+      <button type="submit" [disabled]="todoForm.invalid || !title.trim()">Speichern</button>
+      @if (editingId !== null) {
+        <button type="button" (click)="reset()">Abbrechen</button>
+      }
+    </fieldset>
+  </form>
+  <ul>
+    @for (todo of todos; track todo.id) {
+      <li [class.completed]="todo.completed">
+        <h3>{{ todo.title }}</h3>
+        <p class="description">{{ todo.description }}</p>
+        <p>Status: {{ todo.completed ? 'Erledigt' : 'Offen' }}</p>
+        <button type="button" (click)="edit(todo)" [disabled]="saving">Bearbeiten</button>
+        <button type="button" (click)="toggle(todo)" [disabled]="saving">
+          {{ todo.completed ? 'Wieder öffnen' : 'Als erledigt markieren' }}
+        </button>
+      </li>
+    } @empty {
+      @if (!loading && !error) {
+        <li>Noch keine Todos vorhanden.</li>
+      }
+    }
+  </ul>
+</section>
