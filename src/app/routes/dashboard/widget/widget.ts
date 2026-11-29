@@ -1,4 +1,4 @@
-import {Component, HostListener, Input, OnInit} from '@angular/core';
+import {Component, HostListener, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {ApplicationWidget} from "../../../../model/ApplicationWidget";
 import {Router} from "@angular/router";
 import {HttpClient} from "@angular/common/http";
@@ -8,6 +8,7 @@ import {environment} from "../../../../environments/environment";
   selector: 'widget',
   imports: [],
   templateUrl: './widget.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './widget.scss',
 })
 export class Widget implements OnInit{
