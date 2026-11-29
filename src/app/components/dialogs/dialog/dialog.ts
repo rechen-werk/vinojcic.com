@@ -1,9 +1,10 @@
-import {Component, EventEmitter, HostListener, Input, Output} from '@angular/core';
+import {Component, EventEmitter, HostListener, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
   selector: 'app-dialog',
   imports: [],
   templateUrl: './dialog.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dialog.scss',
 })
 export class Dialog {

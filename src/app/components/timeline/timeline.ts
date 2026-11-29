@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {TimeEntry} from "../../../model/TimeEntry";
 import {TimelineEntry} from "./timeline-entry/timeline-entry";
 
@@ -6,6 +6,7 @@ import {TimelineEntry} from "./timeline-entry/timeline-entry";
   selector: 'timeline',
   templateUrl: './timeline.html',
   styleUrl: './timeline.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TimelineEntry
   ]

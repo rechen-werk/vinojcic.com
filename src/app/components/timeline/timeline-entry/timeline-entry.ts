@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {TimeEntry} from "../../../../model/TimeEntry";
 import {TranslatePipe} from "@ngx-translate/core";
 
@@ -8,6 +8,7 @@ import {TranslatePipe} from "@ngx-translate/core";
     TranslatePipe
   ],
   templateUrl: './timeline-entry.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './timeline-entry.scss',
 })
 export class TimelineEntry {

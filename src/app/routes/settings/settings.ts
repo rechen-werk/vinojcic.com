@@ -1,4 +1,4 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {SubmitButton} from "../../components/submit-button/submit-button";
 import {FormsModule} from "@angular/forms";
 import {User} from "../../../model/User";
@@ -14,6 +14,7 @@ import {TranslatePipe, TranslateService} from "@ngx-translate/core";
     TranslatePipe
   ],
   templateUrl: './settings.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.scss',
 })
 export class Settings {

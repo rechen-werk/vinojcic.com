@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Card, Position} from "../../../../model/Card";
 import {NgClass, NgTemplateOutlet} from "@angular/common";
 import {CardsComponent} from "../cards.component";
@@ -13,6 +13,7 @@ import {TranslatePipe} from "@ngx-translate/core";
     TranslatePipe
   ],
   templateUrl: './card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './card.component.scss'
 })
 export class CardComponent {

@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {FormsModule, NgForm} from "@angular/forms";
 import {HttpClient} from "@angular/common/http";
 import {environment} from "../../../environments/environment";
@@ -14,6 +14,7 @@ import {TranslatePipe, TranslateService} from "@ngx-translate/core";
   selector: 'app-register',
   imports: [FormsModule, SubmitButton, TranslatePipe],
   templateUrl: 'register.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: 'register.component.scss'
 })
 export class RegisterComponent {

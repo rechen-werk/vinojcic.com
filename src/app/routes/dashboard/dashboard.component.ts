@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {Widget} from "./widget/widget";
 import {ApplicationWidget} from "../../../model/ApplicationWidget";
 import {environment} from "../../../environments/environment";
@@ -14,6 +14,7 @@ import {TranslatePipe} from "@ngx-translate/core";
     TranslatePipe,
   ],
   templateUrl: './dashboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent {

@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../../../environments/environment";
 import { FormsModule, NgForm } from "@angular/forms";
@@ -14,6 +14,7 @@ import {TranslatePipe} from "@ngx-translate/core";
   selector: 'app-admin-panel',
   imports: [FormsModule, SubmitButton, NgClass, TranslatePipe],
   templateUrl: './admin-panel.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-panel.scss',
 })
 export class AdminPanel {

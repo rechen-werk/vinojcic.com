@@ -5,7 +5,8 @@ import {
   ElementRef,
   HostListener,
   Input,
-  OnDestroy
+  OnDestroy,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {Card} from "../../../model/Card";
 import {CardComponent} from "./card/card.component";
@@ -20,6 +21,7 @@ import {NgClass, NgForOf} from "@angular/common";
     NgClass
   ],
   templateUrl: './cards.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cards.component.scss'
 })
 export class CardsComponent implements AfterViewInit, OnDestroy {

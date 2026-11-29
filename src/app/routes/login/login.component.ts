@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {FormsModule, NgForm} from "@angular/forms";
 import {HttpClient} from "@angular/common/http";
 import {environment} from "../../../environments/environment";
@@ -16,6 +16,7 @@ import {DialogService} from "../../components/dialogs/DialogService";
   selector: 'app-login',
   imports: [FormsModule, SubmitButton, TranslatePipe],
   templateUrl: 'login.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: 'login.component.scss'
 })
 export class LoginComponent implements OnInit {

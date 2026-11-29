@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {HeaderComponent} from "./header/header.component";
 import {RouterOutlet} from "@angular/router";
 import {FooterComponent} from "./footer/footer.component";
@@ -12,6 +12,7 @@ import {DialogHost} from "./components/dialogs/dialog-host";
   standalone: true,
   imports: [HeaderComponent, RouterOutlet, FooterComponent, Notification, DialogHost],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'
 })
 export class AppComponent {

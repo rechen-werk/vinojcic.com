@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {Router, RouterLink} from "@angular/router";
 import {User} from "../../model/User";
 import {AsyncPipe, NgOptimizedImage} from "@angular/common";
@@ -19,6 +19,7 @@ import {Language} from "../../model/Language";
     FormsModule
   ],
   templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {

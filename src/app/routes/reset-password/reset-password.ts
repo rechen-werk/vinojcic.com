@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {FormsModule, NgForm, ReactiveFormsModule} from "@angular/forms";
 import {SubmitButton} from "../../components/submit-button/submit-button";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
@@ -19,6 +19,7 @@ import {OkStatusMessage} from "../../../model/OkStatusMessage";
     TranslatePipe
   ],
   templateUrl: './reset-password.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './reset-password.scss',
 })
 export class ResetPassword {

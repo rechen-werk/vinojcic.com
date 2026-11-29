@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {TranslatePipe} from "@ngx-translate/core";
 import {SubmitButton} from "../../components/submit-button/submit-button";
 import {FormsModule, NgForm} from "@angular/forms";
@@ -16,6 +16,7 @@ import {NotificationService} from "../../components/notifications/NotificationSe
     FormsModule
   ],
   templateUrl: './forgot-password.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './forgot-password.scss',
 })
 export class ForgotPassword {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NotificationService } from "../NotificationService"
 import {Observable} from "rxjs";
 import {AsyncPipe} from "@angular/common";
@@ -10,6 +10,7 @@ import {NotificationItem} from "../NotificationItem";
   imports: [ AsyncPipe ],
   standalone: true,
   templateUrl: './notification.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './notification.scss',
 })
 export class Notification {

@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {Card, Position} from "../../../model/Card";
 import {CardsComponent} from "../../components/cards/cards.component";
 import {Timeline} from "../../components/timeline/timeline";
@@ -14,6 +14,7 @@ import {TranslatePipe} from "@ngx-translate/core";
     TranslatePipe
   ],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.scss'
 })
 export class HomeComponent{

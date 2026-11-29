@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
@@ -7,6 +7,7 @@ import {TranslatePipe} from "@ngx-translate/core";
     TranslatePipe
   ],
   templateUrl: './impressum.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './impressum.scss',
 })
 export class Impressum {}

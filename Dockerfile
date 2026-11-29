@@ -1,8 +1,8 @@
-FROM node:22.16.0-alpine AS build
+FROM node:26-alpine AS build
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 COPY . .
 RUN npm run build --omit=dev
 

@@ -1,9 +1,10 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
   selector: 'submit-button',
   imports: [],
   templateUrl: './submit-button.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './submit-button.scss',
 })
 export class SubmitButton {
