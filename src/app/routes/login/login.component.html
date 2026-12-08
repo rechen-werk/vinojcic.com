@@ -2,10 +2,23 @@
   <h1>{{ 'login.title' | translate }}</h1>
   <form #loginForm="ngForm">
     <label for="username">{{ 'base.username' | translate }}: </label>
-    <input type="text" id="username" name="username" placeholder="{{ 'base.username' | translate }}" ngModel required>
+    <input type="text" id="username" name="username" placeholder="{{ 'base.username' | translate }}" ngModel required />
     <label for="password">{{ 'base.password' | translate }}: </label>
-    <input type="password" id="password" name="password" placeholder="{{ 'base.password' | translate }}" ngModel required>
-    <submit-button text="{{ 'login.button' | translate }}" [action]="loginAction"/>
-    <span class="tiny link" (click)="openForgotPassword($event)">{{ 'forgot-password.title' | translate }}</span>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="{{ 'base.password' | translate }}"
+      ngModel
+      required />
+    <submit-button text="{{ 'login.button' | translate }}" [action]="loginAction" />
+    <button
+      #forgotPasswordTrigger
+      type="button"
+      aria-haspopup="dialog"
+      class="forgot-password-trigger tiny link"
+      (click)="openForgotPassword(forgotPasswordTrigger)">
+      {{ 'forgot-password.title' | translate }}
+    </button>
   </form>
 </div>

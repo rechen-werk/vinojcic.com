@@ -3,6 +3,7 @@
     "username": "Benutzername",
     "password": "Passwort",
     "delete": "Löschen",
+    "close": "Schließen",
     "language": "Sprache",
     "image-alt-profile": "Profilbild",
     "email": "E-Mail",
@@ -21,7 +22,7 @@
     "logout": "Abmelden",
     "image-alt-logo": "AV Logo"
   },
-  "footer" : {
+  "footer": {
     "social": "Soziale Netzwerke",
     "impressum": "Impressum",
     "legal-notice": "Alle Rechte vorbehalten."

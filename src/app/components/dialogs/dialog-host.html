@@ -1,7 +1,0 @@
-<app-dialog [open]="state().open" [title]="state().title" (closed)="close()">
-  @if (componentToRender()) {
-    <ng-container
-      *ngComponentOutlet="componentToRender(); inputs: componentInputs()"
-    />
-  }
-</app-dialog>

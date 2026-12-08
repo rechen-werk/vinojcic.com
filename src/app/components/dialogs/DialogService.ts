@@ -1,30 +1,23 @@
-import {Injectable, Type, signal} from '@angular/core';
-
-export type DialogContent =
-  | { kind: 'component'; component: Type<unknown>; inputs?: Record<string, unknown> }
-  | { kind: 'template'; templateId: string };
-
-export interface DialogState {
-  open: boolean;
-  title?: string;
-  content?: DialogContent;
-}
+import { Dialog as CdkDialog } from '@angular/cdk/dialog';
+import { Injectable, Type, inject } from '@angular/core';
+import { Dialog, DialogContent } from './dialog/dialog';
 
 @Injectable({ providedIn: 'root' })
 export class DialogService {
-  private readonly _state = signal<DialogState>({ open: false });
+  private readonly dialog = inject(CdkDialog);
 
-  readonly state = this._state.asReadonly();
-
-  openComponent(component: Type<unknown>, options?: { title?: string; inputs?: Record<string, unknown> }): void {
-    this._state.set({
-      open: true,
-      title: options?.title,
-      content: { kind: 'component', component, inputs: options?.inputs }
+  openComponent(component: Type<unknown>, options: { title: string; trigger: HTMLElement }): void {
+    const id = 'app-dialog';
+    const titleId = `${id}-title`;
+    this.dialog.getDialogById(id)?.close();
+    this.dialog.open<void, DialogContent>(Dialog, {
+      id,
+      data: { component, title: options.title, titleId },
+      ariaLabelledBy: titleId,
+      ariaModal: true,
+      restoreFocus: options.trigger,
+      width: '720px',
+      maxWidth: 'calc(100vw - 32px)',
     });
-  }
-
-  close(): void {
-    this._state.set({ open: false });
   }
 }

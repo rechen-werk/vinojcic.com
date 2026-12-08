@@ -1,15 +1,14 @@
-<app-dialog-host/>
 @if (window.location.pathname === '/admin-panel' || window.location.pathname === '/settings') {
   <app-header />
   <div class="application">
-    <router-outlet/>
-    <notification/>
+    <router-outlet />
+    <notification />
   </div>
 } @else {
   <app-header />
   <div class="application">
     <router-outlet />
-    <notification/>
+    <notification />
     <app-footer />
   </div>
 }

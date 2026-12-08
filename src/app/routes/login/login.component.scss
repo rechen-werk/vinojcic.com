@@ -4,3 +4,17 @@
   justify-content: center;
   align-items: center;
 }
+
+.forgot-password-trigger {
+  display: block;
+  width: fit-content;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
