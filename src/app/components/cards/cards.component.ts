@@ -1,109 +1,84 @@
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  HostListener,
-  Input,
-  OnDestroy,
+  afterNextRender,
   ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  linkedSignal,
+  signal,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Card } from '../../../model/Card';
 import { CardComponent } from './card/card.component';
-import { NgClass, NgForOf } from '@angular/common';
 
 @Component({
   selector: 'cards',
-  standalone: true,
-  imports: [CardComponent, NgForOf, NgClass],
+  imports: [CardComponent, TranslatePipe],
   templateUrl: './cards.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cards.component.scss',
+  host: {
+    '(touchstart)': 'onTouchStart($event)',
+    '(touchend)': 'onTouchEnd($event)',
+    '(touchcancel)': 'touchStart = undefined',
+  },
 })
-export class CardsComponent implements AfterViewInit, OnDestroy {
-  @Input({ required: true }) cards!: Card[];
+export class CardsComponent {
+  readonly cards = input.required<readonly Card[]>();
+  protected readonly cardGap = 24;
+  protected touchStart?: Touch;
 
-  constructor(
-    private ref: ChangeDetectorRef,
-    private elem: ElementRef,
-  ) {}
+  private readonly visibleCount = signal(1);
+  private readonly lastIndex = computed(() => Math.max(0, this.cards().length - this.visibleCount()));
+  protected readonly cardIndex = linkedSignal<number, number>({
+    source: this.lastIndex,
+    computation: (lastIndex, previous) => Math.min(previous?.value ?? 0, lastIndex),
+  });
+  protected readonly visible = computed(() => {
+    const start = this.cardIndex();
+    return this.cards().slice(start, start + this.visibleCount());
+  });
+  protected readonly dots = computed(() => Array.from({ length: this.lastIndex() + 1 }, (_, index) => index));
 
-  private resizeObserver!: ResizeObserver;
-  protected visible!: Card[];
-  dots!: number[];
+  constructor() {
+    const { nativeElement } = inject(ElementRef<HTMLElement>);
+    const destroyRef = inject(DestroyRef);
 
-  cardGap = 24;
-
-  private startX = 0;
-  private startY = 0;
-  private endX = 0;
-  private endY = 0;
-
-  handleSwipe(): void {
-    const swipeThreshold = 50;
-    const horizontal = Math.abs(this.endX - this.startX);
-    const vertical = Math.abs(this.endY - this.startY);
-    if (this.endX - this.startX > swipeThreshold && horizontal > 1.25 * vertical) {
-      this.previousCard();
-    } else if (this.startX - this.endX > swipeThreshold) {
-      this.nextCard();
-    }
-  }
-
-  protected nextCard() {
-    this.showCards((this.cardIndex + 1) % this.dots.length);
-  }
-
-  protected previousCard() {
-    this.showCards((this.cardIndex - 1 + this.dots.length) % this.dots.length);
-  }
-
-  @HostListener('touchstart', ['$event'])
-  onTouchStart(event: TouchEvent): void {
-    this.startX = event.changedTouches[0].clientX;
-    this.startY = event.changedTouches[0].clientY;
-  }
-
-  @HostListener('touchend', ['$event'])
-  onTouchEnd(event: TouchEvent): void {
-    this.endX = event.changedTouches[0].clientX;
-    this.endY = event.changedTouches[0].clientY;
-    this.handleSwipe();
-  }
-
-  private cardIndex = 0;
-
-  showCards(index: number) {
-    const dots = document.querySelectorAll('.dot');
-    dots[this.cardIndex].classList.remove('active');
-    this.cardIndex = index;
-    dots[this.cardIndex].classList.add('active');
-    this.refreshCards();
-  }
-
-  private refreshCards() {
-    const width = this.elem.nativeElement.getBoundingClientRect().width;
-    const nCards = Math.max(Math.floor(width / (CardComponent.cardWidth + this.cardGap)), 1);
-    this.visible = this.cards.slice(this.cardIndex, this.cardIndex + nCards);
-    this.dots = Array.from(Array(this.cards.length - this.visible.length + 1).keys());
-    this.ref.detectChanges();
-  }
-
-  ngAfterViewInit() {
-    this.refreshCards();
-    this.resizeObserver = new ResizeObserver(() => {
-      this.refreshCards();
+    afterNextRender(() => {
+      const observer = new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        const visibleCount = Math.floor((width + this.cardGap) / (CardComponent.cardWidth + this.cardGap));
+        this.visibleCount.set(Math.max(1, visibleCount));
+      });
+      observer.observe(nativeElement);
+      destroyRef.onDestroy(() => observer.disconnect());
     });
-
-    this.resizeObserver.observe(this.elem.nativeElement);
   }
 
-  @HostListener('window:resize')
-  onWindowResize() {
-    this.refreshCards();
+  protected move(direction: -1 | 1): void {
+    const count = this.dots().length;
+    this.cardIndex.set((this.cardIndex() + direction + count) % count);
   }
 
-  ngOnDestroy() {
-    this.resizeObserver?.disconnect();
+  protected onTouchStart(event: TouchEvent): void {
+    this.touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+  }
+
+  protected onTouchEnd(event: TouchEvent): void {
+    const start = this.touchStart;
+    this.touchStart = undefined;
+    if (!start) return;
+
+    const end = Array.from(event.changedTouches).find((touch) => touch.identifier === start.identifier);
+    if (!end) return;
+
+    const horizontal = end.clientX - start.clientX;
+    const vertical = end.clientY - start.clientY;
+    if (Math.abs(horizontal) > Math.max(50, Math.abs(vertical) * 1.25)) {
+      this.move(horizontal < 0 ? 1 : -1);
+    }
   }
 }

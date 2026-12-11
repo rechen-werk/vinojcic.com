@@ -1,12 +1,28 @@
 <div class="top" [style.gap.px]="cardGap">
-  <card class="paper" *ngFor="let card of visible" [card]="card" />
+  @for (card of visible(); track cardIndex() + $index) {
+    <card class="paper" [card]="card" />
+  }
 </div>
-<div class="bottom">
-  <button (click)="previousCard()" class="left"><i class="fa fa-chevron-left"></i></button>
-  <div class="dots">
-    <button *ngFor="let dot of dots" class="dot" [ngClass]="{ active: dot === 0 }" (click)="showCards(dot)">
-      <div></div>
+@if (dots().length > 1) {
+  <div class="bottom">
+    <button type="button" class="left" aria-label="{{ 'cards.previous' | translate }}" (click)="move(-1)">
+      <i class="fa fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <div class="dots">
+      @for (dot of dots(); track dot) {
+        <button
+          type="button"
+          class="dot"
+          [class.active]="dot === cardIndex()"
+          [attr.aria-current]="dot === cardIndex() ? 'true' : null"
+          aria-label="{{ 'cards.show' | translate: { position: dot + 1 } }}"
+          (click)="cardIndex.set(dot)">
+          <div></div>
+        </button>
+      }
+    </div>
+    <button type="button" class="right" aria-label="{{ 'cards.next' | translate }}" (click)="move(1)">
+      <i class="fa fa-chevron-right" aria-hidden="true"></i>
     </button>
   </div>
-  <button (click)="nextCard()" class="right"><i class="fa fa-chevron-right"></i></button>
-</div>
+}

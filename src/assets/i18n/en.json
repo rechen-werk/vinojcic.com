@@ -1,4 +1,9 @@
 {
+  "cards": {
+    "previous": "Previous card",
+    "next": "Next card",
+    "show": "Show card {{position}}"
+  },
   "base": {
     "username": "Username",
     "password": "Password",

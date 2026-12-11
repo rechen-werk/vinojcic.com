@@ -1,4 +1,9 @@
 {
+  "cards": {
+    "previous": "Vorherige Karte",
+    "next": "Nächste Karte",
+    "show": "Karte {{position}} anzeigen"
+  },
   "base": {
     "username": "Benutzername",
     "password": "Passwort",

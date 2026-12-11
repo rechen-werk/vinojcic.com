@@ -1,4 +1,9 @@
 {
+  "cards": {
+    "previous": "Prethodna kartica",
+    "next": "Sljedeća kartica",
+    "show": "Prikaži karticu {{position}}"
+  },
   "base": {
     "username": "Korisničko ime",
     "password": "Lozinka",
