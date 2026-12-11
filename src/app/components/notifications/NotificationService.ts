@@ -40,13 +40,12 @@ export class NotificationService {
   }
 
   private apiText(message: ApiMessage | undefined, fallbackKey: string) {
-    // Older API responses already contain a display message, but no interpolation parameters.
-    if (message?.params === undefined && typeof message?.message === 'string' && message.message.trim()) {
-      return of(message.message);
+    if (!message?.code || !message.params) {
+      return this.translate.get(fallbackKey).pipe(map((text) => String(text)));
     }
 
-    const key = message?.code ? `api.${message.code}` : fallbackKey;
-    return this.translate.get(key, message?.params).pipe(
+    const key = `api.${message.code}`;
+    return this.translate.get(key, message.params).pipe(
       switchMap((text) => {
         if (typeof text === 'string' && text !== key) return of(text);
         return this.translate.get(fallbackKey).pipe(map((fallback) => String(fallback)));

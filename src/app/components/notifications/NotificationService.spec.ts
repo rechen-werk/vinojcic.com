@@ -41,12 +41,14 @@ describe('NotificationService API messages', () => {
     expect((await firstValueFrom(notifications.notifications$)).at(-1)?.message).toBe('Neispravni podaci za prijavu.');
   });
 
-  it('handles legacy responses and falls back for unknown codes and network failures', async () => {
-    notifications.apiSuccess({ message: 'Legacy message' });
+  it('falls back for legacy responses, unknown codes and network failures', async () => {
+    notifications.apiError(
+      new HttpErrorResponse({ status: 400, error: { code: 'ERROR_ROLE_EXISTS', message: 'Legacy message' } }),
+    );
     notifications.apiError(new HttpErrorResponse({ status: 400, error: { code: 'UNRECOGNIZED', params: {} } }));
     notifications.apiError(new HttpErrorResponse({ status: 0 }));
     expect((await firstValueFrom(notifications.notifications$)).map(({ message }) => message)).toEqual([
-      'Legacy message',
+      'Etwas ist schiefgelaufen.',
       'Etwas ist schiefgelaufen.',
       'Etwas ist schiefgelaufen.',
     ]);
