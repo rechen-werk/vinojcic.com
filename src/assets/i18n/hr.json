@@ -56,6 +56,10 @@
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
   },
   "admin-panel": {
+    "select-role": "Odaberite ulogu",
+    "add-role": "Dodaj ulogu",
+    "remove-role": "Ukloni ulogu {{role}}",
+    "assign-role-error": "Ulogu nije bilo moguće dodati.",
     "users": "Korisnici",
     "mustermann": "Marko Marković",
     "mustermail": "marko.markovic@primjer.hr",

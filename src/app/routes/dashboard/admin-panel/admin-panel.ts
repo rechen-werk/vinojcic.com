@@ -1,14 +1,14 @@
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { FormsModule, NgForm } from '@angular/forms';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
-import { firstValueFrom } from 'rxjs';
+import { finalize, firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 import { Role } from '../../../../model/Role';
 import { OkStatusMessage } from '../../../../model/OkStatusMessage';
 import { NgClass } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
 import { AgentAccess } from './agent-access';
 
@@ -24,13 +24,14 @@ export class AdminPanel {
   invitedUsers: { name: string; email: string }[] = [];
   roles: Role[] = [];
   newRoleName = '';
-  draggedRole: string | null = null;
+  protected readonly assigningRoles = new Set<string>();
 
   @ViewChild('inviteForm') private inviteForm!: NgForm;
 
   constructor(
     private http: HttpClient,
     private notification: NotificationService,
+    private translate: TranslateService,
   ) {
     this.getUsers();
     this.getInvitedUsers();
@@ -139,12 +140,19 @@ export class AdminPanel {
       });
   }
 
-  assignRole(username: string, role: string) {
+  assignRole(username: string, role: string, form?: NgForm) {
+    if (!role || this.assigningRoles.has(username)) return;
+    this.assigningRoles.add(username);
     this.http
       .post(`${environment.API_BASE_URL}/admin/users/assign-role`, { username, role }, { withCredentials: true })
+      .pipe(finalize(() => this.assigningRoles.delete(username)))
       .subscribe({
         next: () => {
+          form?.resetForm({ role: '' });
           this.getUsers();
+        },
+        error: (error: HttpErrorResponse) => {
+          this.notification.error(error.error?.message || this.translate.instant('admin-panel.assign-role-error'));
         },
       });
   }
@@ -163,7 +171,6 @@ export class AdminPanel {
   }
 
   dragRole(event: DragEvent, role: string) {
-    this.draggedRole = role;
     event.dataTransfer?.setData('role', role);
   }
 

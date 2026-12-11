@@ -56,6 +56,10 @@
     "no-apps-message": "Contact me to be unlocked for applications."
   },
   "admin-panel": {
+    "select-role": "Select role",
+    "add-role": "Add role",
+    "remove-role": "Remove role {{role}}",
+    "assign-role-error": "The role could not be added.",
     "users": "Users",
     "mustermann": "John Doe",
     "mustermail": "john.doe@example.com",

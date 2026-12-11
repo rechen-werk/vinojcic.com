@@ -47,10 +47,35 @@
           @for (role of user.roles; track role) {
             <div class="panel-entry role-chip">
               <span>{{ role }}</span>
-              <button class="close-btn" (click)="removeRoleFromUser(user.username, role)">✕</button>
+              <button
+                type="button"
+                class="close-btn"
+                [attr.aria-label]="'admin-panel.remove-role' | translate: { role: role }"
+                (click)="removeRoleFromUser(user.username, role)">
+                ✕
+              </button>
             </div>
           }
         </div>
+        <form
+          class="panel-form"
+          #roleForm="ngForm"
+          (ngSubmit)="assignRole(user.username, roleForm.value.role, roleForm)">
+          <label>
+            {{ 'admin-panel.select-role' | translate }}
+            <select name="role" [ngModel]="''" required>
+              <option value="" disabled>{{ 'admin-panel.select-role' | translate }}</option>
+              @for (role of roles; track role.name) {
+                @if (!user.roles.includes(role.name)) {
+                  <option [value]="role.name">{{ role.name }}</option>
+                }
+              }
+            </select>
+          </label>
+          <button type="submit" [disabled]="roleForm.invalid || assigningRoles.has(user.username)">
+            {{ 'admin-panel.add-role' | translate }}
+          </button>
+        </form>
       </details>
     }
   </div>
@@ -67,7 +92,7 @@
     <submit-button text="{{ 'admin-panel.create-role' | translate }}" [action]="createRoleAction" />
   </form>
   <div class="list">
-    @for (role of roles; track role) {
+    @for (role of roles; track role.name) {
       <div class="panel-entry role-row" draggable="true" (dragstart)="dragRole($event, role.name)">
         <div class="role-info">
           <div class="role-dot" [ngClass]="role.deletable ? 'green' : 'yellow'"></div>

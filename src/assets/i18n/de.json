@@ -56,6 +56,10 @@
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
+    "select-role": "Rolle auswählen",
+    "add-role": "Rolle hinzufügen",
+    "remove-role": "Rolle {{role}} entfernen",
+    "assign-role-error": "Die Rolle konnte nicht hinzugefügt werden.",
     "users": "Benutzer",
     "mustermann": "Max Mustermann",
     "mustermail": "max.mustermann@beispiel.at",
