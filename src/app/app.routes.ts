@@ -23,14 +23,19 @@ export const routes: Routes = [
 
   { path: 'register/:uuid', component: RegisterComponent, canActivate: mapToCanActivate([UUIDGuard]) },
   { path: 'reset-password/:uuid', component: ResetPassword, canActivate: mapToCanActivate([UUIDGuard]) },
-  { path: 'settings', component: Settings, canActivate: mapToCanActivate([RegisteredGuard]) },
+  {
+    path: 'settings',
+    component: Settings,
+    canActivate: mapToCanActivate([RegisteredGuard]),
+    data: { hideFooter: true },
+  },
 
   // Apps
   {
     path: 'admin-panel',
     component: AdminPanel,
     canActivate: mapToCanActivate([RoleGuard]),
-    data: { roles: ['ROLE_ADMIN'] },
+    data: { roles: ['ROLE_ADMIN'], hideFooter: true },
   },
   // todo
 

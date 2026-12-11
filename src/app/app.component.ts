@@ -1,10 +1,12 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from './header/header.component';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { FooterComponent } from './footer/footer.component';
 import { Notification } from './components/notifications/notification/notification';
 import { TranslateService } from '@ngx-translate/core';
 import { UserService } from '../services/auth-service/user.service';
+import { filter, map } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +19,14 @@ import { UserService } from '../services/auth-service/user.service';
 export class AppComponent {
   title = 'vinojcic-com';
 
-  protected readonly window = window;
+  private readonly router = inject(Router);
+  protected readonly hideFooter = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.routerState.snapshot.root.firstChild?.data['hideFooter'] === true),
+    ),
+    { initialValue: false },
+  );
 
   constructor(
     private readonly userService: UserService,

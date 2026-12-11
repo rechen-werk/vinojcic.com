@@ -1,14 +1,8 @@
-@if (window.location.pathname === '/admin-panel' || window.location.pathname === '/settings') {
-  <app-header />
-  <div class="application">
-    <router-outlet />
-    <notification />
-  </div>
-} @else {
-  <app-header />
-  <div class="application">
-    <router-outlet />
-    <notification />
+<app-header />
+<div class="application">
+  <router-outlet />
+  <notification />
+  @if (!hideFooter()) {
     <app-footer />
-  </div>
-}
+  }
+</div>
