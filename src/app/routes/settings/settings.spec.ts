@@ -1,16 +1,14 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { User } from '../../../model/User';
 import { UserService } from '../../../services/auth-service/user.service';
 
 import { Settings } from './settings';
 
 describe('Settings', () => {
-  let component: Settings;
-  let fixture: ComponentFixture<Settings>;
-
-  beforeEach(async () => {
+  it('only renders the settings form while a profile is available', async () => {
+    const user$ = new BehaviorSubject<User | null>(null);
     const user: User = {
       email: 'user@example.com',
       name: 'Example User',
@@ -22,15 +20,21 @@ describe('Settings', () => {
     };
     await TestBed.configureTestingModule({
       imports: [Settings],
-      providers: [provideTranslateService(), { provide: UserService, useValue: { user$: of(user), image$: of(null) } }],
+      providers: [provideTranslateService(), { provide: UserService, useValue: { user$, image$: of(null) } }],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Settings);
-    component = fixture.componentInstance;
+    const fixture = TestBed.createComponent(Settings);
+    const host: HTMLElement = fixture.nativeElement;
     fixture.detectChanges();
-  });
+    expect(host.querySelector('#name')).toBeNull();
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    user$.next(user);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(host.querySelector<HTMLInputElement>('#name')?.value).toBe(user.name);
+
+    user$.next(null);
+    fixture.detectChanges();
+    expect(host.querySelector('#name')).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SubmitButton } from '../../components/submit-button/submit-button';
 import { FormsModule } from '@angular/forms';
 import { User } from '../../../model/User';
@@ -14,7 +15,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   styleUrl: './settings.scss',
 })
 export class Settings {
-  user!: User;
+  user: User | null = null;
   password = {
     currentPassword: '',
     confirmPassword: '',
@@ -32,8 +33,8 @@ export class Settings {
     private notification: NotificationService,
     private translate: TranslateService,
   ) {
-    userService.user$.subscribe((user) => user && (this.user = { ...user }));
-    userService.image$.subscribe((image) => (this.profileImagePreview = image));
+    userService.user$.pipe(takeUntilDestroyed()).subscribe((user) => (this.user = user ? { ...user } : null));
+    userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => (this.profileImagePreview = image));
   }
 
   triggerProfileImagePicker(): void {
@@ -62,6 +63,7 @@ export class Settings {
   }
 
   saveProfileAction = async () => {
+    if (!this.user) return;
     await this.userService.updateUserSettings(this.user, this.profileImageUpdated, this.profileImageFile);
   };
 
