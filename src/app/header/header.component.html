@@ -15,32 +15,24 @@
   <div class="right">
     @if (currentUser == null) {
       <div class="user-menu-wrapper" (document:click)="closeUserMenu()" (click)="$event.stopPropagation()">
-        <button (click)="toggleUserManu()" class="user-button" style="border: 1px solid lightgray">
-          <img
-            src="assets/lang-img/{{ loggedOutLanguage }}.png"
-            alt="{{ loggedOutLanguage }}.png"
-            class="lang-flag"
-            height="30"
-            width="45" />
+        <button
+          (click)="toggleUserMenu()"
+          class="user-button"
+          [attr.aria-expanded]="isUserMenuOpen"
+          aria-label="{{ 'base.language' | translate }}"
+          style="border: 1px solid lightgray">
+          <img src="assets/lang-img/{{ loggedOutLanguage }}.png" alt="" class="lang-flag" height="30" width="45" />
         </button>
         @if (isUserMenuOpen) {
-          <div class="user-dropdown">
-            @for (
-              lang of [
-                { lang: 'EN', name: 'English' },
-                { lang: 'DE', name: 'Deutsch' },
-                { lang: 'HR', name: 'Hrvatski' },
-              ];
-              track lang.lang
-            ) {
+          <div class="user-dropdown" role="radiogroup" aria-label="{{ 'base.language' | translate }}">
+            @for (language of languages; track language.code) {
               <button
                 class="menu-item"
                 role="radio"
-                [attr.aria-checked]="loggedOutLanguage === lang.lang"
-                [class.selected]="loggedOutLanguage === lang.lang"
-                (click)="setLanguage(lang.lang)">
-                <img src="/assets/lang-img/{{ lang.lang }}.png" alt="{{ lang.name }}" height="30" width="45" />
-                <span class="lang-text">{{ lang.name }}</span>
+                [attr.aria-checked]="loggedOutLanguage === language.code"
+                (click)="setLanguage(language.code)">
+                <img src="assets/lang-img/{{ language.code }}.png" alt="" height="30" width="45" />
+                <span>{{ language.name }}</span>
               </button>
             }
           </div>
@@ -48,7 +40,7 @@
       </div>
     } @else {
       <div class="user-menu-wrapper" (document:click)="closeUserMenu()" (click)="$event.stopPropagation()">
-        <button (click)="toggleUserManu()" class="user-button">
+        <button (click)="toggleUserMenu()" class="user-button" [attr.aria-expanded]="isUserMenuOpen">
           <div class="username">
             {{ currentUser.name }}
           </div>

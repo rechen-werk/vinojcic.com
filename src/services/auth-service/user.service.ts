@@ -6,7 +6,7 @@ import { BehaviorSubject, catchError, firstValueFrom, of, tap } from 'rxjs';
 import { NotificationService } from '../../app/components/notifications/NotificationService';
 import { OkStatusMessage } from '../../model/OkStatusMessage';
 import { TranslateService } from '@ngx-translate/core';
-import { Language } from '../../model/Language';
+import { Language, parseLanguage } from '../../model/Language';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -29,17 +29,20 @@ export class UserService {
     private translate: TranslateService,
   ) {
     this.loggedOutLanguageSubject.next(
-      (localStorage.getItem('lang') ?? this.translate.getBrowserLang() ?? 'EN').toUpperCase() as Language,
+      parseLanguage(localStorage.getItem('lang')) ?? parseLanguage(this.translate.getBrowserLang()) ?? 'EN',
     );
     this.fetchUser();
     this.fetchImage();
   }
 
-  setLang(language: string) {
-    const lang = language.toLowerCase();
-    this.translate.use(lang || 'en');
-    this.loggedOutLanguageSubject.next(language as Language);
-    localStorage.setItem('lang', lang);
+  setLang(value: string) {
+    const language = parseLanguage(value);
+    if (!language) return;
+
+    const code = language.toLowerCase();
+    this.translate.use(code);
+    this.loggedOutLanguageSubject.next(language);
+    localStorage.setItem('lang', code);
   }
 
   logout() {
@@ -53,7 +56,6 @@ export class UserService {
         this.clearCachedImage();
       },
     });
-    this.setLang(this.loggedOutLanguageSubject.getValue());
   }
 
   fetchUser() {

@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { BehaviorSubject } from 'rxjs';
+import { Language } from '../model/Language';
+import { User } from '../model/User';
 import { UserService } from '../services/auth-service/user.service';
 import { AppComponent } from './app.component';
 
@@ -10,7 +12,12 @@ import { AppComponent } from './app.component';
 class TestPage {}
 
 describe('AppComponent', () => {
+  let user$: BehaviorSubject<User | null>;
+  let loggedOutLanguage$: BehaviorSubject<Language>;
+
   beforeEach(async () => {
+    user$ = new BehaviorSubject<User | null>(null);
+    loggedOutLanguage$ = new BehaviorSubject<Language>('EN');
     await TestBed.configureTestingModule({
       imports: [AppComponent],
       providers: [
@@ -21,7 +28,7 @@ describe('AppComponent', () => {
         provideTranslateService(),
         {
           provide: UserService,
-          useValue: { user$: of(null), loggedOutLanguage$: of('EN') },
+          useValue: { user$, loggedOutLanguage$ },
         },
       ],
     }).compileComponents();
@@ -65,5 +72,27 @@ describe('AppComponent', () => {
     await router.navigateByUrl('/');
     fixture.detectChanges();
     expect(host.querySelector('app-footer')).not.toBeNull();
+  });
+
+  it('restores the latest guest language when the user logs out', () => {
+    loggedOutLanguage$.next('DE');
+    TestBed.createComponent(AppComponent);
+    const translate = TestBed.inject(TranslateService);
+    expect(translate.getCurrentLang()).toBe('de');
+
+    user$.next({
+      email: 'user@example.com',
+      name: 'Example User',
+      username: 'example',
+      roles: [],
+      language: 'HR',
+      theme: 'DARK',
+      uuid: 'example',
+    });
+    expect(translate.getCurrentLang()).toBe('hr');
+
+    loggedOutLanguage$.next('EN');
+    user$.next(null);
+    expect(translate.getCurrentLang()).toBe('en');
   });
 });
