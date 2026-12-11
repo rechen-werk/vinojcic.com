@@ -1,5 +1,5 @@
-import { Language } from "./Language";
-import { Theme } from "./Theme";
+import { Language } from './Language';
+import { Theme } from './Theme';
 
 export interface User {
   email: string;

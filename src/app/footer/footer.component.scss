@@ -1,4 +1,4 @@
-:host{
+:host {
   width: 100%;
   padding: 0;
   margin: auto 0 0;
@@ -27,12 +27,14 @@
         white-space: nowrap;
       }
     }
-    @media (min-width: 768px) { // TODO: use breakpoint mixin somehow later
+    @media (min-width: 768px) {
+      // TODO: use breakpoint mixin somehow later
       .social-media {
         margin: 0 20%;
       }
     }
-    @media (min-width: 992px) { // TODO: use breakpoint mixin somehow later
+    @media (min-width: 992px) {
+      // TODO: use breakpoint mixin somehow later
       .social-media {
         margin: 0 30%;
       }

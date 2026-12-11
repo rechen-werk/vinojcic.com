@@ -8,9 +8,8 @@ describe('SubmitButton', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SubmitButton]
-    })
-    .compileComponents();
+      imports: [SubmitButton],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SubmitButton);
     component = fixture.componentInstance;

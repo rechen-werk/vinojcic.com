@@ -1,12 +1,12 @@
-import { Injectable } from "@angular/core";
-import {HttpClient} from "@angular/common/http";
-import {environment} from "../../environments/environment";
-import {User} from "../../model/User";
-import {BehaviorSubject, catchError, firstValueFrom, of, tap} from "rxjs";
-import {NotificationService} from "../../app/components/notifications/NotificationService";
-import {OkStatusMessage} from "../../model/OkStatusMessage";
-import {TranslateService} from "@ngx-translate/core";
-import {Language} from "../../model/Language";
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { User } from '../../model/User';
+import { BehaviorSubject, catchError, firstValueFrom, of, tap } from 'rxjs';
+import { NotificationService } from '../../app/components/notifications/NotificationService';
+import { OkStatusMessage } from '../../model/OkStatusMessage';
+import { TranslateService } from '@ngx-translate/core';
+import { Language } from '../../model/Language';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -20,15 +20,17 @@ export class UserService {
   private imageLoaded = false;
   private imageLoading = false;
 
-  private readonly loggedOutLanguageSubject = new BehaviorSubject<Language>("EN");
+  private readonly loggedOutLanguageSubject = new BehaviorSubject<Language>('EN');
   readonly loggedOutLanguage$ = this.loggedOutLanguageSubject.asObservable();
 
   constructor(
     private http: HttpClient,
     private notification: NotificationService,
-    private translate: TranslateService
+    private translate: TranslateService,
   ) {
-    this.loggedOutLanguageSubject.next((localStorage.getItem('lang') ?? this.translate.getBrowserLang() ?? 'EN').toUpperCase() as Language);
+    this.loggedOutLanguageSubject.next(
+      (localStorage.getItem('lang') ?? this.translate.getBrowserLang() ?? 'EN').toUpperCase() as Language,
+    );
     this.fetchUser();
     this.fetchImage();
   }
@@ -41,26 +43,24 @@ export class UserService {
   }
 
   logout() {
-    this.http.post<string>(`${environment.API_BASE_URL}/auth/logout`, {}, { withCredentials: true })
-      .subscribe({
-        next: () => {
-          this.userSubject.next(null);
-          this.clearCachedImage();
-        },
-        error: () => {
-          this.userSubject.next(null);
-          this.clearCachedImage();
-        }
-      });
+    this.http.post<string>(`${environment.API_BASE_URL}/auth/logout`, {}, { withCredentials: true }).subscribe({
+      next: () => {
+        this.userSubject.next(null);
+        this.clearCachedImage();
+      },
+      error: () => {
+        this.userSubject.next(null);
+        this.clearCachedImage();
+      },
+    });
     this.setLang(this.loggedOutLanguageSubject.getValue());
   }
 
   fetchUser() {
-    this.http.get<User | null>(`${environment.API_BASE_URL}/auth/user`, { withCredentials: true })
-      .subscribe({
-        next: user => this.userSubject.next(user),
-        error: () => this.userSubject.next(null)
-      });
+    this.http.get<User | null>(`${environment.API_BASE_URL}/auth/user`, { withCredentials: true }).subscribe({
+      next: (user) => this.userSubject.next(user),
+      error: () => this.userSubject.next(null),
+    });
   }
 
   fetchImage() {
@@ -68,7 +68,8 @@ export class UserService {
 
     this.imageLoading = true;
 
-    this.http.get(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true, responseType: 'blob' })
+    this.http
+      .get(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true, responseType: 'blob' })
       .pipe(catchError(() => of(null)))
       .subscribe({
         next: (blob) => {
@@ -81,7 +82,7 @@ export class UserService {
           }
           this.setCachedImageFromBlob(blob);
         },
-        error: () => this.imageLoading = false
+        error: () => (this.imageLoading = false),
       });
   }
 
@@ -104,7 +105,6 @@ export class UserService {
     this.imageLoading = false;
   }
 
-
   getRoles() {
     return this.http.get<string[]>(`${environment.API_BASE_URL}/auth/me`, { withCredentials: true });
   }
@@ -114,30 +114,41 @@ export class UserService {
   }
 
   checkUUID(uuid: string, purpose: string) {
-    return this.http.get<boolean>(`${environment.API_BASE_URL}/auth/check/${purpose}/${uuid}`, { withCredentials: true })
+    return this.http
+      .get<boolean>(`${environment.API_BASE_URL}/auth/check/${purpose}/${uuid}`, { withCredentials: true })
       .pipe(
-        tap(valid => {
-          if (!valid)
-            this.notification.error(this.translate.instant('base.invalid-url'));
-        }));
+        tap((valid) => {
+          if (!valid) this.notification.error(this.translate.instant('base.invalid-url'));
+        }),
+      );
   }
 
   async updateUserSettings(user: User, updateImage: boolean, image: File | undefined) {
     try {
-      const res1 = await firstValueFrom(this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-settings`, user, {withCredentials: true}));
+      const res1 = await firstValueFrom(
+        this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-settings`, user, {
+          withCredentials: true,
+        }),
+      );
       let res2;
       if (updateImage) {
         if (image) {
           const form = new FormData();
           form.append('file', image!);
 
-          res2 = await firstValueFrom(this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-image`, form, { withCredentials: true }));
+          res2 = await firstValueFrom(
+            this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-image`, form, {
+              withCredentials: true,
+            }),
+          );
         } else {
-          res2 = await firstValueFrom(this.http.delete<OkStatusMessage>(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true }));
+          res2 = await firstValueFrom(
+            this.http.delete<OkStatusMessage>(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true }),
+          );
         }
         this.refreshImage();
       }
-      this.notification.success(res1.message + (res2 ? "\n"+res2.message : ""));
+      this.notification.success(res1.message + (res2 ? '\n' + res2.message : ''));
       this.fetchUser();
     } catch (err: any) {
       this.notification.error(err.error.message);
@@ -146,7 +157,13 @@ export class UserService {
 
   async updatePassword(oldPassword: string, password: string) {
     try {
-      const res = await firstValueFrom(this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-password`, { oldPassword, password }, {withCredentials: true}));
+      const res = await firstValueFrom(
+        this.http.post<OkStatusMessage>(
+          `${environment.API_BASE_URL}/auth/update-password`,
+          { oldPassword, password },
+          { withCredentials: true },
+        ),
+      );
       this.notification.success(res.message);
     } catch (err: any) {
       this.notification.error(err.error.message);

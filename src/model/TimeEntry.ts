@@ -1,7 +1,7 @@
 export interface TimeEntry {
   titleKey: string;
   subtitleKey: string;
-  monthFrom?: number
+  monthFrom?: number;
   yearFrom?: number;
   monthTo?: number;
   yearTo?: number;

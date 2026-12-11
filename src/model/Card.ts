@@ -11,5 +11,8 @@ export interface Card {
 }
 
 export enum Position {
-  TOP, BOTTOM, LEFT, RIGHT
+  TOP,
+  BOTTOM,
+  LEFT,
+  RIGHT,
 }

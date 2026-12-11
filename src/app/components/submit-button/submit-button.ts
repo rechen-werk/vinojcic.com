@@ -1,4 +1,4 @@
-import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'submit-button',
@@ -9,15 +9,15 @@ import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 })
 export class SubmitButton {
   inProgress = false;
-  @Input({required: true}) text!: string;
-  @Input({required: true}) action!: () => Promise<void>;
+  @Input({ required: true }) text!: string;
+  @Input({ required: true }) action!: () => Promise<void>;
   @Input() disabled = false;
 
   async run() {
     if (this.inProgress) return;
     this.inProgress = true;
     try {
-      await this.action().then()
+      await this.action().then();
     } finally {
       this.inProgress = false;
     }

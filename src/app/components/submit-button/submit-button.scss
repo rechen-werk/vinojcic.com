@@ -16,8 +16,9 @@
     border-radius: 50%;
     border: 3px solid #ffffff;
     background-color: transparent;
-    animation: spinner-1 1s infinite linear alternate,
-    spinner-2 2s infinite linear;
+    animation:
+      spinner-1 1s infinite linear alternate,
+      spinner-2 2s infinite linear;
   }
 }
 

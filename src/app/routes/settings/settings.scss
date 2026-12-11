@@ -21,9 +21,9 @@
   height: fit-content;
   gap: 1rem;
   padding: 1.5rem;
-  border: 1px solid rgba(255,255,255,.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
-  background: rgba(255,255,255,.03);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .avatar-section {
@@ -59,7 +59,7 @@
   height: 160px;
 
   &:focus-visible {
-    outline: 3px solid rgba(255,255,255,.6);
+    outline: 3px solid rgba(255, 255, 255, 0.6);
     outline-offset: 6px;
   }
 
@@ -68,7 +68,7 @@
     height: 160px;
     object-fit: cover;
     border-radius: 25%;
-    border: 3px solid rgba(255,255,255,.2);
+    border: 3px solid rgba(255, 255, 255, 0.2);
   }
 }
 .avatar-overlay {
@@ -85,23 +85,24 @@
   transition: opacity 140ms ease;
 }
 
-.avatar-pencil, .avatar-trash {
+.avatar-pencil,
+.avatar-trash {
   width: 44px;
   height: 44px;
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(0,0,0,.45);
-  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 
   svg {
     width: 24px;
     height: 24px;
-    fill: rgba(255,255,255,.9);
+    fill: rgba(255, 255, 255, 0.9);
   }
 
   &:hover {
-    background: rgba(0,0,0,.65);
+    background: rgba(0, 0, 0, 0.65);
   }
 }
 
@@ -122,7 +123,6 @@
 }
 
 @media (max-width: 768px) {
-
   .settings-grid {
     grid-template-columns: 1fr;
   }

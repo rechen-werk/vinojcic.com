@@ -1,6 +1,7 @@
 <div class="toast-container">
   @for (notification of notifications$ | async; track notification.id) {
-    <div class="toast"
+    <div
+      class="toast"
       [class.success]="notification.type === 'success'"
       [class.error]="notification.type === 'error'"
       [class.warning]="notification.type === 'warning'"

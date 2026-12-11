@@ -116,7 +116,8 @@
       color: #ff6b6b;
     }
 
-    div.left, div.right {
+    div.left,
+    div.right {
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -145,4 +146,3 @@
     display: none;
   }
 }
-

@@ -1,44 +1,37 @@
-import {Component, ChangeDetectionStrategy} from '@angular/core';
-import {Router, RouterLink} from "@angular/router";
-import {User} from "../../model/User";
-import {AsyncPipe, NgOptimizedImage} from "@angular/common";
-import {UserService} from "../../services/auth-service/user.service";
-import {TranslatePipe, TranslateService} from "@ngx-translate/core";
-import {FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {Language} from "../../model/Language";
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { User } from '../../model/User';
+import { AsyncPipe, NgOptimizedImage } from '@angular/common';
+import { UserService } from '../../services/auth-service/user.service';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Language } from '../../model/Language';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [
-    RouterLink,
-    NgOptimizedImage,
-    AsyncPipe,
-    TranslatePipe,
-    ReactiveFormsModule,
-    FormsModule
-  ],
+  imports: [RouterLink, NgOptimizedImage, AsyncPipe, TranslatePipe, ReactiveFormsModule, FormsModule],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
   isUserMenuOpen = false;
   currentUser: User | null = null;
-  loggedOutLanguage: Language = "EN";
+  loggedOutLanguage: Language = 'EN';
 
   constructor(
     private router: Router,
-    protected userService: UserService
+    protected userService: UserService,
   ) {
     if (window.self === window.top) {
-      this.userService.user$.subscribe(cu => this.currentUser = cu);
-      this.userService.loggedOutLanguage$.subscribe(l => this.loggedOutLanguage = l);
+      this.userService.user$.subscribe((cu) => (this.currentUser = cu));
+      this.userService.loggedOutLanguage$.subscribe((l) => (this.loggedOutLanguage = l));
     }
   }
 
   async clickOnLogo() {
-      await this.router.navigateByUrl("/");
+    await this.router.navigateByUrl('/');
   }
 
   toggleUserManu(): void {
@@ -51,12 +44,12 @@ export class HeaderComponent {
 
   async onLogout() {
     this.userService.logout();
-    await this.router.navigateByUrl("/");
+    await this.router.navigateByUrl('/');
   }
 
   async onSettings() {
     this.closeUserMenu();
-    await this.router.navigateByUrl("/settings");
+    await this.router.navigateByUrl('/settings');
   }
 
   setLanguage(language: string): void {
@@ -64,5 +57,4 @@ export class HeaderComponent {
     this.closeUserMenu();
     this.userService.setLang(language);
   }
-
 }

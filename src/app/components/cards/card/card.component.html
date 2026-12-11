@@ -1,56 +1,57 @@
 @if (card.link) {
-<a [href]="card.link">
-  <ng-container [ngTemplateOutlet]="cardContent"/>
-</a>
+  <a [href]="card.link">
+    <ng-container [ngTemplateOutlet]="cardContent" />
+  </a>
 } @else {
-  <ng-container [ngTemplateOutlet]="cardContent"/>
+  <ng-container [ngTemplateOutlet]="cardContent" />
 }
 
 <ng-template #cardContent>
-  <div class="card container"
-       [style.height.px]="cardHeight"
-       [style.width.px]="cardWidth"
-    >
+  <div class="card container" [style.height.px]="cardHeight" [style.width.px]="cardWidth">
     @if (card.imgPosition === Position.TOP || card.imgPosition === Position.LEFT) {
-      <div class="image"
-           [ngClass]="{
-            'top': card.imgPosition === Position.TOP,
-            'left': card.imgPosition === Position.LEFT
-           }"
-           [style]="'background-image: url(' + card.img + ')'">
-      </div>
+      <div
+        class="image"
+        [ngClass]="{
+          top: card.imgPosition === Position.TOP,
+          left: card.imgPosition === Position.LEFT,
+        }"
+        [style]="'background-image: url(' + card.img + ')'"></div>
     }
-    <div class="content"
-         [ngClass]="{
-          'bottom': card.imgPosition === Position.TOP,
-          'right': card.imgPosition === Position.LEFT,
-          'top': card.imgPosition === Position.BOTTOM,
-          'left': card.imgPosition === Position.RIGHT
-         }"
-    >
+    <div
+      class="content"
+      [ngClass]="{
+        bottom: card.imgPosition === Position.TOP,
+        right: card.imgPosition === Position.LEFT,
+        top: card.imgPosition === Position.BOTTOM,
+        left: card.imgPosition === Position.RIGHT,
+      }">
       <h4>
         {{ card.titleKey | translate }}
       </h4>
       @if (card.topicKey || card.year) {
         <p class="topic-date secondary">
-          {{ card.topicKey | translate }} {{ card.topicKey && card.year ? '•' : '' }} {{ "time.dmy" | translate:{
-          day: card.day,
-          month: ('time.month.' + card.month) | translate,
-          year: card.year
-        } }}
-
+          {{ card.topicKey | translate }} {{ card.topicKey && card.year ? '•' : '' }}
+          {{
+            'time.dmy'
+              | translate
+                : {
+                    day: card.day,
+                    month: 'time.month.' + card.month | translate,
+                    year: card.year,
+                  }
+          }}
         </p>
       }
       <p class="description" [innerHTML]="card.descriptionKey | translate"></p>
     </div>
     @if (card.imgPosition === Position.BOTTOM || card.imgPosition === Position.RIGHT) {
-      <div class="image"
-           [ngClass]="{
-            'bottom': card.imgPosition === Position.BOTTOM,
-            'right': card.imgPosition === Position.RIGHT
-           }"
-           [style]="'background-image: url(' + card.img + ')'">
-      </div>
+      <div
+        class="image"
+        [ngClass]="{
+          bottom: card.imgPosition === Position.BOTTOM,
+          right: card.imgPosition === Position.RIGHT,
+        }"
+        [style]="'background-image: url(' + card.img + ')'"></div>
     }
   </div>
 </ng-template>

@@ -1,7 +1,12 @@
 <div class="container navbar">
   <div class="left">
     <button (click)="clickOnLogo()">
-      <img class="logo" ngSrc="assets/favicon/apple-icon-180x180.png" alt="{{ 'header.image-alt-logo' | translate }}" height="180" width="180"/>
+      <img
+        class="logo"
+        ngSrc="assets/favicon/apple-icon-180x180.png"
+        alt="{{ 'header.image-alt-logo' | translate }}"
+        height="180"
+        width="180" />
       {{ 'header.home' | translate }}
     </button>
     <a class="navbar" [routerLink]="['/contact']">{{ 'header.contact' | translate }}</a>
@@ -10,14 +15,31 @@
   <div class="right">
     @if (currentUser == null) {
       <div class="user-menu-wrapper" (document:click)="closeUserMenu()" (click)="$event.stopPropagation()">
-        <button (click)="toggleUserManu()" class="user-button" style="border: 1px solid lightgray;">
-          <img src="assets/lang-img/{{loggedOutLanguage}}.png" alt="{{loggedOutLanguage}}.png" class="lang-flag" height="30" width="45">
+        <button (click)="toggleUserManu()" class="user-button" style="border: 1px solid lightgray">
+          <img
+            src="assets/lang-img/{{ loggedOutLanguage }}.png"
+            alt="{{ loggedOutLanguage }}.png"
+            class="lang-flag"
+            height="30"
+            width="45" />
         </button>
         @if (isUserMenuOpen) {
           <div class="user-dropdown">
-            @for (lang of [{lang: 'EN', name: 'English'}, {lang: 'DE', name: 'Deutsch'}, {lang: 'HR', name: 'Hrvatski'}]; track lang.lang) {
-              <button class="menu-item" role="radio" [attr.aria-checked]="loggedOutLanguage === lang.lang" [class.selected]="loggedOutLanguage === lang.lang" (click)="setLanguage(lang.lang)">
-                <img src="/assets/lang-img/{{lang.lang}}.png" alt="{{lang.name}}" height="30" width="45">
+            @for (
+              lang of [
+                { lang: 'EN', name: 'English' },
+                { lang: 'DE', name: 'Deutsch' },
+                { lang: 'HR', name: 'Hrvatski' },
+              ];
+              track lang.lang
+            ) {
+              <button
+                class="menu-item"
+                role="radio"
+                [attr.aria-checked]="loggedOutLanguage === lang.lang"
+                [class.selected]="loggedOutLanguage === lang.lang"
+                (click)="setLanguage(lang.lang)">
+                <img src="/assets/lang-img/{{ lang.lang }}.png" alt="{{ lang.name }}" height="30" width="45" />
                 <span class="lang-text">{{ lang.name }}</span>
               </button>
             }
@@ -25,28 +47,25 @@
         }
       </div>
     } @else {
-      <div class="user-menu-wrapper"
-           (document:click)="closeUserMenu()"
-           (click)="$event.stopPropagation()">
+      <div class="user-menu-wrapper" (document:click)="closeUserMenu()" (click)="$event.stopPropagation()">
         <button (click)="toggleUserManu()" class="user-button">
           <div class="username">
             {{ currentUser.name }}
           </div>
-          <img class="profile-picture" [src]="(userService.image$ | async) || 'assets/svgs/default-user.svg'" alt="{{ 'base.image-alt-profile' | translate }}"/>
+          <img
+            class="profile-picture"
+            [src]="(userService.image$ | async) || 'assets/svgs/default-user.svg'"
+            alt="{{ 'base.image-alt-profile' | translate }}" />
         </button>
 
         @if (isUserMenuOpen) {
           <div class="user-dropdown">
             <div class="user-info">
-              <div class="line name">
-                {{ currentUser.name }} ({{ currentUser.username }})
-              </div>
+              <div class="line name">{{ currentUser.name }} ({{ currentUser.username }})</div>
               <div class="line email">
                 {{ currentUser.email }}
               </div>
-              <div class="line roles">
-                {{ 'header.roles' | translate }}: {{ currentUser.roles.join(', ') }}
-              </div>
+              <div class="line roles">{{ 'header.roles' | translate }}: {{ currentUser.roles.join(', ') }}</div>
             </div>
 
             <div class="menu-separator"></div>

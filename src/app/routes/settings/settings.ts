@@ -1,18 +1,14 @@
-import {Component, ElementRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
-import {SubmitButton} from "../../components/submit-button/submit-button";
-import {FormsModule} from "@angular/forms";
-import {User} from "../../../model/User";
-import {UserService} from "../../../services/auth-service/user.service";
-import {NotificationService} from "../../components/notifications/NotificationService";
-import {TranslatePipe, TranslateService} from "@ngx-translate/core";
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { SubmitButton } from '../../components/submit-button/submit-button';
+import { FormsModule } from '@angular/forms';
+import { User } from '../../../model/User';
+import { UserService } from '../../../services/auth-service/user.service';
+import { NotificationService } from '../../components/notifications/NotificationService';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'settings',
-  imports: [
-    SubmitButton,
-    FormsModule,
-    TranslatePipe
-  ],
+  imports: [SubmitButton, FormsModule, TranslatePipe],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.scss',
@@ -22,7 +18,7 @@ export class Settings {
   password = {
     currentPassword: '',
     confirmPassword: '',
-    newPassword: ''
+    newPassword: '',
   };
 
   @ViewChild('profileImageInput')
@@ -34,10 +30,10 @@ export class Settings {
   constructor(
     private userService: UserService,
     private notification: NotificationService,
-    private translate: TranslateService
+    private translate: TranslateService,
   ) {
-    userService.user$.subscribe(user => user && (this.user = { ...user}))
-    userService.image$.subscribe(image => (this.profileImagePreview = image))
+    userService.user$.subscribe((user) => user && (this.user = { ...user }));
+    userService.image$.subscribe((image) => (this.profileImagePreview = image));
   }
 
   triggerProfileImagePicker(): void {
@@ -53,14 +49,12 @@ export class Settings {
   onProfileImageSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
-    if (!file)
-      return;
+    if (!file) return;
 
     this.profileImageFile = file;
     const reader = new FileReader();
     reader.onload = () => {
-      this.profileImagePreview =
-        reader.result as string;
+      this.profileImagePreview = reader.result as string;
     };
     reader.readAsDataURL(file);
     this.profileImageUpdated = true;
@@ -76,6 +70,6 @@ export class Settings {
       this.notification.info(this.translate.instant('base.passwords-no-match'));
       return;
     }
-    await this.userService.updatePassword(this.password.currentPassword, this.password.newPassword)
+    await this.userService.updatePassword(this.password.currentPassword, this.password.newPassword);
   };
 }

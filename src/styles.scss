@@ -1,5 +1,5 @@
-@import "variables";
-@import "animations";
+@import 'variables';
+@import 'animations';
 
 $s-screen: 576px;
 $m-screen: 768px;
@@ -64,7 +64,7 @@ $xl-screen: 1200px;
   .danger-btn {
     width: auto !important;
     margin: 0 !important;
-    padding: .5rem .8rem !important;
+    padding: 0.5rem 0.8rem !important;
     font-size: 14px !important;
     background: #4a1111 !important;
     border-color: #aa3a3a !important;
@@ -82,7 +82,9 @@ $xl-screen: 1200px;
       font-size: 1rem;
     }
 
-    input, textarea, button {
+    input,
+    textarea,
+    button {
       width: 100%;
       padding: 10px;
       margin-bottom: 15px;
@@ -104,7 +106,8 @@ $xl-screen: 1200px;
     font-size: 1rem;
   }
 
-  button, input[type="submit"] {
+  button,
+  input[type='submit'] {
     background-color: black;
     color: white;
     border: 1px solid white;
@@ -119,7 +122,8 @@ $xl-screen: 1200px;
     }
   }
 
-  input, textarea {
+  input,
+  textarea {
     background-color: #000000;
     color: #ffffff;
     border: 2px solid white;
@@ -141,27 +145,37 @@ $xl-screen: 1200px;
     text-decoration: none;
   }
 
-  p, a, tr {
+  p,
+  a,
+  tr {
     font-size: 16px;
     margin-bottom: 6px;
   }
   @media (min-width: $s-screen) {
-    p, a, tr {
+    p,
+    a,
+    tr {
       font-size: 16px;
     }
   }
   @media (min-width: $m-screen) {
-    p, a, tr {
+    p,
+    a,
+    tr {
       font-size: 18px;
     }
   }
   @media (min-width: $l-screen) {
-    p, a, tr {
+    p,
+    a,
+    tr {
       font-size: 20px;
     }
   }
   @media (min-width: $xl-screen) {
-    p, a, tr{
+    p,
+    a,
+    tr {
       font-size: 20px;
     }
   }

@@ -8,9 +8,8 @@ describe('TimelineEntry', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TimelineEntry]
-    })
-    .compileComponents();
+      imports: [TimelineEntry],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(TimelineEntry);
     component = fixture.componentInstance;

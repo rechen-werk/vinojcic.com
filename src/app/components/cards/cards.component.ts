@@ -6,31 +6,27 @@ import {
   HostListener,
   Input,
   OnDestroy,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
-import {Card} from "../../../model/Card";
-import {CardComponent} from "./card/card.component";
-import {NgClass, NgForOf} from "@angular/common";
+import { Card } from '../../../model/Card';
+import { CardComponent } from './card/card.component';
+import { NgClass, NgForOf } from '@angular/common';
 
 @Component({
   selector: 'cards',
   standalone: true,
-  imports: [
-    CardComponent,
-    NgForOf,
-    NgClass
-  ],
+  imports: [CardComponent, NgForOf, NgClass],
   templateUrl: './cards.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './cards.component.scss'
+  styleUrl: './cards.component.scss',
 })
 export class CardsComponent implements AfterViewInit, OnDestroy {
-  @Input({required: true}) cards!: Card[]
+  @Input({ required: true }) cards!: Card[];
 
   constructor(
     private ref: ChangeDetectorRef,
-    private elem: ElementRef
-  ) { }
+    private elem: ElementRef,
+  ) {}
 
   private resizeObserver!: ResizeObserver;
   protected visible!: Card[];
@@ -83,7 +79,6 @@ export class CardsComponent implements AfterViewInit, OnDestroy {
     this.cardIndex = index;
     dots[this.cardIndex].classList.add('active');
     this.refreshCards();
-
   }
 
   private refreshCards() {
