@@ -8,7 +8,6 @@ import { UserService } from '../../../services/auth-service/user.service';
 import { SubmitButton } from '../../components/submit-button/submit-button';
 import { firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../components/notifications/NotificationService';
-import { OkStatusMessage } from '../../../model/OkStatusMessage';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ForgotPassword } from '../forgot-password/forgot-password';
 import { DialogService } from '../../components/dialogs/DialogService';
@@ -37,7 +36,7 @@ export class LoginComponent implements OnInit {
   loginAction = async (): Promise<void> => {
     try {
       await firstValueFrom(
-        this.http.post<OkStatusMessage>(
+        this.http.post(
           `${environment.API_BASE_URL}/auth/login`,
           {
             username: this.loginForm.value.username,
@@ -49,8 +48,8 @@ export class LoginComponent implements OnInit {
       this.userService.fetchUser();
       this.userService.refreshImage();
       await this.router.navigateByUrl('/dashboard');
-    } catch (err: any) {
-      this.notification.error(err.error.message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   };
 

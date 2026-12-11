@@ -7,7 +7,7 @@ import { UserService } from '../../../services/auth-service/user.service';
 import { SubmitButton } from '../../components/submit-button/submit-button';
 import { firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../components/notifications/NotificationService';
-import { OkStatusMessage } from '../../../model/OkStatusMessage';
+import { ApiMessage } from '../../../model/ApiMessage';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -53,7 +53,7 @@ export class RegisterComponent {
     }
     try {
       const res = await firstValueFrom(
-        this.http.post<OkStatusMessage>(
+        this.http.post<ApiMessage>(
           `${environment.API_BASE_URL}/auth/register`,
           {
             uuid: this.uuid,
@@ -64,10 +64,10 @@ export class RegisterComponent {
         ),
       );
       this.userService.fetchUser();
-      this.notification.success(res.message);
+      this.notification.apiSuccess(res);
       await this.router.navigateByUrl('/dashboard');
-    } catch (err: any) {
-      this.notification.error(err.message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   };
 }

@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 import { UserService } from '../../../services/auth-service/user.service';
 import { NotificationService } from '../../components/notifications/NotificationService';
 import { firstValueFrom } from 'rxjs';
-import { OkStatusMessage } from '../../../model/OkStatusMessage';
+import { ApiMessage } from '../../../model/ApiMessage';
 
 @Component({
   selector: 'app-reset-password',
@@ -56,7 +56,7 @@ export class ResetPassword {
     }
     try {
       const res = await firstValueFrom(
-        this.http.post<OkStatusMessage>(
+        this.http.post<ApiMessage>(
           `${environment.API_BASE_URL}/auth/reset-password`,
           {
             uuid: this.uuid,
@@ -67,10 +67,10 @@ export class ResetPassword {
       );
       this.userService.fetchUser();
       this.userService.refreshImage();
-      this.notification.success(res.message);
+      this.notification.apiSuccess(res);
       await this.router.navigateByUrl('/login');
-    } catch (err: any) {
-      this.notification.error(err.message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   };
 }

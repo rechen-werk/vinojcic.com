@@ -3,7 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SubmitButton } from '../../components/submit-button/submit-button';
 import { FormsModule, NgForm } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { OkStatusMessage } from '../../../model/OkStatusMessage';
+import { ApiMessage } from '../../../model/ApiMessage';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { NotificationService } from '../../components/notifications/NotificationService';
@@ -25,8 +25,8 @@ export class ForgotPassword {
 
   forgotPasswordAction = async (): Promise<void> => {
     try {
-      let message = await firstValueFrom(
-        this.http.post<OkStatusMessage>(
+      const message = await firstValueFrom(
+        this.http.post<ApiMessage>(
           `${environment.API_BASE_URL}/auth/request-password-reset`,
           {
             email: this.forgotPasswordForm.value.email,
@@ -34,9 +34,9 @@ export class ForgotPassword {
           { withCredentials: true },
         ),
       );
-      this.notification.success(message.message);
-    } catch (err: any) {
-      this.notification.error(err.error.message);
+      this.notification.apiSuccess(message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   };
 }

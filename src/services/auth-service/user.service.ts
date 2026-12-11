@@ -4,7 +4,7 @@ import { environment } from '../../environments/environment';
 import { User } from '../../model/User';
 import { BehaviorSubject, catchError, firstValueFrom, of, tap } from 'rxjs';
 import { NotificationService } from '../../app/components/notifications/NotificationService';
-import { OkStatusMessage } from '../../model/OkStatusMessage';
+import { ApiMessage } from '../../model/ApiMessage';
 import { TranslateService } from '@ngx-translate/core';
 import { Language, parseLanguage } from '../../model/Language';
 
@@ -128,47 +128,49 @@ export class UserService {
   async updateUserSettings(user: User, updateImage: boolean, image: File | undefined) {
     try {
       const res1 = await firstValueFrom(
-        this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-settings`, user, {
+        this.http.post<ApiMessage>(`${environment.API_BASE_URL}/auth/update-settings`, user, {
           withCredentials: true,
         }),
       );
-      let res2;
+      const messages: [ApiMessage, ...ApiMessage[]] = [res1];
       if (updateImage) {
         if (image) {
           const form = new FormData();
           form.append('file', image!);
 
-          res2 = await firstValueFrom(
-            this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/auth/update-image`, form, {
+          const message = await firstValueFrom(
+            this.http.post<ApiMessage>(`${environment.API_BASE_URL}/auth/update-image`, form, {
               withCredentials: true,
             }),
           );
+          messages.push(message);
         } else {
-          res2 = await firstValueFrom(
-            this.http.delete<OkStatusMessage>(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true }),
+          const message = await firstValueFrom(
+            this.http.delete<ApiMessage>(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true }),
           );
+          messages.push(message);
         }
         this.refreshImage();
       }
-      this.notification.success(res1.message + (res2 ? '\n' + res2.message : ''));
+      this.notification.apiSuccess(...messages);
       this.fetchUser();
-    } catch (err: any) {
-      this.notification.error(err.error.message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   }
 
   async updatePassword(oldPassword: string, password: string) {
     try {
       const res = await firstValueFrom(
-        this.http.post<OkStatusMessage>(
+        this.http.post<ApiMessage>(
           `${environment.API_BASE_URL}/auth/update-password`,
           { oldPassword, password },
           { withCredentials: true },
         ),
       );
-      this.notification.success(res.message);
-    } catch (err: any) {
-      this.notification.error(err.error.message);
+      this.notification.apiSuccess(res);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   }
 }

@@ -1,14 +1,14 @@
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { FormsModule, NgForm } from '@angular/forms';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
 import { finalize, firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 import { Role } from '../../../../model/Role';
-import { OkStatusMessage } from '../../../../model/OkStatusMessage';
+import { ApiMessage } from '../../../../model/ApiMessage';
 import { NgClass } from '@angular/common';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
 import { AgentAccess } from './agent-access';
 
@@ -31,7 +31,6 @@ export class AdminPanel {
   constructor(
     private http: HttpClient,
     private notification: NotificationService,
-    private translate: TranslateService,
   ) {
     this.getUsers();
     this.getInvitedUsers();
@@ -73,7 +72,7 @@ export class AdminPanel {
   inviteUserAction = async (): Promise<void> => {
     try {
       const res = await firstValueFrom(
-        this.http.post<OkStatusMessage>(
+        this.http.post<ApiMessage>(
           `${environment.API_BASE_URL}/admin/users/add`,
           {
             name: this.inviteForm.value.name,
@@ -82,11 +81,11 @@ export class AdminPanel {
           { withCredentials: true },
         ),
       );
-      this.notification.success(res.message);
+      this.notification.apiSuccess(res);
       this.inviteForm.resetForm();
       this.getInvitedUsers();
-    } catch (err: any) {
-      this.notification.error(err.error.message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   };
 
@@ -97,29 +96,27 @@ export class AdminPanel {
     }
     try {
       await firstValueFrom(
-        this.http.post<OkStatusMessage>(`${environment.API_BASE_URL}/admin/roles/create`, this.newRoleName, {
+        this.http.post(`${environment.API_BASE_URL}/admin/roles/create`, this.newRoleName, {
           withCredentials: true,
         }),
       );
       this.newRoleName = '';
       this.getRoles();
-    } catch (err: any) {
-      this.notification.error(err.error.message);
+    } catch (err) {
+      this.notification.apiError(err);
     }
   };
 
   deleteRole(role: Role) {
-    this.http
-      .delete<OkStatusMessage>(`${environment.API_BASE_URL}/admin/roles/${role.name}`, { withCredentials: true })
-      .subscribe({
-        next: () => {
-          this.getRoles();
-          this.getUsers();
-        },
-        error: (err) => {
-          this.notification.error(err.error.message);
-        },
-      });
+    this.http.delete(`${environment.API_BASE_URL}/admin/roles/${role.name}`, { withCredentials: true }).subscribe({
+      next: () => {
+        this.getRoles();
+        this.getUsers();
+      },
+      error: (err) => {
+        this.notification.apiError(err);
+      },
+    });
   }
 
   deleteUser(event: Event, username: string) {
@@ -128,14 +125,14 @@ export class AdminPanel {
     if (!confirm(`Delete user "${username}"?`)) return;
 
     this.http
-      .delete<OkStatusMessage>(`${environment.API_BASE_URL}/admin/users/${username}`, { withCredentials: true })
+      .delete<ApiMessage>(`${environment.API_BASE_URL}/admin/users/${username}`, { withCredentials: true })
       .subscribe({
         next: (res) => {
-          this.notification.success(res.message);
+          this.notification.apiSuccess(res);
           this.getUsers();
         },
         error: (err) => {
-          this.notification.error(err.error.message);
+          this.notification.apiError(err);
         },
       });
   }
@@ -151,8 +148,8 @@ export class AdminPanel {
           form?.resetForm({ role: '' });
           this.getUsers();
         },
-        error: (error: HttpErrorResponse) => {
-          this.notification.error(error.error?.message || this.translate.instant('admin-panel.assign-role-error'));
+        error: (error) => {
+          this.notification.apiError(error, 'admin-panel.assign-role-error');
         },
       });
   }
@@ -165,7 +162,7 @@ export class AdminPanel {
           this.getUsers();
         },
         error: (err) => {
-          this.notification.error(err.error.message);
+          this.notification.apiError(err);
         },
       });
   }
