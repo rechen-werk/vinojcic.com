@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom, of } from 'rxjs';
+import { userEvent } from 'vitest/browser';
 import { UserService } from '../../../services/auth-service/user.service';
 import { LoginComponent } from './login.component';
 
@@ -30,10 +31,11 @@ describe('LoginComponent', () => {
     fixture.detectChanges();
   });
 
-  it('labels the password reset dialog, focuses the email field and restores focus on Escape', async () => {
+  it('labels the password reset dialog, traps keyboard focus and restores it on Escape', async () => {
     const host: HTMLElement = fixture.nativeElement;
     const trigger = host.querySelector<HTMLButtonElement>('.forgot-password-trigger')!;
-    trigger.click();
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
     await fixture.whenStable();
 
     const dialog = overlay.querySelector<HTMLElement>('[role="dialog"]')!;
@@ -41,10 +43,20 @@ describe('LoginComponent', () => {
     const email = dialog.querySelector('input[type="email"]')!;
     expect(title.textContent?.trim()).toBe('Forgot password');
     expect(dialog.getAttribute('aria-labelledby')).toBe(title.id);
-    expect(overlay.querySelector('button[aria-label="Close"]')).not.toBeNull();
+    const close = dialog.querySelector<HTMLButtonElement>('button[aria-label="Close"]')!;
+    const submit = dialog.querySelector<HTMLButtonElement>('submit-button button')!;
+    expect(close).not.toBeNull();
+    expect(submit).not.toBeNull();
     expect(document.activeElement).toBe(email);
 
-    email.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }));
+    await userEvent.tab();
+    expect(document.activeElement).toBe(submit);
+    await userEvent.tab();
+    expect(document.activeElement).toBe(close);
+    await userEvent.tab({ shift: true });
+    expect(document.activeElement).toBe(submit);
+
+    await userEvent.keyboard('{Escape}');
     await fixture.whenStable();
 
     expect(overlay.querySelector('[role="dialog"]')).toBeNull();
