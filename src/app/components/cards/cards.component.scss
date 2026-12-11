@@ -28,7 +28,7 @@
       border: none;
       background-color: transparent;
       &:hover {
-        background-color: transparentize(white, 0.9);
+        background-color: rgb(255 255 255 / 10%);
       }
       &.left > i {
         transform: translateX(-2px);

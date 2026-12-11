@@ -1,5 +1,6 @@
-@import 'variables';
-@import 'animations';
+@use 'sass:map';
+@use 'variables';
+@use 'animations';
 
 $s-screen: 576px;
 $m-screen: 768px;
@@ -7,7 +8,7 @@ $l-screen: 992px;
 $xl-screen: 1200px;
 
 @function theme($key, $theme-map) {
-  @return map-get($theme-map, $key);
+  @return map.get($theme-map, $key);
 }
 
 @mixin apply-theme($theme) {
@@ -18,25 +19,25 @@ $xl-screen: 1200px;
     width: 100%;
     height: 100%;
 
-    color: theme($text-color, $theme);
-    background-color: theme($bg-color, $theme);
+    color: theme(variables.$text-color, $theme);
+    background-color: theme(variables.$bg-color, $theme);
   }
   .navbar {
-    color: theme($text-color, $theme);
-    background-color: theme($navbar-background-color, $theme);
-    border-color: theme($navbar-border-color, $theme);
+    color: theme(variables.$text-color, $theme);
+    background-color: theme(variables.$navbar-background-color, $theme);
+    border-color: theme(variables.$navbar-border-color, $theme);
     text-decoration: none;
   }
   .footer {
-    color: theme($footer-text-color, $theme);
-    background-color: theme($footer-background-color, $theme);
+    color: theme(variables.$footer-text-color, $theme);
+    background-color: theme(variables.$footer-background-color, $theme);
   }
   .nav-border {
-    border-color: theme($navbar-border-color, $theme);
+    border-color: theme(variables.$navbar-border-color, $theme);
   }
 
   .secondary {
-    color: theme($secondary-color, $theme);
+    color: theme(variables.$secondary-color, $theme);
   }
   .normal {
     font-weight: normal;
@@ -45,7 +46,7 @@ $xl-screen: 1200px;
     font-style: italic;
   }
   .link {
-    color: theme($link-color, $theme);
+    color: theme(variables.$link-color, $theme);
     cursor: pointer;
   }
   .small {
@@ -141,7 +142,7 @@ $xl-screen: 1200px;
   }
 
   a {
-    color: theme($link-color, $theme);
+    color: theme(variables.$link-color, $theme);
     text-decoration: none;
   }
 
@@ -189,7 +190,7 @@ $xl-screen: 1200px;
     cursor: help;
   }
   .highlight {
-    color: theme($highlight-color, $theme);
+    color: theme(variables.$highlight-color, $theme);
   }
   .hidden {
     display: none;
@@ -251,7 +252,7 @@ $xl-screen: 1200px;
 html {
   width: 100%;
   height: 100%;
-  @include apply-theme($theme);
+  @include apply-theme(variables.$theme);
 }
 
 * {
