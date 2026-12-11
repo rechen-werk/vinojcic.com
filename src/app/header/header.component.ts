@@ -1,3 +1,5 @@
+import { CdkMenu, CdkMenuGroup, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger } from '@angular/cdk/menu';
+import { ConnectedPosition } from '@angular/cdk/overlay';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -10,15 +12,28 @@ import { Language } from '../../model/Language';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, NgOptimizedImage, AsyncPipe, TranslatePipe],
+  imports: [
+    RouterLink,
+    NgOptimizedImage,
+    AsyncPipe,
+    TranslatePipe,
+    CdkMenu,
+    CdkMenuGroup,
+    CdkMenuItem,
+    CdkMenuItemRadio,
+    CdkMenuTrigger,
+  ],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  isUserMenuOpen = false;
   currentUser: User | null = null;
   loggedOutLanguage: Language = 'EN';
+  protected readonly menuPositions: ConnectedPosition[] = [
+    { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 8 },
+    { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -8 },
+  ];
   protected readonly languages: ReadonlyArray<{ code: Language; name: string }> = [
     { code: 'EN', name: 'English' },
     { code: 'DE', name: 'Deutsch' },
@@ -41,26 +56,12 @@ export class HeaderComponent {
     await this.router.navigateByUrl('/');
   }
 
-  toggleUserMenu(): void {
-    this.isUserMenuOpen = !this.isUserMenuOpen;
-  }
-
-  closeUserMenu(): void {
-    this.isUserMenuOpen = false;
-  }
-
   async onLogout() {
     this.userService.logout();
     await this.router.navigateByUrl('/');
   }
 
   async onSettings() {
-    this.closeUserMenu();
     await this.router.navigateByUrl('/settings');
-  }
-
-  setLanguage(language: Language): void {
-    this.closeUserMenu();
-    this.userService.setLang(language);
   }
 }

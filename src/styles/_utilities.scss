@@ -1,0 +1,58 @@
+html {
+  .secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .normal {
+    font-weight: normal;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .link {
+    color: var(--color-link);
+    cursor: pointer;
+  }
+
+  .small {
+    font-size: small;
+  }
+
+  .tiny {
+    font-size: smaller;
+  }
+
+  .center-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .strike {
+    text-decoration: line-through;
+
+    * {
+      text-decoration: line-through;
+    }
+  }
+
+  .huh {
+    cursor: help;
+  }
+
+  .highlight {
+    color: var(--color-highlight);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .page {
+    max-width: 70%;
+    width: 700px;
+    padding: 32px;
+  }
+}

@@ -1,8 +1,12 @@
+@use 'breakpoints';
+
 :host {
   width: 100%;
   padding: 0;
   margin: auto 0 0;
   .container {
+    color: var(--color-footer-text);
+    background-color: var(--color-site-chrome);
     padding: 20px 0;
     display: flex;
     flex-direction: column;
@@ -27,14 +31,12 @@
         white-space: nowrap;
       }
     }
-    @media (min-width: 768px) {
-      // TODO: use breakpoint mixin somehow later
+    @media (min-width: breakpoints.$medium) {
       .social-media {
         margin: 0 20%;
       }
     }
-    @media (min-width: 992px) {
-      // TODO: use breakpoint mixin somehow later
+    @media (min-width: breakpoints.$large) {
       .social-media {
         margin: 0 30%;
       }

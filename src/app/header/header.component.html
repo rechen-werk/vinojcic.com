@@ -1,4 +1,4 @@
-<div class="container navbar">
+<div class="container">
   <div class="left">
     <button class="home-button" (click)="clickOnLogo()">
       <img
@@ -9,69 +9,67 @@
         width="180" />
       {{ 'header.home' | translate }}
     </button>
-    <a class="navbar" [routerLink]="['/contact']">{{ 'header.contact' | translate }}</a>
-    <a class="navbar" [routerLink]="['/login']">{{ 'header.dashboard' | translate }}</a>
+    <a routerLink="/contact">{{ 'header.contact' | translate }}</a>
+    <a routerLink="/login">{{ 'header.dashboard' | translate }}</a>
   </div>
-  <div class="right">
-    @if (currentUser == null) {
-      <div class="user-menu-wrapper" (document:click)="closeUserMenu()" (click)="$event.stopPropagation()">
-        <button
-          (click)="toggleUserMenu()"
-          class="user-button"
-          [attr.aria-expanded]="isUserMenuOpen"
-          aria-label="{{ 'base.language' | translate }}"
-          style="border: 1px solid lightgray">
-          <img src="assets/lang-img/{{ loggedOutLanguage }}.png" alt="" class="lang-flag" height="30" width="45" />
-        </button>
-        @if (isUserMenuOpen) {
-          <div class="user-dropdown" role="radiogroup" aria-label="{{ 'base.language' | translate }}">
-            @for (language of languages; track language.code) {
-              <button
-                class="menu-item"
-                role="radio"
-                [attr.aria-checked]="loggedOutLanguage === language.code"
-                (click)="setLanguage(language.code)">
-                <img src="assets/lang-img/{{ language.code }}.png" alt="" height="30" width="45" />
-                <span>{{ language.name }}</span>
-              </button>
-            }
-          </div>
-        }
-      </div>
-    } @else {
-      <div class="user-menu-wrapper" (document:click)="closeUserMenu()" (click)="$event.stopPropagation()">
-        <button (click)="toggleUserMenu()" class="user-button" [attr.aria-expanded]="isUserMenuOpen">
-          <div class="username">
-            {{ currentUser.name }}
-          </div>
-          <img
-            class="profile-picture"
-            [src]="(userService.image$ | async) || 'assets/svgs/default-user.svg'"
-            alt="{{ 'base.image-alt-profile' | translate }}" />
-        </button>
 
-        @if (isUserMenuOpen) {
-          <div class="user-dropdown">
-            <div class="user-info">
-              <div class="line name">{{ currentUser.name }} ({{ currentUser.username }})</div>
-              <div class="line email">
-                {{ currentUser.email }}
-              </div>
-              <div class="line roles">{{ 'header.roles' | translate }}: {{ currentUser.roles.join(', ') }}</div>
-            </div>
+  @if (currentUser; as user) {
+    <button
+      id="header-account-trigger"
+      class="user-button"
+      [attr.aria-label]="user.name"
+      [cdkMenuTriggerFor]="accountMenu"
+      [cdkMenuPosition]="menuPositions">
+      <span class="username">{{ user.name }}</span>
+      <img
+        class="profile-picture"
+        [src]="(userService.image$ | async) || 'assets/svgs/default-user.svg'"
+        alt="{{ 'base.image-alt-profile' | translate }}" />
+    </button>
 
-            <button class="menu-item" (click)="onSettings()">
-              {{ 'header.userSettings' | translate }}
-            </button>
-            <button class="menu-item" disabled>
-              {{ 'base.language' | translate }}
-            </button>
-            <button class="menu-item danger" (click)="onLogout()">
-              {{ 'header.logout' | translate }}
-            </button>
-          </div>
-        }
+    <ng-template #accountMenu>
+      <div cdkMenu class="user-dropdown" aria-labelledby="header-account-trigger">
+        <div class="user-info" role="presentation">
+          <div class="line name">{{ user.name }} ({{ user.username }})</div>
+          <div class="line">{{ user.email }}</div>
+          <div class="line roles">{{ 'header.roles' | translate }}: {{ user.roles.join(', ') }}</div>
+        </div>
+
+        <button cdkMenuItem class="menu-item" (cdkMenuItemTriggered)="onSettings()">
+          {{ 'header.userSettings' | translate }}
+        </button>
+        <button cdkMenuItem cdkMenuItemDisabled class="menu-item">
+          {{ 'base.language' | translate }}
+        </button>
+        <button cdkMenuItem class="menu-item danger" (cdkMenuItemTriggered)="onLogout()">
+          {{ 'header.logout' | translate }}
+        </button>
       </div>
-    }
-  </div>
+    </ng-template>
+  } @else {
+    <button
+      class="user-button language-button"
+      [attr.aria-label]="'base.language' | translate"
+      [cdkMenuTriggerFor]="languageMenu"
+      [cdkMenuPosition]="menuPositions">
+      <img src="assets/lang-img/{{ loggedOutLanguage }}.png" alt="" height="30" width="45" />
+    </button>
+
+    <ng-template #languageMenu>
+      <div cdkMenu class="user-dropdown" [attr.aria-label]="'base.language' | translate">
+        <div cdkMenuGroup>
+          @for (language of languages; track language.code) {
+            <button
+              cdkMenuItemRadio
+              class="menu-item"
+              [cdkMenuItemChecked]="loggedOutLanguage === language.code"
+              (cdkMenuItemTriggered)="userService.setLang(language.code)">
+              <img src="assets/lang-img/{{ language.code }}.png" alt="" height="30" width="45" />
+              <span>{{ language.name }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </ng-template>
+  }
 </div>

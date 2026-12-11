@@ -5,21 +5,19 @@
 }
 
 .container,
-.left,
-.right {
+.left {
   display: flex;
   align-items: center;
 }
 
 .container {
   padding: 8px 24px;
-  border-bottom-width: 2px;
-  border-bottom-style: solid;
+  background-color: var(--color-site-chrome);
+  border-bottom: 2px solid var(--color-navbar-border);
   justify-content: space-between;
 }
 
-.left,
-.right {
+.left {
   gap: 20px;
   height: 100%;
 }
@@ -55,11 +53,11 @@
   background: transparent;
   color: inherit;
 
-  &:hover:not(:disabled) {
+  &:is(:hover, :focus-visible):not([aria-disabled='true']) {
     background: rgba(255, 255, 255, 0.06);
   }
 
-  &:disabled {
+  &[aria-disabled='true'] {
     opacity: 0.4;
     cursor: default;
   }
@@ -77,6 +75,15 @@ a {
 .user-button {
   font-size: inherit;
   background: transparent;
+}
+
+.language-button,
+.language-button:hover {
+  border: 1px solid lightgray;
+}
+
+.language-button {
+  flex-shrink: 0;
 }
 
 .logo,
@@ -100,22 +107,15 @@ a {
   }
 }
 
-.user-menu-wrapper {
-  position: relative;
-}
-
 .user-dropdown {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: 8px;
   background: #1f1f1f;
   color: #ffffff;
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   padding: 8px 0;
-  z-index: 1000;
   width: fit-content;
+  max-width: calc(100vw - 48px);
+  overflow-wrap: anywhere;
 }
 
 .user-info {
@@ -142,7 +142,7 @@ a {
   opacity: 0.9;
 }
 
-.navbar a {
+.left a {
   margin-bottom: 0;
   color: #ffffff;
 
