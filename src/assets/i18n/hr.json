@@ -156,6 +156,10 @@
     }
   },
   "time": {
+    "dmy": "{{ day }}. {{ month }} {{ year }}.",
+    "my": "{{ month }} {{ year }}.",
+    "mmy": "{{ month1 }} – {{ month2 }} {{ year }}.",
+    "mymy": "{{ month1 }} {{ year1 }}. – {{ month2 }} {{ year2 }}.",
     "sincemy": "od {{ month }} {{ year }}",
     "untilmy": "do {{ month }} {{ year }}",
     "always": "Za uvjek",
@@ -187,6 +191,5 @@
       "11": "studenoga",
       "12": "prosinca"
     }
-  },
-  "letters": "č ć đ š ž Č Ć Đ Š Ž"
+  }
 }

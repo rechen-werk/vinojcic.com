@@ -155,6 +155,10 @@
     }
   },
   "time": {
+    "dmy": "{{ day }}. {{ month }} {{ year }}",
+    "my": "{{ month }} {{ year }}",
+    "mmy": "{{ month1 }} – {{ month2 }} {{ year }}",
+    "mymy": "{{ month1 }} {{ year1 }} – {{ month2 }} {{ year2 }}",
     "sincemy": "seit {{ month }} {{ year }}",
     "untilmy": "bis {{ month }} {{ year }}",
     "always": "Für immer",
