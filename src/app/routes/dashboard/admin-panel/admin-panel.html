@@ -1,8 +1,8 @@
 <app-agent-access (backlogChanged)="developerTodos.ngOnInit()" />
 <app-developer-todos #developerTodos />
-<div class="panel users-panel">
+<div class="panel">
   <h2>{{ 'admin-panel.users' | translate }}</h2>
-  <form class="invite-form" #inviteForm="ngForm">
+  <form class="panel-form invite-form" #inviteForm="ngForm">
     <input
       type="text"
       id="name"
@@ -22,7 +22,7 @@
   @if (invitedUsers.length > 0) {
     <div class="list invite-list">
       @for (user of invitedUsers; track user.email) {
-        <div class="invite-card">
+        <div class="panel-entry invite-card">
           <div>
             <strong>{{ user.name }}</strong>
             <span>{{ user.email }}</span>
@@ -33,8 +33,8 @@
   }
   <div class="list">
     @for (user of users; track user.username) {
-      <details class="user-card" (dragover)="allowDrop($event)" (drop)="dropRole($event, user.username)">
-        <summary class="user-card-summary">
+      <details class="panel-entry user-card" (dragover)="allowDrop($event)" (drop)="dropRole($event, user.username)">
+        <summary class="user-summary">
           <div class="user-info">
             <h3>{{ user.name }}</h3>
             <span>{{ user.username }}</span>
@@ -45,7 +45,7 @@
         </summary>
         <div class="roles">
           @for (role of user.roles; track role) {
-            <div class="role-chip">
+            <div class="panel-entry role-chip">
               <span>{{ role }}</span>
               <button class="close-btn" (click)="removeRoleFromUser(user.username, role)">✕</button>
             </div>
@@ -55,9 +55,9 @@
     }
   </div>
 </div>
-<div class="panel roles-panel">
+<div class="panel">
   <h2>{{ 'admin-panel.roles' | translate }}</h2>
-  <form class="create-role-form">
+  <form class="panel-form create-role-form">
     <input
       type="text"
       [(ngModel)]="newRoleName"
@@ -68,7 +68,7 @@
   </form>
   <div class="list">
     @for (role of roles; track role) {
-      <div class="role-list-item" draggable="true" (dragstart)="dragRole($event, role.name)">
+      <div class="panel-entry role-row" draggable="true" (dragstart)="dragRole($event, role.name)">
         <div class="role-info">
           <div class="role-dot" [ngClass]="role.deletable ? 'green' : 'yellow'"></div>
           <span>{{ role.name }}</span>

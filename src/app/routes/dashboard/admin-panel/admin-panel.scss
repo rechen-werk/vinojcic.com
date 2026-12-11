@@ -19,37 +19,56 @@ app-developer-todos {
   min-width: 0;
 }
 
-.panel {
+.panel,
+.list,
+.user-info {
   display: flex;
   flex-direction: column;
+}
+
+.panel,
+.user-card {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.panel {
   gap: 1rem;
   min-width: 0;
   min-height: 0;
 
   border: 2px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
   gap: 0.75rem;
   overflow-x: hidden;
   min-height: 0;
 }
 
+.invite-list,
+.panel-form,
+.user-card {
+  margin: 0 1.5rem 1rem;
+}
+
 .invite-list {
   flex-direction: row;
   flex-wrap: wrap;
-  margin: 0 1.5rem 1rem 1.5rem;
+}
+
+.panel-entry {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.invite-card,
+.role-row {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .invite-card {
   padding: 0.75rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
   strong {
     display: block;
   }
@@ -62,60 +81,65 @@ app-developer-todos {
 .invite-form {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
-  gap: 0.75rem;
   align-items: end;
-  margin: 0 1.5rem 1rem 1.5rem;
-  vertical-align: top;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
-  }
-
-  input {
-    flex: 1;
-    margin-bottom: 0;
   }
 }
 
 .create-role-form {
   display: flex;
+}
+
+.panel-form {
   gap: 0.75rem;
-  margin: 0 1.5rem 1rem 1.5rem;
+
+  input {
+    margin-bottom: 0;
+  }
 }
 
 .create-role-form input {
   flex: 1;
-  margin-bottom: 0;
+}
+
+.user-card,
+.role-row {
+  transition: 0.15s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
 }
 
 .user-card {
-  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 10px;
-  margin: 0 1.5rem 1rem 1.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  transition: 0.15s ease;
 
   &[open] {
     background: rgba(255, 255, 255, 0.05);
   }
 }
 
-.user-card:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+.user-summary,
+.role-chip,
+.role-row,
+.role-info {
+  display: flex;
+  align-items: center;
 }
 
-.user-card-summary {
-  display: flex;
+.user-summary,
+.role-row {
   justify-content: space-between;
-  align-items: center;
+}
 
+.user-summary {
   padding: 1rem;
   cursor: pointer;
 }
 
 .user-info {
-  display: flex;
-  flex-direction: column;
   gap: 0.25rem;
   h3 {
     margin: 0;
@@ -132,40 +156,25 @@ app-developer-todos {
 }
 
 .role-chip {
-  display: flex;
-  align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.5rem;
   border-radius: 999px;
   height: fit-content;
-  border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.06);
 }
 
-.role-list-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.role-row {
   margin: 0 1.5rem;
   gap: 1rem;
   padding: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
   cursor: grab;
-  transition: 0.15s ease;
 
-  &:hover {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
   &:active {
     cursor: grabbing;
   }
 }
 
 .role-info {
-  display: flex;
-  align-items: center;
   gap: 0.75rem;
 }
 

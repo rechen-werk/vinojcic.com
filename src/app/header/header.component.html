@@ -1,6 +1,6 @@
 <div class="container navbar">
   <div class="left">
-    <button (click)="clickOnLogo()">
+    <button class="home-button" (click)="clickOnLogo()">
       <img
         class="logo"
         ngSrc="assets/favicon/apple-icon-180x180.png"
@@ -67,8 +67,6 @@
               </div>
               <div class="line roles">{{ 'header.roles' | translate }}: {{ currentUser.roles.join(', ') }}</div>
             </div>
-
-            <div class="menu-separator"></div>
 
             <button class="menu-item" (click)="onSettings()">
               {{ 'header.userSettings' | translate }}
