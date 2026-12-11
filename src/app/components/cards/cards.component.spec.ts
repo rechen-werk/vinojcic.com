@@ -12,6 +12,7 @@ describe('CardsComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(CardsComponent);
+    fixture.componentRef.setInput('cards', []);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
