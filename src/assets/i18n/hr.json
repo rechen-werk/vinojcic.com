@@ -110,6 +110,13 @@
     "create-role": "Stvori ulogu"
   },
   "settings": {
+    "crop-picture": "Primijeni izrez",
+    "remove-picture": "Ukloni sliku",
+    "discard-picture": "Poništi promjenu slike",
+    "invalid-picture": "Ovu sliku nije bilo moguće otvoriti.",
+    "zoom": "Povećanje",
+    "horizontal": "Vodoravni položaj",
+    "vertical": "Okomiti položaj",
     "change-picture": "Prominite profilnu sliku",
     "theme": "Šema boja",
     "light": "Svjetlo",

@@ -1,5 +1,3 @@
-@use 'breakpoints';
-
 :host {
   display: block;
   flex-grow: 1;
@@ -13,96 +11,36 @@ main {
 
 h1 {
   margin: 0 0 1.5rem;
+  text-align: center;
   text-transform: none;
   letter-spacing: -0.035em;
 }
 
-.settings-fields,
-.preferences {
+.settings-fields {
   display: grid;
-  min-width: 0;
+  max-width: 34rem;
+  margin-inline: auto;
   gap: 1rem;
 }
 
-.settings-fields {
-  max-width: 38rem;
-}
-
-.avatar-section {
-  --avatar-size: clamp(6rem, 20vw, 9rem);
-  justify-self: center;
-}
-
-.avatar-preferences {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
-}
-
-.avatar-button {
-  --button-hover: transparent;
-  position: relative;
-  padding: 0;
-  border: 0;
-  border-radius: 25%;
-  display: inline-block;
-  line-height: 0;
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-
-  .avatar {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 25%;
-    border: 3px solid var(--color-avatar-border);
-  }
-}
-.avatar-overlay {
-  position: absolute;
-  inset: 0;
-  border-radius: 25%;
+.avatar-section,
+.avatar-actions {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
-  opacity: 0;
-  transition: opacity 140ms ease;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.avatar-pencil,
-.avatar-trash {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--color-photo-action-surface);
-  border: 1px solid var(--color-photo-action-border);
-
-  svg {
-    width: 24px;
-    height: 24px;
-    fill: var(--color-photo-action-icon);
-  }
-
-  &:hover {
-    background: var(--color-photo-action-hover);
-  }
+.avatar-section {
+  flex-direction: column;
 }
 
-.avatar-button:hover .avatar-overlay {
-  opacity: 1;
-}
-
-.avatar-button:hover .avatar {
-  filter: brightness(0.75);
-}
-
-@media (width < breakpoints.$medium) {
-  .avatar-preferences {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.avatar {
+  box-sizing: border-box;
+  width: clamp(6rem, 20vw, 9rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--color-avatar-border);
+  border-radius: 25%;
 }

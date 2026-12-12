@@ -19,6 +19,7 @@ export class UserService {
   private currentObjectUrl: string | null = null;
   private imageLoaded = false;
   private imageLoading = false;
+  private imageGeneration = 0;
 
   private readonly loggedOutLanguageSubject = new BehaviorSubject<Language>('EN');
   readonly loggedOutLanguage$ = this.loggedOutLanguageSubject.asObservable();
@@ -46,15 +47,14 @@ export class UserService {
   }
 
   logout() {
+    const clearSession = () => {
+      this.userSubject.next(null);
+      this.imageGeneration++;
+      this.clearCachedImage();
+    };
     this.http.post<string>(`${environment.API_BASE_URL}/auth/logout`, {}, { withCredentials: true }).subscribe({
-      next: () => {
-        this.userSubject.next(null);
-        this.clearCachedImage();
-      },
-      error: () => {
-        this.userSubject.next(null);
-        this.clearCachedImage();
-      },
+      next: clearSession,
+      error: clearSession,
     });
   }
 
@@ -69,12 +69,14 @@ export class UserService {
     if (this.imageLoaded || this.imageLoading) return;
 
     this.imageLoading = true;
+    const generation = this.imageGeneration;
 
     this.http
       .get(`${environment.API_BASE_URL}/auth/image`, { withCredentials: true, responseType: 'blob' })
       .pipe(catchError(() => of(null)))
       .subscribe({
         next: (blob) => {
+          if (generation !== this.imageGeneration) return;
           this.imageLoading = false;
           this.imageLoaded = true;
 
@@ -84,11 +86,12 @@ export class UserService {
           }
           this.setCachedImageFromBlob(blob);
         },
-        error: () => (this.imageLoading = false),
       });
   }
 
   refreshImage() {
+    this.imageGeneration++;
+    this.imageLoading = false;
     this.imageLoaded = false;
     this.fetchImage();
   }
@@ -136,7 +139,7 @@ export class UserService {
       if (updateImage) {
         if (image) {
           const form = new FormData();
-          form.append('file', image!);
+          form.append('file', image);
 
           const message = await firstValueFrom(
             this.http.post<ApiMessage>(`${environment.API_BASE_URL}/auth/update-image`, form, {
@@ -150,12 +153,20 @@ export class UserService {
           );
           messages.push(message);
         }
-        this.refreshImage();
+        if (this.userSubject.value?.username === user.username) {
+          this.imageGeneration++;
+          this.imageLoading = false;
+          if (image) this.setCachedImageFromBlob(image);
+          else this.clearCachedImage();
+          this.imageLoaded = true;
+        }
       }
       this.notification.apiSuccess(...messages);
       this.fetchUser();
+      return true;
     } catch (err) {
       this.notification.apiError(err);
+      return false;
     }
   }
 

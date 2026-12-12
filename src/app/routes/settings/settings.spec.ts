@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -26,7 +27,11 @@ describe('Settings', () => {
     };
     await TestBed.configureTestingModule({
       imports: [Settings],
-      providers: [provideTranslateService(), { provide: UserService, useValue: { user$, image$: of(null) } }],
+      providers: [
+        provideHttpClientTesting(),
+        provideTranslateService(),
+        { provide: UserService, useValue: { user$, image$: of(null) } },
+      ],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(Settings);
@@ -72,6 +77,7 @@ describe('Settings', () => {
           { path: 'settings', component: Settings },
         ]),
         provideTranslateService(),
+        provideHttpClientTesting(),
         { provide: UserService, useValue: { user$, image$ } },
       ],
     });

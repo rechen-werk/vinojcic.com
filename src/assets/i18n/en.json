@@ -109,6 +109,13 @@
     "create-role": "Create Role"
   },
   "settings": {
+    "crop-picture": "Apply crop",
+    "remove-picture": "Remove picture",
+    "discard-picture": "Discard picture change",
+    "invalid-picture": "This image could not be opened.",
+    "zoom": "Zoom",
+    "horizontal": "Horizontal position",
+    "vertical": "Vertical position",
     "change-picture": "Change profile picture",
     "theme": "Theme",
     "light": "Light",

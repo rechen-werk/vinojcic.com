@@ -109,6 +109,13 @@
     "create-role": "Rolle erstellen"
   },
   "settings": {
+    "crop-picture": "Ausschnitt übernehmen",
+    "remove-picture": "Bild entfernen",
+    "discard-picture": "Bildänderung verwerfen",
+    "invalid-picture": "Dieses Bild konnte nicht geöffnet werden.",
+    "zoom": "Zoom",
+    "horizontal": "Horizontale Position",
+    "vertical": "Vertikale Position",
     "change-picture": "Profilbild ändern",
     "theme": "Farbschema",
     "light": "Hell",

@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Disclosure } from '../../components/disclosure/disclosure';
 import { SubmitButton } from '../../components/submit-button/submit-button';
@@ -7,10 +7,11 @@ import { User } from '../../../model/User';
 import { UserService } from '../../../services/auth-service/user.service';
 import { NotificationService } from '../../components/notifications/NotificationService';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { AvatarCropper } from '../../components/avatar-cropper/avatar-cropper';
 
 @Component({
   selector: 'settings',
-  imports: [Disclosure, SubmitButton, FormsModule, TranslatePipe],
+  imports: [Disclosure, SubmitButton, FormsModule, TranslatePipe, AvatarCropper],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.scss',
@@ -23,11 +24,16 @@ export class Settings {
     newPassword: '',
   };
 
-  @ViewChild('profileImageInput')
-  private profileImageInput?: ElementRef<HTMLInputElement>;
-  profileImageFile?: File;
-  profileImagePreview: string | null = null;
-  private profileImageUpdated = false;
+  protected cropSource: ImageBitmap | null = null;
+  protected profileImageUpdated = false;
+  private savedImage: string | null = null;
+  private draftUrl: string | null = null;
+  private draftFile?: File;
+  private selection = 0;
+
+  protected get profileImagePreview(): string | null {
+    return this.profileImageUpdated ? this.draftUrl : this.savedImage;
+  }
 
   constructor(
     private userService: UserService,
@@ -35,37 +41,67 @@ export class Settings {
     private translate: TranslateService,
   ) {
     userService.user$.pipe(takeUntilDestroyed()).subscribe((user) => (this.user = user ? { ...user } : null));
-    userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => (this.profileImagePreview = image));
+    userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => (this.savedImage = image));
+    inject(DestroyRef).onDestroy(() => {
+      this.cancelCrop();
+      this.releaseDraft();
+    });
   }
 
-  triggerProfileImagePicker(): void {
-    this.profileImageInput?.nativeElement.click();
-  }
-
-  async triggerDeleteProfilePicture(): Promise<void> {
-    this.profileImagePreview = null;
-    this.profileImageFile = undefined;
-    this.profileImageUpdated = true;
-  }
-
-  onProfileImageSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
+  protected async onProfileImageSelected(input: HTMLInputElement): Promise<void> {
     const file = input.files?.[0];
+    input.value = '';
     if (!file) return;
+    this.cancelCrop();
+    const selection = this.selection;
+    try {
+      const bitmap = await createImageBitmap(file);
+      if (selection === this.selection) this.cropSource = bitmap;
+      else bitmap.close();
+    } catch {
+      if (selection === this.selection) this.notification.error(this.translate.instant('settings.invalid-picture'));
+    }
+  }
 
-    this.profileImageFile = file;
-    const reader = new FileReader();
-    reader.onload = () => {
-      this.profileImagePreview = reader.result as string;
-    };
-    reader.readAsDataURL(file);
+  protected cancelCrop(): void {
+    this.selection++;
+    this.cropSource?.close();
+    this.cropSource = null;
+  }
+
+  protected useCrop(file: File): void {
+    this.cancelCrop();
+    this.releaseDraft();
+    this.draftFile = file;
+    this.draftUrl = URL.createObjectURL(file);
     this.profileImageUpdated = true;
-    input.files = null;
+  }
+
+  protected removePicture(): void {
+    this.cancelCrop();
+    this.releaseDraft();
+    this.profileImageUpdated = true;
+  }
+
+  protected discardPicture(): void {
+    this.cancelCrop();
+    this.releaseDraft();
+    this.profileImageUpdated = false;
+  }
+
+  private releaseDraft(): void {
+    if (this.draftUrl) URL.revokeObjectURL(this.draftUrl);
+    this.draftUrl = null;
+    this.draftFile = undefined;
   }
 
   saveProfileAction = async () => {
-    if (!this.user) return;
-    await this.userService.updateUserSettings(this.user, this.profileImageUpdated, this.profileImageFile);
+    if (!this.user || this.cropSource) return;
+    const selection = this.selection;
+    const url = this.draftUrl;
+    const changed = this.profileImageUpdated;
+    const saved = await this.userService.updateUserSettings(this.user, changed, this.draftFile);
+    if (saved && changed && selection === this.selection && url === this.draftUrl) this.discardPicture();
   };
 
   changePasswordAction = async () => {
