@@ -131,14 +131,12 @@
   },
   "impressum": {
     "title": "Impressum",
-    "subtitle": "Offenlegung gemäß § 25 MedienG",
-    "owner": "Webseitenbetreiber",
-    "address": "Anschrift",
+    "subtitle": "Offenlegung gemäß § 25 Abs. 5 MedienG",
+    "owner": "Medieninhaber",
+    "residence-label": "Wohnort",
+    "residence": "Höhnhart, Österreich",
     "copyright": "Urheberrecht",
-    "copyright-text": "Die Inhalte dieser Webseite unterliegen, soweit dies rechtlich möglich ist, diversen Schutzrechten (z.B dem Urheberrecht). Jegliche Verwendung/Verbreitung von bereitgestelltem Material, welche urheberrechtlich untersagt ist, bedarf schriftlicher Zustimmung des Webseitenbetreibers.",
-    "disclaimer": "Haftungsausschluss",
-    "disclaimer-text-1": "Trotz sorgfältiger inhaltlicher Kontrolle übernimmt der Webseitenbetreiber dieser Webseite keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich. Sollten Sie dennoch auf ausgehende Links aufmerksam werden, welche auf eine Webseite mit rechtswidriger Tätigkeit/Information verweisen, ersuchen wir um dementsprechenden Hinweis, um diese umgehend zu entfernen.",
-    "disclaimer-text-2": "Die Urheberrechte Dritter werden vom Betreiber dieser Webseite mit größter Sorgfalt beachtet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden derartiger Rechtsverletzungen werden wir den betroffenen Inhalt umgehend entfernen."
+    "copyright-text": "Die Inhalte dieser Webseite unterliegen, soweit dies rechtlich möglich ist, diversen Schutzrechten (z.B dem Urheberrecht). Jegliche Verwendung/Verbreitung von bereitgestelltem Material, welche urheberrechtlich untersagt ist, bedarf schriftlicher Zustimmung des Webseitenbetreibers."
   },
   "home": {
     "about": "Über mich",
