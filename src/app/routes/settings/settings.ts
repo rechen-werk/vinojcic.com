@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Disclosure } from '../../components/disclosure/disclosure';
 import { SubmitButton } from '../../components/submit-button/submit-button';
@@ -25,16 +25,15 @@ export class Settings {
     newPassword: '',
   };
 
-  protected cropSource: ImageBitmap | null = null;
-  protected profileImageUpdated = false;
-  private savedImage: string | null = null;
-  private draftUrl: string | null = null;
-  private draftFile?: File;
+  protected readonly cropSource = signal<ImageBitmap | null>(null);
+  private readonly savedImage = signal<string | null>(null);
+  private readonly draft = signal<{ file?: File; url: string | null } | null>(null);
+  protected readonly profileImageUpdated = computed(() => this.draft() !== null);
+  protected readonly profileImagePreview = computed(() => {
+    const draft = this.draft();
+    return draft ? draft.url : this.savedImage();
+  });
   private selection = 0;
-
-  protected get profileImagePreview(): string | null {
-    return this.profileImageUpdated ? this.draftUrl : this.savedImage;
-  }
 
   constructor(
     private userService: UserService,
@@ -42,7 +41,7 @@ export class Settings {
     private translate: TranslateService,
   ) {
     userService.user$.pipe(takeUntilDestroyed()).subscribe((user) => (this.user = user ? { ...user } : null));
-    userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => (this.savedImage = image));
+    userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => this.savedImage.set(image));
     inject(DestroyRef).onDestroy(() => {
       this.cancelCrop();
       this.releaseDraft();
@@ -57,7 +56,7 @@ export class Settings {
     const selection = this.selection;
     try {
       const bitmap = await createImageBitmap(file);
-      if (selection === this.selection) this.cropSource = bitmap;
+      if (selection === this.selection) this.cropSource.set(bitmap);
       else bitmap.close();
     } catch {
       if (selection === this.selection) this.notification.error(this.translate.instant('settings.invalid-picture'));
@@ -66,43 +65,39 @@ export class Settings {
 
   protected cancelCrop(): void {
     this.selection++;
-    this.cropSource?.close();
-    this.cropSource = null;
+    this.cropSource()?.close();
+    this.cropSource.set(null);
   }
 
   protected useCrop(file: File): void {
     this.cancelCrop();
     this.releaseDraft();
-    this.draftFile = file;
-    this.draftUrl = URL.createObjectURL(file);
-    this.profileImageUpdated = true;
+    this.draft.set({ file, url: URL.createObjectURL(file) });
   }
 
   protected removePicture(): void {
     this.cancelCrop();
     this.releaseDraft();
-    this.profileImageUpdated = true;
+    this.draft.set({ url: null });
   }
 
   protected discardPicture(): void {
     this.cancelCrop();
     this.releaseDraft();
-    this.profileImageUpdated = false;
   }
 
   private releaseDraft(): void {
-    if (this.draftUrl) URL.revokeObjectURL(this.draftUrl);
-    this.draftUrl = null;
-    this.draftFile = undefined;
+    const url = this.draft()?.url;
+    if (url) URL.revokeObjectURL(url);
+    this.draft.set(null);
   }
 
   saveProfileAction = async () => {
-    if (!this.user || this.cropSource) return;
+    if (!this.user || this.cropSource()) return;
     const selection = this.selection;
-    const url = this.draftUrl;
-    const changed = this.profileImageUpdated;
-    const saved = await this.userService.updateUserSettings(this.user, changed, this.draftFile);
-    if (saved && changed && selection === this.selection && url === this.draftUrl) this.discardPicture();
+    const draft = this.draft();
+    const saved = await this.userService.updateUserSettings(this.user, draft !== null, draft?.file);
+    if (saved && draft && selection === this.selection && draft === this.draft()) this.discardPicture();
   };
 
   changePasswordAction = async () => {

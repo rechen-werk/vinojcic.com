@@ -5,8 +5,8 @@
     <details app-disclosure id="profile" [heading]="'settings.profile' | translate" open>
       <div class="settings-fields">
         <div class="avatar-section">
-          @if (profileImagePreview) {
-            <img class="avatar" [src]="profileImagePreview" [alt]="'base.image-alt-profile' | translate" />
+          @if (profileImagePreview(); as image) {
+            <img class="avatar" [src]="image" [alt]="'base.image-alt-profile' | translate" />
           } @else {
             <span class="avatar default-avatar" aria-hidden="true"></span>
           }
@@ -14,12 +14,12 @@
             <button type="button" (click)="profileImageInput.click()">
               {{ 'settings.change-picture' | translate }}
             </button>
-            @if (profileImagePreview) {
+            @if (profileImagePreview()) {
               <button type="button" class="button--danger" (click)="removePicture()">
                 {{ 'settings.remove-picture' | translate }}
               </button>
             }
-            @if (profileImageUpdated) {
+            @if (profileImageUpdated()) {
               <button type="button" class="button--ghost" (click)="discardPicture()">
                 {{ 'settings.discard-picture' | translate }}
               </button>
@@ -32,7 +32,7 @@
             (change)="onProfileImageSelected(profileImageInput)"
             hidden />
         </div>
-        @if (cropSource; as image) {
+        @if (cropSource(); as image) {
           <app-avatar-cropper [image]="image" (cropped)="useCrop($event)" (cancelled)="cancelCrop()" />
         }
         <label>
@@ -54,7 +54,7 @@
         <submit-button
           [text]="'settings.save-profile' | translate"
           [action]="saveProfileAction"
-          [disabled]="!!cropSource" />
+          [disabled]="!!cropSource()" />
       </div>
     </details>
 

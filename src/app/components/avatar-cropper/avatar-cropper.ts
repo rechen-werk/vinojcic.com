@@ -26,7 +26,7 @@ export class AvatarCropper {
       const y = this.y() / 100;
       const canvas = this.canvas()?.nativeElement;
       const context = canvas?.getContext('2d');
-      if (!canvas || !context) return;
+      if (!canvas || !context || !image.width || !image.height) return;
 
       const size = Math.min(image.width, image.height) / zoom;
       context.clearRect(0, 0, canvas.width, canvas.height);
