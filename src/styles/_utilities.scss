@@ -1,3 +1,5 @@
+@use 'breakpoints';
+
 html {
   .secondary {
     color: var(--color-text-secondary);
@@ -54,5 +56,11 @@ html {
     max-width: 70%;
     width: 700px;
     padding: 32px;
+
+    @media (width < breakpoints.$medium) {
+      box-sizing: border-box;
+      max-width: calc(100% - 2rem);
+      padding: 1.25rem 0;
+    }
   }
 }
