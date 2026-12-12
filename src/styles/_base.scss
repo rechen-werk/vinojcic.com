@@ -74,7 +74,7 @@ html {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #4f4f4f transparent;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
 
   ::-webkit-scrollbar {
     width: 12px;
@@ -101,13 +101,13 @@ html {
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #4f4f4f;
+    background: var(--color-scrollbar-thumb);
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: padding-box;
 
     &:hover {
-      background: #6a6a6a;
+      background: var(--color-scrollbar-thumb-hover);
       background-clip: padding-box;
     }
   }

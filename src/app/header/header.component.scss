@@ -94,7 +94,7 @@ a {
   background: var(--color-surface);
   color: var(--color-text);
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px var(--color-overlay-shadow);
   padding: 8px 0;
   width: fit-content;
   max-width: calc(100vw - 48px);

@@ -95,7 +95,11 @@
     @for (role of roles; track role.name) {
       <div class="panel-entry role-row" draggable="true" (dragstart)="dragRole($event, role.name)">
         <div class="role-info">
-          <div class="role-dot" [ngClass]="role.deletable ? 'green' : 'yellow'"></div>
+          <div
+            class="role-dot"
+            [style.background-color]="
+              role.deletable ? 'var(--color-role-deletable)' : 'var(--color-role-protected)'
+            "></div>
           <span>{{ role.name }}</span>
         </div>
         @if (role.deletable) {

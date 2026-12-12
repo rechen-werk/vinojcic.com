@@ -28,7 +28,7 @@ app-developer-todos {
 
 .panel,
 .user-card {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--color-panel-surface);
 }
 
 .panel {
@@ -36,7 +36,7 @@ app-developer-todos {
   min-width: 0;
   min-height: 0;
 
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid var(--color-panel-border);
   border-radius: 12px;
 }
 
@@ -58,13 +58,13 @@ app-developer-todos {
 }
 
 .panel-entry {
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-panel-border);
 }
 
 .invite-card,
 .role-row {
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--color-panel-row);
 }
 
 .invite-card {
@@ -109,7 +109,7 @@ app-developer-todos {
   transition: 0.15s ease;
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: var(--color-panel-border-hover);
   }
 }
 
@@ -117,7 +117,7 @@ app-developer-todos {
   border-radius: 10px;
 
   &[open] {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--color-panel-open);
   }
 }
 
@@ -152,7 +152,7 @@ app-developer-todos {
   gap: 0.75rem;
   padding: 1rem;
   min-height: 60px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--color-panel-divider);
 }
 
 .role-chip {
@@ -160,7 +160,7 @@ app-developer-todos {
   padding: 0.25rem 0.5rem;
   border-radius: 999px;
   height: fit-content;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--color-panel-chip);
 }
 
 .role-row {
@@ -181,12 +181,5 @@ app-developer-todos {
 .role-dot {
   width: 10px;
   height: 10px;
-
   border-radius: 50%;
-  &.yellow {
-    background: #ffeb3b;
-  }
-  &.green {
-    background: #4caf50;
-  }
 }

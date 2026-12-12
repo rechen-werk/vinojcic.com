@@ -7,14 +7,13 @@ import { finalize, firstValueFrom } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 import { Role } from '../../../../model/Role';
 import { ApiMessage } from '../../../../model/ApiMessage';
-import { NgClass } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
 import { AgentAccess } from './agent-access';
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, SubmitButton, NgClass, TranslatePipe, DeveloperTodos, AgentAccess],
+  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, AgentAccess],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-panel.scss',

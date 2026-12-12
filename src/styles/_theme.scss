@@ -16,4 +16,29 @@
   --color-danger-text: #ffd4d9;
   --color-site-chrome: #191a1c;
   --color-footer-text: var(--color-text-secondary);
+  --color-overlay-shadow: rgb(0 0 0 / 30%);
+  --color-scrollbar-thumb: #4f4f4f;
+  --color-scrollbar-thumb-hover: #6a6a6a;
+
+  --color-notification-success: rgb(80 200 120 / 20%);
+  --color-notification-error: rgb(255 80 80 / 20%);
+  --color-notification-warning: rgb(255 180 0 / 20%);
+  --color-notification-info: rgb(70 130 255 / 20%);
+
+  --color-avatar-border: rgb(255 255 255 / 20%);
+  --color-photo-action-surface: rgb(0 0 0 / 45%);
+  --color-photo-action-hover: rgb(0 0 0 / 65%);
+  --color-photo-action-border: rgb(255 255 255 / 25%);
+  --color-photo-action-icon: rgb(255 255 255 / 90%);
+
+  --color-widget-border: #ffffff;
+  --color-panel-surface: rgb(255 255 255 / 3%);
+  --color-panel-row: rgb(255 255 255 / 4%);
+  --color-panel-open: rgb(255 255 255 / 5%);
+  --color-panel-chip: rgb(255 255 255 / 6%);
+  --color-panel-divider: rgb(255 255 255 / 8%);
+  --color-panel-border: rgb(255 255 255 / 15%);
+  --color-panel-border-hover: rgb(255 255 255 / 30%);
+  --color-role-protected: #ffeb3b;
+  --color-role-deletable: #4caf50;
 }
