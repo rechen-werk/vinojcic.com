@@ -1,7 +1,14 @@
-<div class="name-bar">
-  <h3 class="icon"><i class="fa fa-{{ widget.icon }}"></i></h3>
-  <h3 class="name">{{ widget.name }}</h3>
-</div>
-<div class="preview">
-  {{ preview }}
-</div>
+<a class="widget-link" [routerLink]="destination()" [attr.aria-label]="widget().name">
+  <div class="widget-heading">
+    @if (widget().icon) {
+      <span class="icon" aria-hidden="true"><i class="fa fa-{{ widget().icon }}"></i></span>
+    }
+    <h2>{{ widget().name }}</h2>
+    <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M5 12h14m-6-6 6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  @if (preview()) {
+    <p class="preview">{{ preview() }}</p>
+  }
+</a>
