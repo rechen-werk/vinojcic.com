@@ -1,106 +1,211 @@
-html {
-  form {
-    border-radius: 8px;
+:root {
+  --control-height: 2.75rem;
+  --control-radius: 0.5rem;
+}
 
-    input,
-    textarea,
-    button {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 1rem;
-      box-sizing: border-box;
-    }
+:where(button, input:not([type='hidden']), select, textarea, a.button) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  accent-color: var(--color-link);
 
-    textarea {
-      height: 150px;
-      resize: vertical;
-    }
+  &:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+:where(fieldset) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--control-radius);
+}
+
+:where(label, legend) {
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+:where(label) {
+  display: block;
+  margin-block-end: 0.375rem;
+}
+
+:where(
+  input:not(
+    [type='hidden'],
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='button'],
+    [type='submit'],
+    [type='reset'],
+    [type='image']
+  ),
+  select,
+  textarea
+) {
+  inline-size: 100%;
+  min-block-size: clamp(2.5rem, 2.4rem + 0.4vw, var(--control-height));
+  padding: clamp(0.4375rem, 0.38rem + 0.25vw, 0.625rem) 0.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--control-radius);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+
+  :where(form) > & {
+    margin-block-end: clamp(0.625rem, 0.54rem + 0.35vw, 0.875rem);
   }
 
-  label {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 1rem;
+  :where(label) > & {
+    margin-block-start: 0.375rem;
   }
 
-  button,
-  input[type='submit'] {
-    background-color: black;
-    color: white;
-    border: 1px solid white;
-    font-size: 24px;
-    padding: 8px 20px;
-    cursor: pointer;
-    margin-bottom: 0;
-
-    &:hover {
-      background-color: #212121;
-      border: 1px solid #c5c5c5;
-      opacity: 0.9;
-    }
+  &::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
   }
 
-  input,
-  textarea {
-    background-color: #000000;
-    color: #ffffff;
-    border: 2px solid white;
-    font-size: 24px;
-    padding: 8px 20px;
-
-    &:focus {
-      background-color: #212121;
-      border: 2px solid #c5c5c5;
-    }
-
-    &:disabled {
-      background-color: #5d5d5d;
-      color: #ffffff;
-      border: 2px solid #883737;
-    }
+  &:where(:enabled:hover) {
+    background-color: var(--color-surface-hover);
   }
 
-  select {
-    width: 100%;
-    background: black;
-    color: white;
-    border: 2px solid white;
-    padding: 10px 20px;
-    font-size: 24px;
+  &:where(:focus) {
+    border-color: var(--color-link);
   }
 
-  button.danger-btn {
-    width: auto;
-    margin: 0;
-    padding: 0.5rem 0.8rem;
-    font-size: 14px;
-    background: #4a1111;
-    border-color: #aa3a3a;
-
-    &:hover {
-      background: #681919;
-    }
+  &:where(:user-invalid, [aria-invalid='true']) {
+    border-color: var(--color-danger);
   }
 
-  .close-btn {
-    border: none;
-    width: 24px;
-    height: 24px;
-    margin: 6px;
-    padding: 6px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1rem;
-
-    &:hover {
-      opacity: 0.7;
-      border: none;
-    }
+  &:where([readonly], :disabled) {
+    background-color: var(--color-site-chrome);
   }
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+:where(textarea:not([rows])) {
+  min-block-size: clamp(7rem, 6.25rem + 3vw, 9rem);
+}
+
+:where(input:is([type='checkbox'], [type='radio'])) {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  vertical-align: middle;
+}
+
+:where(input[type='range']) {
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+}
+
+:where(input[type='color']) {
+  inline-size: 4rem;
+  padding: 0.3rem;
+}
+
+:where(input[type='file']) {
+  padding-block: 0.3rem;
+
+  &::file-selector-button {
+    margin-inline-end: 0.75rem;
+    font: inherit;
+  }
+}
+
+:where(button, input:is([type='button'], [type='submit'], [type='reset']), a.button),
+:where(input[type='file'])::file-selector-button {
+  min-block-size: var(--button-height, var(--control-height));
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--button-border, var(--color-control-border));
+  border-radius: var(--control-radius);
+  color: var(--button-text, var(--color-text));
+  background-color: var(--button-surface, var(--color-surface));
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+
+:where(button:not([hidden]), a.button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  vertical-align: middle;
+}
+
+:where(a.button) {
+  text-decoration: none;
+}
+
+:where(
+  button:enabled:not([aria-disabled='true']):hover,
+  input:enabled:is([type='button'], [type='submit'], [type='reset']):hover,
+  a.button:hover
+),
+:where(input[type='file']:enabled)::file-selector-button:hover {
+  background-color: var(--button-hover, var(--color-surface-hover));
+}
+
+:where(input[type='file'])::file-selector-button {
+  --button-height: 2rem;
+  padding-block: 0.25rem;
+}
+
+:where(input:is([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='image']):enabled) {
+  cursor: pointer;
+}
+
+:where(button, input, select, textarea):where(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+:where(input[type='file']:disabled)::file-selector-button {
+  cursor: not-allowed;
+}
+
+:where(.button--primary, input[type='submit'], button[type='submit']) {
+  --button-surface: var(--color-link);
+  --button-hover: var(--color-highlight);
+  --button-border: transparent;
+  --button-text: var(--color-on-accent);
+}
+
+:where(.button--danger) {
+  --button-surface: var(--color-danger-surface);
+  --button-hover: var(--color-danger-hover);
+  --button-border: var(--color-danger);
+  --button-text: var(--color-danger-text);
+}
+
+:where(.button--ghost, .button--icon, .button--link) {
+  --button-surface: transparent;
+  --button-border: transparent;
+}
+
+:where(.button--icon) {
+  flex: none;
+  inline-size: var(--button-height, var(--control-height));
+  padding: 0;
+}
+
+:where(.button--compact) {
+  --button-height: 2rem;
+}
+
+:where(.button--link) {
+  --button-hover: transparent;
+  --button-text: var(--color-link);
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

@@ -23,30 +23,18 @@
 
 .success {
   background: rgba(80, 200, 120, 0.2);
-  .close-btn {
-    background: rgba(80, 200, 120, 0.1);
-  }
 }
 
 .error {
   background: rgba(255, 80, 80, 0.2);
-  .close-btn {
-    background: rgba(255, 80, 80, 0.1);
-  }
 }
 
 .warning {
   background: rgba(255, 180, 0, 0.2);
-  .close-btn {
-    background: rgba(255, 180, 0, 0.1);
-  }
 }
 
 .info {
   background: rgba(70, 130, 255, 0.2);
-  .close-btn {
-    background: rgba(70, 130, 255, 0.1);
-  }
 }
 
 @keyframes slideIn {

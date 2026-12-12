@@ -7,7 +7,13 @@
       [class.warning]="notification.type === 'warning'"
       [class.info]="notification.type === 'info'">
       <span>{{ notification.message }}</span>
-      <button class="close-btn" (click)="close(notification.id)">✕</button>
+      <button
+        type="button"
+        class="button--icon button--compact"
+        [attr.aria-label]="'base.close' | translate"
+        (click)="close(notification.id)">
+        ✕
+      </button>
     </div>
   }
 </div>

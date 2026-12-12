@@ -3,10 +3,11 @@ import { NotificationService } from '../NotificationService';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { NotificationItem } from '../NotificationItem';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'notification',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, TranslatePipe],
   standalone: true,
   templateUrl: './notification.html',
   changeDetection: ChangeDetectionStrategy.Eager,

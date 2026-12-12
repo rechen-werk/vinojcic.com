@@ -37,7 +37,7 @@ html {
     background-color: var(--color-background);
   }
 
-  a {
+  a:where(:not(.button)) {
     color: var(--color-link);
     text-decoration: none;
   }

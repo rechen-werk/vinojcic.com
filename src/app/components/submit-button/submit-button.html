@@ -1,7 +1,11 @@
-@if (inProgress) {
-  <div class="spinner-container">
-    <div class="spinner"></div>
-  </div>
-} @else {
-  <button type="button" [disabled]="disabled" (click)="run()">{{ text }}</button>
-}
+<button
+  type="button"
+  class="button--primary"
+  [disabled]="disabled || inProgress"
+  [attr.aria-busy]="inProgress || null"
+  (click)="run()">
+  <span [class.submitting]="inProgress">{{ text }}</span>
+  @if (inProgress) {
+    <span class="spinner" aria-hidden="true"></span>
+  }
+</button>
