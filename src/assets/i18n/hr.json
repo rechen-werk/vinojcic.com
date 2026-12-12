@@ -90,6 +90,7 @@
     "button": "Resetirajte lozinku"
   },
   "dashboard": {
+    "empty-title": "Nema dostupnih aplikacija",
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
   },
   "admin-panel": {

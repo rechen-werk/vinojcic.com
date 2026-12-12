@@ -90,6 +90,7 @@
     "button": "Reset password"
   },
   "dashboard": {
+    "empty-title": "No apps available",
     "no-apps-message": "Contact me to be unlocked for applications."
   },
   "admin-panel": {

@@ -1,6 +1,44 @@
 :host {
-  margin: 24px;
+  display: block;
+  flex-grow: 1;
+}
+
+main {
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 2.5vw, 2rem) 3rem;
+}
+
+.widgets {
   display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(18rem, 27vw, 24rem)), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widgets > li {
+  min-width: 0;
+}
+
+.empty-state {
+  max-width: 32rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: var(--font-size-lead);
+    text-align: start;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  a {
+    margin: 0;
+  }
 }

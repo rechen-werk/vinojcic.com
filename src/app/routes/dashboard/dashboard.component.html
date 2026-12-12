@@ -1,5 +1,15 @@
-@for (widget of widgets; track widget.name) {
-  <widget [widget]="widget" />
-} @empty {
-  <p>{{ 'dashboard.no-apps-message' | translate }}</p>
-}
+<main [attr.aria-label]="'header.dashboard' | translate">
+  @if (widgets.length) {
+    <ul class="widgets">
+      @for (widget of widgets; track widget.path) {
+        <li><widget [widget]="widget" /></li>
+      }
+    </ul>
+  } @else {
+    <section class="empty-state" aria-labelledby="dashboard-empty-title">
+      <h2 id="dashboard-empty-title">{{ 'dashboard.empty-title' | translate }}</h2>
+      <p>{{ 'dashboard.no-apps-message' | translate }}</p>
+      <a class="button button--link" routerLink="/contact">{{ 'header.contact' | translate }}</a>
+    </section>
+  }
+</main>

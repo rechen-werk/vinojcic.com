@@ -90,6 +90,7 @@
     "button": "Passwort zurücksetzen"
   },
   "dashboard": {
+    "empty-title": "Keine Apps verfügbar",
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
