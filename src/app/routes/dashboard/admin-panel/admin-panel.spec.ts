@@ -1,5 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { userEvent } from 'vitest/browser';
 import { environment } from '../../../../environments/environment';
@@ -14,7 +15,7 @@ describe('AdminPanel', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdminPanel],
-      providers: [provideHttpClientTesting(), provideTranslateService()],
+      providers: [provideHttpClientTesting(), provideRouter([]), provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdminPanel);
@@ -22,15 +23,7 @@ describe('AdminPanel', () => {
     fixture.detectChanges();
 
     const http = TestBed.inject(HttpTestingController);
-    for (const resource of [
-      'users/list',
-      'users/list-invited',
-      'roles/list',
-      'agents',
-      'agents/proposals',
-      'agents/audit',
-      'developer-todos',
-    ]) {
+    for (const resource of ['users/list', 'users/list-invited', 'roles/list', 'developer-todos']) {
       const request = http.expectOne(`${environment.API_BASE_URL}/admin/${resource}`);
       if (resource === 'users/list') {
         request.flush([user]);

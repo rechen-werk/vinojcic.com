@@ -94,6 +94,8 @@
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
   },
   "admin-panel": {
+    "overview": "Administracija",
+    "pending-invitations": "Pozivnice na čekanju",
     "select-role": "Odaberite ulogu",
     "add-role": "Dodaj ulogu",
     "remove-role": "Ukloni ulogu {{role}}",

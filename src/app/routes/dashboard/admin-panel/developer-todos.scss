@@ -1,6 +1,9 @@
 :host {
   display: block;
-  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
 }
 fieldset {
   display: flex;

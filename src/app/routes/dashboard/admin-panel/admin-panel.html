@@ -1,6 +1,28 @@
-<app-agent-access (backlogChanged)="developerTodos.ngOnInit()" />
-<app-developer-todos #developerTodos />
-<div class="panel">
+<header class="admin-overview">
+  <h1>{{ 'admin-panel.overview' | translate }}</h1>
+  <nav [attr.aria-label]="'header.navigation' | translate">
+    <a class="button button--ghost" href="#admin-users">{{ 'admin-panel.users' | translate }}</a>
+    <a class="button button--ghost" href="#admin-roles">{{ 'admin-panel.roles' | translate }}</a>
+    <a class="button button--ghost" href="#admin-backlog">Backlog</a>
+    <a class="button button--ghost" routerLink="/settings">{{ 'header.userSettings' | translate }}</a>
+  </nav>
+  <dl>
+    <div>
+      <dt>{{ 'admin-panel.users' | translate }}</dt>
+      <dd>{{ users.length }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'admin-panel.roles' | translate }}</dt>
+      <dd>{{ roles.length }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'admin-panel.pending-invitations' | translate }}</dt>
+      <dd>{{ invitedUsers.length }}</dd>
+    </div>
+  </dl>
+</header>
+<app-developer-todos id="admin-backlog" />
+<div id="admin-users" class="panel">
   <h2>{{ 'admin-panel.users' | translate }}</h2>
   <form class="panel-form invite-form" #inviteForm="ngForm">
     <input
@@ -80,7 +102,7 @@
     }
   </div>
 </div>
-<div class="panel">
+<div id="admin-roles" class="panel">
   <h2>{{ 'admin-panel.roles' | translate }}</h2>
   <form class="panel-form create-role-form">
     <input

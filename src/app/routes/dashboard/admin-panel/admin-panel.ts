@@ -9,14 +9,14 @@ import { Role } from '../../../../model/Role';
 import { ApiMessage } from '../../../../model/ApiMessage';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
-import { AgentAccess } from './agent-access';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, AgentAccess],
+  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, RouterLink],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './admin-panel.scss',
+  styleUrls: ['./admin-panel.scss', './admin-overview.scss'],
 })
 export class AdminPanel {
   users: { name: string; username: string; roles: string[] }[] = [];

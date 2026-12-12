@@ -94,6 +94,8 @@
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
+    "overview": "Verwaltung",
+    "pending-invitations": "Offene Einladungen",
     "select-role": "Rolle auswählen",
     "add-role": "Rolle hinzufügen",
     "remove-role": "Rolle {{role}} entfernen",
