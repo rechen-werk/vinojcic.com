@@ -27,7 +27,6 @@
       [attr.aria-label]="user.name"
       [cdkMenuTriggerFor]="accountMenu"
       [cdkMenuPosition]="menuPositions">
-      <span class="username">{{ user.name }}</span>
       @if (userService.image$ | async; as image) {
         <img class="profile-picture" [src]="image" alt="{{ 'base.image-alt-profile' | translate }}" />
       } @else {
@@ -36,18 +35,17 @@
     </button>
 
     <ng-template #accountMenu>
-      <div cdkMenu class="user-dropdown" aria-labelledby="header-account-trigger">
+      <div cdkMenu class="user-dropdown account-dropdown" aria-labelledby="header-account-trigger">
         <div class="user-info" role="presentation">
-          <div class="line name">{{ user.name }} ({{ user.username }})</div>
-          <div class="line">{{ user.email }}</div>
-          <div class="line roles">{{ 'header.roles' | translate }}: {{ user.roles.join(', ') }}</div>
+          <strong>{{ user.name }}</strong>
+          <span>{{ user.email }}</span>
+          @if (user.roles.length) {
+            <span>{{ 'header.roles' | translate }}: {{ user.roles.join(', ') }}</span>
+          }
         </div>
 
         <button cdkMenuItem class="menu-item button--ghost" (cdkMenuItemTriggered)="onSettings()">
           {{ 'header.userSettings' | translate }}
-        </button>
-        <button cdkMenuItem cdkMenuItemDisabled class="menu-item button--ghost">
-          {{ 'base.language' | translate }}
         </button>
         <button cdkMenuItem class="menu-item danger button--ghost" (cdkMenuItemTriggered)="onLogout()">
           {{ 'header.logout' | translate }}

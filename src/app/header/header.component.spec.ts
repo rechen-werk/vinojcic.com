@@ -89,7 +89,8 @@ describe('HeaderComponent', () => {
     trigger.focus();
     await userEvent.keyboard('{Enter}');
     expect(overlay.querySelector('.user-info')?.textContent).toContain('test@example.com');
-    expect(overlay.querySelector('[aria-disabled="true"]')?.textContent?.trim()).toBe('base.language');
+    expect(overlay.querySelector('[role="menu"]')?.textContent).not.toContain('base.language');
+    expect(trigger.textContent?.trim()).toBe('');
 
     await userEvent.keyboard('{Enter}');
     expect(navigate).toHaveBeenCalledWith('/settings');
