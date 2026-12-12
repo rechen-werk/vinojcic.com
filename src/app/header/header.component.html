@@ -1,12 +1,12 @@
 <div class="container">
   <div class="left">
     <button class="home-button" (click)="clickOnLogo()">
-      <img
-        class="logo"
-        ngSrc="assets/favicon/apple-icon-180x180.png"
-        alt="{{ 'header.image-alt-logo' | translate }}"
-        height="180"
-        width="180" />
+      <svg class="logo" viewBox="0 0 180 180" role="img" [attr.aria-label]="'header.image-alt-logo' | translate">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M57 49h12l33 80H27zm6 8-22.5 64h46z M79 49h12l25 71 26-71h11l-31 80h-12z" />
+      </svg>
       {{ 'header.home' | translate }}
     </button>
     <a routerLink="/contact">{{ 'header.contact' | translate }}</a>

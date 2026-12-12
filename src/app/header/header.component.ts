@@ -4,7 +4,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../../model/User';
-import { AsyncPipe, NgOptimizedImage } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { UserService } from '../../services/auth-service/user.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Language } from '../../model/Language';
@@ -12,17 +12,7 @@ import { Language } from '../../model/Language';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [
-    RouterLink,
-    NgOptimizedImage,
-    AsyncPipe,
-    TranslatePipe,
-    CdkMenu,
-    CdkMenuGroup,
-    CdkMenuItem,
-    CdkMenuItemRadio,
-    CdkMenuTrigger,
-  ],
+  imports: [RouterLink, AsyncPipe, TranslatePipe, CdkMenu, CdkMenuGroup, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './header.component.scss',
