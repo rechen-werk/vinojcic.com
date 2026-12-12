@@ -11,14 +11,19 @@
     </div>
   </section>
 
-  <section id="work">
-    <h2>{{ 'home.work' | translate }}</h2>
-    <timeline [entries]="workTimeline" />
-  </section>
-  <section id="education">
-    <h2>{{ 'home.education' | translate }}</h2>
-    <timeline [entries]="schoolTimeline" />
-    <h3>{{ 'home.thesis-and-papers' | translate }}</h3>
-    <cards [cards]="paperCards" />
-  </section>
+  <div class="chapters">
+    <details app-disclosure id="work" [heading]="'home.work' | translate">
+      <timeline [entries]="workTimeline" />
+    </details>
+
+    <details app-disclosure id="education" [heading]="'home.education' | translate">
+      <timeline [entries]="schoolTimeline" />
+    </details>
+
+    <details app-disclosure id="papers" [heading]="'home.thesis-and-papers' | translate">
+      @defer (on immediate) {
+        <cards [cards]="paperCards" />
+      }
+    </details>
+  </div>
 </main>

@@ -1,0 +1,55 @@
+details[app-disclosure] {
+  & + & {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: clamp(0.75rem, 2vw, 1rem);
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--color-link);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-link);
+      outline-offset: -2px;
+    }
+
+    &::after {
+      content: '';
+      flex: 0 0 0.875rem;
+      height: 0.875rem;
+      color: var(--color-text-secondary);
+      background:
+        linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+    }
+
+    > h2 {
+      margin: 0;
+      font-size: var(--font-size-lead);
+      font-weight: 650;
+      text-align: start;
+    }
+  }
+
+  &[open] > summary::after {
+    color: var(--color-link);
+    background-size:
+      100% 1px,
+      0 0;
+  }
+
+  > .disclosure-content {
+    padding-block: 0.5rem 1.75rem;
+  }
+}

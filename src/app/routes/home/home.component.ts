@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Card, Position } from '../../../model/Card';
 import { CardsComponent } from '../../components/cards/cards.component';
+import { Disclosure } from '../../components/disclosure/disclosure';
 import { Timeline } from '../../components/timeline/timeline';
 import { TimeEntry } from '../../../model/TimeEntry';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -9,7 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CardsComponent, Timeline, TranslatePipe, RouterLink],
+  imports: [CardsComponent, Disclosure, Timeline, TranslatePipe, RouterLink],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.scss',
