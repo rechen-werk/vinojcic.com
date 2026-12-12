@@ -1,52 +1,62 @@
 @use 'breakpoints';
 
 :host {
-  width: 100%;
-  padding: 0;
-  margin: auto 0 0;
-  .container {
-    color: var(--color-footer-text);
-    background-color: var(--color-site-chrome);
-    padding: 20px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0 auto;
-    h4 {
-      margin: 0 auto 16px auto;
-      font-size: 14px;
-    }
-    .social-media {
-      display: flex;
-      flex-direction: row;
-      min-width: 40%;
-      margin: 0 5%;
-      justify-content: space-between;
-      align-items: center;
+  display: block;
+  margin-block-start: auto;
+}
 
-      a {
-        font-size: 36px;
-        text-decoration: none;
-        color: var(--color-text-secondary);
-        white-space: nowrap;
-      }
-    }
-    @media (min-width: breakpoints.$medium) {
-      .social-media {
-        margin: 0 20%;
-      }
-    }
-    @media (min-width: breakpoints.$large) {
-      .social-media {
-        margin: 0 30%;
-      }
-    }
-    p {
-      margin: 0 auto;
-    }
+footer {
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-footer-text);
+  background-color: var(--color-site-chrome);
+  font-size: 0.875rem;
+}
 
-    p.version {
-      font-size: smaller;
-    }
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+}
+
+p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 600;
+
+  &:hover {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+@media (width < breakpoints.$medium) {
+  .footer-content {
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 }

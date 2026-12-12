@@ -1,22 +1,11 @@
-<div class="container">
-  <h4>{{ 'footer.social' | translate }}</h4>
-  <div class="social-media">
-    <a href="https://github.com/rechen-werk" target="_blank"><i class="fa fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/adrian-vinojcic/" target="_blank"><i class="fa fa-linkedin-square"></i></a>
-    <a href="https://www.instagram.com/adrian_vinojcic/" target="_blank"><i class="fa fa-instagram"></i></a>
-    <a href="https://steamcommunity.com/profiles/76561198272493199/" target="_blank"
-      ><i class="fa fa-steam-square"></i
-    ></a>
-    <a href="https://open.spotify.com/user/vinojcicadi" target="_blank"><i class="fa fa-spotify"></i></a>
-    <a href="mailto:adrian.vinojcic@gmail.com"><i class="fa fa-envelope-square"></i></a>
+<footer>
+  <div class="footer-content">
+    <p>© {{ year }} Adrian Vinojčić. {{ 'footer.legal-notice' | translate }}</p>
+    <nav [attr.aria-label]="'footer.navigation' | translate">
+      <a href="https://github.com/rechen-werk" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/adrian-vinojcic/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:adrian.vinojcic@gmail.com">{{ 'base.email' | translate }}</a>
+      <a routerLink="/impressum">{{ 'footer.impressum' | translate }}</a>
+    </nav>
   </div>
-  <p class="left">
-    <a class="secondary" href="/impressum">{{ 'footer.impressum' | translate }}</a>
-  </p>
-  <p class="copyright small">
-    <i class="fa fa-copyright"></i> {{ anno }} Adrian Vinojčić. {{ 'footer.legal-notice' | translate }}
-  </p>
-  <p class="secondary version">
-    {{ version }}
-  </p>
-</div>
+</footer>

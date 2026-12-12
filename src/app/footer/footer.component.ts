@@ -1,16 +1,15 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { environment } from '../../environments/environment';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './footer.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  anno: number = new Date().getFullYear();
-  version = environment.version;
+  protected readonly year = new Date().getFullYear();
 }

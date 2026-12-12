@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { FooterComponent } from './footer.component';
@@ -10,7 +11,7 @@ describe('FooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FooterComponent],
-      providers: [provideTranslateService()],
+      providers: [provideRouter([]), provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FooterComponent);
@@ -20,5 +21,16 @@ describe('FooterComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('only shows professional, contact and legal links', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const links = Array.from(host.querySelectorAll('footer nav a'), (link) => link.getAttribute('href'));
+    expect(links).toEqual([
+      'https://github.com/rechen-werk',
+      'https://www.linkedin.com/in/adrian-vinojcic/',
+      'mailto:adrian.vinojcic@gmail.com',
+      '/impressum',
+    ]);
   });
 });
