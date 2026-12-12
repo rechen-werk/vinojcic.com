@@ -23,6 +23,7 @@ export const routes: Routes = [
     path: 'dashboard',
     loadComponent: () => import('./routes/dashboard/dashboard.component').then((module) => module.DashboardComponent),
     canActivate: mapToCanActivate([RegisteredGuard]),
+    data: { hideFooter: true },
   },
   {
     path: 'register/:uuid',
