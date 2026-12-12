@@ -60,7 +60,9 @@
     "roles": "Uloge",
     "userSettings": "Postavke",
     "logout": "Odjava",
-    "image-alt-logo": "AV logo"
+    "image-alt-logo": "AV logo",
+    "navigation": "Navigacija",
+    "open-navigation": "Otvori izbornik"
   },
   "footer": {
     "social": "Društvene mreže",

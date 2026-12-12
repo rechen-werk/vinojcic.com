@@ -1,0 +1,98 @@
+:host {
+  display: flex;
+}
+
+.button--icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.25rem;
+  border-inline-start: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-site-chrome);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slide-in 200ms ease-out;
+  }
+}
+
+.drawer-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-lead);
+  }
+}
+
+nav a {
+  display: block;
+  margin: 0;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-size-lead);
+
+  &:is(:hover, [aria-current='page']) {
+    color: var(--color-link);
+  }
+}
+
+.drawer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+}
+
+.logout {
+  margin-inline-end: auto;
+  padding-inline: 0.5rem;
+  color: var(--color-danger-text);
+}
+
+.language-picker {
+  position: relative;
+}
+
+.language-options {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% - 0.5rem);
+  min-width: 10rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+
+  button {
+    justify-content: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0.5rem;
+
+    &[aria-pressed='true'] {
+      --button-surface: var(--color-surface-hover);
+    }
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}

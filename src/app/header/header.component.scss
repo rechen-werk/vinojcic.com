@@ -15,6 +15,21 @@
   background-color: var(--color-site-chrome);
   border-bottom: 2px solid var(--color-border);
   justify-content: space-between;
+
+  &.compact {
+    justify-content: start;
+    gap: 0.75rem;
+    padding: 0.25rem 1rem;
+
+    > .left {
+      margin-inline-end: auto;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+    }
+  }
 }
 
 .left {
@@ -23,49 +38,24 @@
 }
 
 .home-button,
-.user-button,
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: fit-content;
-  border: none;
-}
-
-.home-button,
 .user-button {
+  --button-hover: transparent;
+  gap: 8px;
   width: fit-content;
   padding: 0;
-  color: var(--color-text);
-  background-color: transparent;
-}
 
-.home-button:hover,
-.user-button:hover,
-.menu-item:hover {
-  border: none;
-  opacity: 0.7;
-  background-color: transparent;
+  &:hover {
+    opacity: 0.7;
+  }
 }
 
 .menu-item {
   width: 100%;
-  text-align: left;
+  justify-content: flex-start;
   padding: 8px 16px;
-  background: transparent;
-  color: inherit;
-
-  &:is(:hover, :focus-visible):not([aria-disabled='true']) {
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  &[aria-disabled='true'] {
-    opacity: 0.4;
-    cursor: default;
-  }
 
   &.danger {
-    color: #ff6b6b;
+    color: var(--color-danger-text);
   }
 }
 
@@ -76,15 +66,11 @@ a {
 
 .user-button {
   font-size: inherit;
-  background: transparent;
-}
-
-.language-button,
-.language-button:hover {
-  border: 1px solid var(--color-text-secondary);
 }
 
 .language-button {
+  --button-border: var(--color-control-border);
+  --button-height: auto;
   flex-shrink: 0;
 }
 
@@ -103,10 +89,6 @@ a {
   font-size: 16px;
   line-height: 1;
   white-space: nowrap;
-
-  @media (max-width: 500px) {
-    display: none;
-  }
 }
 
 .user-dropdown {
@@ -126,8 +108,7 @@ a {
   margin-bottom: 4px;
 }
 
-.line,
-.menu-item {
+.line {
   font-size: 14px;
 }
 

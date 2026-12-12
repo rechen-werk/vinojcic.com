@@ -1,22 +1,29 @@
-<div class="container">
+<div class="container" [class.compact]="compact()">
   <div class="left">
-    <button class="home-button" (click)="clickOnLogo()">
+    <button class="home-button button--ghost" [attr.aria-label]="'header.home' | translate" (click)="clickOnLogo()">
       <svg class="logo" viewBox="0 0 180 180" role="img" [attr.aria-label]="'header.image-alt-logo' | translate">
         <path
           fill="currentColor"
           fill-rule="evenodd"
           d="M57 49h12l33 80H27zm6 8-22.5 64h46z M79 49h12l25 71 26-71h11l-31 80h-12z" />
       </svg>
-      {{ 'header.home' | translate }}
+      @if (!compact()) {
+        {{ 'header.home' | translate }}
+      }
     </button>
-    <a routerLink="/contact">{{ 'header.contact' | translate }}</a>
-    <a routerLink="/login">{{ 'header.dashboard' | translate }}</a>
+    @if (!compact()) {
+      <nav class="left" [attr.aria-label]="'header.navigation' | translate">
+        @for (link of navigationLinks; track link.path) {
+          <a [routerLink]="link.path">{{ link.label | translate }}</a>
+        }
+      </nav>
+    }
   </div>
 
-  @if (currentUser; as user) {
+  @if (!compact() && currentUser; as user) {
     <button
       id="header-account-trigger"
-      class="user-button"
+      class="user-button button--ghost"
       [attr.aria-label]="user.name"
       [cdkMenuTriggerFor]="accountMenu"
       [cdkMenuPosition]="menuPositions">
@@ -35,20 +42,20 @@
           <div class="line roles">{{ 'header.roles' | translate }}: {{ user.roles.join(', ') }}</div>
         </div>
 
-        <button cdkMenuItem class="menu-item" (cdkMenuItemTriggered)="onSettings()">
+        <button cdkMenuItem class="menu-item button--ghost" (cdkMenuItemTriggered)="onSettings()">
           {{ 'header.userSettings' | translate }}
         </button>
-        <button cdkMenuItem cdkMenuItemDisabled class="menu-item">
+        <button cdkMenuItem cdkMenuItemDisabled class="menu-item button--ghost">
           {{ 'base.language' | translate }}
         </button>
-        <button cdkMenuItem class="menu-item danger" (cdkMenuItemTriggered)="onLogout()">
+        <button cdkMenuItem class="menu-item danger button--ghost" (cdkMenuItemTriggered)="onLogout()">
           {{ 'header.logout' | translate }}
         </button>
       </div>
     </ng-template>
-  } @else {
+  } @else if (!compact()) {
     <button
-      class="user-button language-button"
+      class="user-button language-button button--ghost"
       [attr.aria-label]="'base.language' | translate"
       [cdkMenuTriggerFor]="languageMenu"
       [cdkMenuPosition]="menuPositions">
@@ -61,7 +68,7 @@
           @for (language of languages; track language.code) {
             <button
               cdkMenuItemRadio
-              class="menu-item"
+              class="menu-item button--ghost"
               [cdkMenuItemChecked]="loggedOutLanguage === language.code"
               (cdkMenuItemTriggered)="userService.setLang(language.code)">
               <img src="assets/lang-img/{{ language.code }}.png" alt="" height="30" width="45" />
@@ -71,5 +78,17 @@
         </div>
       </div>
     </ng-template>
+  }
+
+  @if (compact()) {
+    @defer (on immediate) {
+      <app-mobile-navigation
+        [links]="navigationLinks"
+        [languages]="languages"
+        [language]="loggedOutLanguage"
+        [signedIn]="currentUser !== null"
+        (logout)="onLogout()"
+        (languageChange)="userService.setLang($event)" />
+    }
   }
 </div>

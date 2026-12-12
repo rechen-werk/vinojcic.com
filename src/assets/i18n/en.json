@@ -60,7 +60,9 @@
     "roles": "Roles",
     "userSettings": "Settings",
     "logout": "Log Out",
-    "image-alt-logo": "AV logo"
+    "image-alt-logo": "AV logo",
+    "navigation": "Navigation",
+    "open-navigation": "Open menu"
   },
   "footer": {
     "social": "Social",

@@ -4,10 +4,21 @@ import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
+import { User } from '../../model/User';
 import { UserService } from '../../services/auth-service/user.service';
 
 import { HeaderComponent } from './header.component';
+
+const testUser: User = {
+  name: 'Test User',
+  username: 'test',
+  email: 'test@example.com',
+  roles: ['USER'],
+  language: 'EN',
+  theme: 'DARK',
+  uuid: 'test-id',
+};
 
 describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
@@ -16,6 +27,7 @@ describe('HeaderComponent', () => {
   let setLang: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    await page.viewport(1024, 768);
     logout = vi.fn();
     setLang = vi.fn();
     await TestBed.configureTestingModule({
@@ -68,15 +80,7 @@ describe('HeaderComponent', () => {
 
   it('shows account details and keeps the settings and logout actions wired', async () => {
     // Vitest renders in an iframe, where the header skips its top-level user subscriptions.
-    fixture.componentInstance.currentUser = {
-      name: 'Test User',
-      username: 'test',
-      email: 'test@example.com',
-      roles: ['USER'],
-      language: 'EN',
-      theme: 'DARK',
-      uuid: 'test-id',
-    };
+    fixture.componentInstance.currentUser = testUser;
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     fixture.detectChanges();
 
@@ -92,6 +96,64 @@ describe('HeaderComponent', () => {
     expect(overlay.querySelector('[role="menu"]')).toBeNull();
 
     await userEvent.keyboard('{ArrowUp}{Enter}');
+    expect(logout).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledWith('/');
+  });
+
+  it('switches to a mobile drawer with focus restoration and closes it on desktop', async () => {
+    fixture.autoDetectChanges();
+    await page.viewport(390, 844);
+    const menuButton = page.getByRole('button', { name: 'header.open-navigation' });
+    await expect.element(menuButton).toBeVisible();
+    await expect.element(page.getByRole('button', { name: 'base.language' })).not.toBeInTheDocument();
+    expect(page.getByRole('button', { name: 'header.home' }).element().textContent?.trim()).toBe('');
+    const trigger = menuButton.element();
+    (trigger as HTMLButtonElement).focus();
+    await userEvent.keyboard('{Enter}');
+
+    const drawer = page.getByRole('dialog', { name: 'vinojcic.com' });
+    await expect.element(drawer.getByRole('link', { name: 'header.contact' })).toBeVisible();
+    expect(document.activeElement).toBe(drawer.getByRole('button', { name: 'base.close' }).element());
+
+    const language = drawer.getByRole('button', { name: 'base.language' });
+    await language.click();
+    await expect.element(drawer.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
+    await drawer.getByRole('button', { name: 'Deutsch' }).click();
+    expect(setLang).toHaveBeenCalledWith('DE');
+    expect(document.activeElement).toBe(language.element());
+
+    await userEvent.keyboard('{Escape}');
+    await expect.element(drawer).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+
+    await userEvent.keyboard('{Enter}');
+    await expect.element(drawer).toBeVisible();
+    await page.viewport(1024, 768);
+    await expect.element(drawer).not.toBeInTheDocument();
+    await expect.element(menuButton).not.toBeInTheDocument();
+    await expect.element(page.getByRole('link', { name: 'header.contact' })).toBeVisible();
+  });
+
+  it('moves settings and logout into the mobile drawer for signed-in users', async () => {
+    fixture.componentInstance.currentUser = testUser;
+    fixture.autoDetectChanges();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    await page.viewport(390, 844);
+
+    const menuButton = page.getByRole('button', { name: 'header.open-navigation' });
+    await menuButton.click();
+    expect(fixture.nativeElement.querySelector('.profile-picture')).toBeNull();
+
+    const drawer = page.getByRole('dialog', { name: 'vinojcic.com' });
+    await expect.element(drawer.getByRole('button', { name: 'base.language' })).not.toBeInTheDocument();
+    const settings = drawer.getByRole('link', { name: 'header.userSettings' });
+    await settings.click();
+    await expect.element(drawer).not.toBeInTheDocument();
+    expect(navigate.mock.calls[0]?.[0].toString()).toBe('/settings');
+
+    await menuButton.click();
+    await drawer.getByRole('button', { name: 'header.logout' }).click();
+    await expect.element(drawer).not.toBeInTheDocument();
     expect(logout).toHaveBeenCalledOnce();
     expect(navigate).toHaveBeenCalledWith('/');
   });
