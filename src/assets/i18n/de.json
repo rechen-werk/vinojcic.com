@@ -139,10 +139,9 @@
     "copyright-text": "Die Inhalte dieser Webseite unterliegen, soweit dies rechtlich möglich ist, diversen Schutzrechten (z.B dem Urheberrecht). Jegliche Verwendung/Verbreitung von bereitgestelltem Material, welche urheberrechtlich untersagt ist, bedarf schriftlicher Zustimmung des Webseitenbetreibers."
   },
   "home": {
-    "about": "Über mich",
-    "paragraph1": "Hi! Ich bin Adrian, {{ age }} Jahre alt und sehr interessiert an der Informatik, mit einer starken Hingabe für Backend-Entwicklung und steigendem Interesse an Frontend-Technologien. In den letzten jahren habe ich meine Skills in verschiedenen Programmiersprachen aufgebaut, darunter fallen Kotlin, C# und Java. Ich arbeite bei at RZL Software nachdem ich mein Masterstudium im April 2025 abgeschlossen habe. In meiner Freizeit arbeite ich gerne an Nebenprojekten, wie diese Website.",
-    "paragraph2": "Diese Website ist ein Ort, an dem ich meine Projekte präsentieren möchte, meine Reise teilen möchte, und mich mit anderen in Verbindung setzen möchte.",
-    "paragraph3": "Neben dem Programmieren bin ich gerne als Feuerwehrmann in meinem Heimatdorf tätig und schaue, dass ich durch Radfahren aktiv bleibe.",
+    "greeting": "Hi, ich bin Adrian.",
+    "intro": "Ich bin Softwareentwickler bei RZL Software. Ich arbeite gerne mit verschiedenen Technologien und lerne dabei immer wieder Neues.",
+    "portfolio-note": "Hier findest du meinen Lebenslauf und erfährst, welche Themen mich interessieren.",
     "work": "Arbeit",
     "download-cv": "Lebenslauf herunterladen",
     "education": "Bildung",

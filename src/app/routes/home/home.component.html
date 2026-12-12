@@ -1,14 +1,19 @@
 <main>
-  <section id="about">
-    <h1>{{ 'home.about' | translate }}</h1>
-    <p>{{ 'home.paragraph1' | translate: { age: age(6, 9, 2000) } }}</p>
-    <p>{{ 'home.paragraph2' | translate }}</p>
-    <p>{{ 'home.paragraph3' | translate }}</p>
+  <section id="about" aria-labelledby="intro-title">
+    <h1 id="intro-title">{{ 'home.greeting' | translate }}</h1>
+    <p class="intro">{{ 'home.intro' | translate }}</p>
+    <p class="portfolio-note">{{ 'home.portfolio-note' | translate }}</p>
+    <div class="intro-actions">
+      <a class="button button--primary" href="assets/documents/CV.pdf" download="cv.pdf">
+        {{ 'home.download-cv' | translate }}
+      </a>
+      <a class="contact-link" routerLink="/contact">{{ 'header.contact' | translate }}</a>
+    </div>
   </section>
+
   <section id="work">
     <h2>{{ 'home.work' | translate }}</h2>
     <timeline [entries]="workTimeline" />
-    <button class="cv" (click)="downloadCV()">{{ 'home.download-cv' | translate }}</button>
   </section>
   <section id="education">
     <h2>{{ 'home.education' | translate }}</h2>

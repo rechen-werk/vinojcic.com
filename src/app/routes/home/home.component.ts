@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Card, Position } from '../../../model/Card';
 import { CardsComponent } from '../../components/cards/cards.component';
 import { Timeline } from '../../components/timeline/timeline';
@@ -8,7 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CardsComponent, Timeline, TranslatePipe],
+  imports: [CardsComponent, Timeline, TranslatePipe, RouterLink],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.scss',
@@ -167,29 +168,4 @@ export class HomeComponent {
       textKey: 'home.timeline-texts.borg',
     },
   ];
-
-  age(day: number, month: number, year: number): number {
-    const today = new Date();
-    const y = today.getFullYear();
-    const m = today.getMonth() + 1;
-    const d = today.getDate();
-
-    if (m < month) {
-      return y - (year + 1);
-    } else if (m > month) {
-      return y - year;
-    } else if (d < day) {
-      return y - (year + 1);
-    } else {
-      return y - year;
-    }
-  }
-
-  downloadCV() {
-    const link = document.createElement('a');
-    link.href = 'assets/documents/CV.pdf';
-    link.download = 'cv.pdf';
-
-    link.click();
-  }
 }

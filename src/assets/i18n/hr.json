@@ -140,10 +140,9 @@
     "copyright-text": "Sadržaj ove web stranice podliježe raznim pravima intelektualnog vlasništva (npr. autorsko pravo), koliko je to zakonski moguće. Za svako korištenje/distribuciju dostavljenog materijala, koja je zabranjena autorskim pravima, potrebna je pismena suglasnost operatora web stranice."
   },
   "home": {
-    "about": "O meni",
-    "paragraph1": "Pozdrav! Ja sam Adrian, imam {{ age }} godina i jako me zanima računarstvo, s velikom strašću za backend razvoj i rastućim interesom za frontend tehnologije. Tijekom zadnjih godina, razvio sam svoje sposobnosti u raznim programskim jezicima, uključujući Kotlin, C# i Javu. Radim u RZL Softwareu. Diplomirao sam u travnju 2025. U slobodno vrijeme radim na sporednim projektima kao što je i ova web stranica.",
-    "paragraph2": "Ova web stranica je prostor gdje želim predstraviti svoje projekte, podijeliti svoje iskustvo i povezati se sa drugima.",
-    "paragraph3": "U slobodnom vrijemenu sam dobrovoljni vatrogasac i aktivan sam kroz odbojku i biciklizam.",
+    "greeting": "Hej, ja sam Adrian.",
+    "intro": "Radim kao softverski inženjer u RZL Softwareu. Volim raditi s različitim tehnologijama i pritom učiti nešto novo.",
+    "portfolio-note": "Ovdje možeš pronaći moj životopis i saznati koje me teme zanimaju.",
     "work": "Posao",
     "download-cv": "Preuzmi životopis",
     "education": "Obrazovanje",

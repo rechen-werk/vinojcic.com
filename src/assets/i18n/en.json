@@ -139,10 +139,9 @@
     "copyright-text": "The content of this website is subject to various intellectual property rights (e.g., copyright) to the extent legally permissible. Any use or distribution of provided material that is prohibited by copyright law requires the written consent of the website operator."
   },
   "home": {
-    "about": "About me",
-    "paragraph1": "Hi! I'm Adrian, {{ age }} years old and I'm highly interested in Computer Science with a strong passion for backend development and a growing interest in frontend technologies. Over the past years, I’ve developed my skills in various programming languages, including Kotlin, C# and Java. I am working at RZL Software after finishing my Masters Degree in April 2025. In my free time I love to work on side-projects like this website.",
-    "paragraph2": "This website is a space where I aim to showcase projects, share my journey, and connect with others.",
-    "paragraph3": "Besides of coding, I’m eager to stay active as a firefighter in my home village and love being active through volleyball and cycling.",
+    "greeting": "Hi, I’m Adrian.",
+    "intro": "I’m a software developer at RZL Software. I enjoy working with different technologies and learning new things along the way.",
+    "portfolio-note": "Here you’ll find my CV and get to know what interests me.",
     "work": "Work",
     "download-cv": "Download CV",
     "education": "Education",
