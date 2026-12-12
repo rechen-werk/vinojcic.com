@@ -1,5 +1,15 @@
 @use 'breakpoints';
 
+.default-avatar {
+  display: inline-grid;
+
+  &::before {
+    content: '';
+    background-color: var(--color-avatar-placeholder);
+    mask: url('/assets/svgs/default-user.svg') center / contain no-repeat;
+  }
+}
+
 html {
   .secondary {
     color: var(--color-text-secondary);

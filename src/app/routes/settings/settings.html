@@ -10,10 +10,11 @@
               type="button"
               class="avatar-button button--ghost"
               [attr.aria-label]="'settings.change-picture' | translate">
-              <img
-                [src]="profileImagePreview || 'assets/svgs/default-user.svg'"
-                alt="{{ 'base.image-alt-profile' | translate }}"
-                class="avatar" />
+              @if (profileImagePreview) {
+                <img [src]="profileImagePreview" alt="{{ 'base.image-alt-profile' | translate }}" class="avatar" />
+              } @else {
+                <span class="avatar default-avatar" aria-hidden="true"></span>
+              }
               <span class="avatar-overlay" aria-hidden="true">
                 <span class="avatar-pencil" aria-hidden="true" (click)="triggerProfileImagePicker()">
                   <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">

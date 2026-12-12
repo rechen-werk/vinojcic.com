@@ -28,10 +28,11 @@
       [cdkMenuTriggerFor]="accountMenu"
       [cdkMenuPosition]="menuPositions">
       <span class="username">{{ user.name }}</span>
-      <img
-        class="profile-picture"
-        [src]="(userService.image$ | async) || 'assets/svgs/default-user.svg'"
-        alt="{{ 'base.image-alt-profile' | translate }}" />
+      @if (userService.image$ | async; as image) {
+        <img class="profile-picture" [src]="image" alt="{{ 'base.image-alt-profile' | translate }}" />
+      } @else {
+        <span class="profile-picture default-avatar" aria-hidden="true"></span>
+      }
     </button>
 
     <ng-template #accountMenu>
