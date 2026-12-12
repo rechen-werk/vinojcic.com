@@ -1,10 +1,10 @@
 <header class="admin-overview">
   <h1>{{ 'admin-panel.overview' | translate }}</h1>
   <nav [attr.aria-label]="'header.navigation' | translate">
-    <a class="button button--ghost" href="#admin-users">{{ 'admin-panel.users' | translate }}</a>
-    <a class="button button--ghost" href="#admin-roles">{{ 'admin-panel.roles' | translate }}</a>
-    <a class="button button--ghost" href="#admin-backlog">Backlog</a>
-    <a class="button button--ghost" href="#admin-settings">{{ 'admin-panel.settings' | translate }}</a>
+    <a class="button button--ghost" href="admin-panel#admin-users">{{ 'admin-panel.users' | translate }}</a>
+    <a class="button button--ghost" href="admin-panel#admin-roles">{{ 'admin-panel.roles' | translate }}</a>
+    <a class="button button--ghost" href="admin-panel#admin-backlog">Backlog</a>
+    <a class="button button--ghost" href="admin-panel#admin-settings">{{ 'admin-panel.settings' | translate }}</a>
     <a class="button button--ghost" routerLink="/settings">{{ 'header.userSettings' | translate }}</a>
   </nav>
   <dl>
