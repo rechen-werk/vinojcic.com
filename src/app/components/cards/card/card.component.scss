@@ -10,13 +10,8 @@
     flex-direction: column;
     border-radius: 12px;
 
-    &:hover {
-      div.image {
-      }
-
-      div.content {
-        background-color: #222222;
-      }
+    &:hover div.content {
+      background-color: var(--color-surface-hover);
     }
     div.image {
       flex: 1;
@@ -46,7 +41,8 @@
     }
     div.content {
       flex: 2;
-      border: 1px solid gray;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
       padding: 0 18px;
       overflow-y: auto;
       h4 {

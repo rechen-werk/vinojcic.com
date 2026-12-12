@@ -21,8 +21,8 @@
     transform: translateY(-50%);
     width: 10px;
     height: 10px;
-    border: 2px solid white;
-    background-color: black;
+    border: 2px solid var(--color-link);
+    background-color: var(--color-background);
     border-radius: 50%;
   }
 }
