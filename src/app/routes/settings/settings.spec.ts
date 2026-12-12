@@ -13,7 +13,7 @@ import { Settings } from './settings';
 class OtherPage {}
 
 describe('Settings', () => {
-  it('only renders the settings form while a profile is available', async () => {
+  it('renders the settings when a profile is available and keeps edits while it is collapsed', async () => {
     const user$ = new BehaviorSubject<User | null>(null);
     const user: User = {
       email: 'user@example.com',
@@ -37,7 +37,25 @@ describe('Settings', () => {
     user$.next(user);
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(host.querySelector<HTMLInputElement>('#name')?.value).toBe(user.name);
+    const profile = host.querySelector<HTMLDetailsElement>('#profile')!;
+    const password = host.querySelector<HTMLDetailsElement>('#password')!;
+    const name = profile.querySelector<HTMLInputElement>('#name')!;
+    expect(profile.open).toBe(true);
+    expect(password.open).toBe(false);
+    expect(name.value).toBe(user.name);
+
+    name.value = 'Draft name';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    profile.querySelector('summary')!.click();
+    expect(profile.open).toBe(false);
+    password.querySelector('summary')!.click();
+    expect(password.open).toBe(true);
+    profile.querySelector('summary')!.click();
+    fixture.detectChanges();
+
+    expect(profile.open).toBe(true);
+    expect(password.open).toBe(true);
+    expect(name.value).toBe('Draft name');
 
     user$.next(null);
     fixture.detectChanges();

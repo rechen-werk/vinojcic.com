@@ -110,6 +110,7 @@
     "dark": "Dark",
     "system": "System",
     "custom": "Custom",
+    "profile": "Profile",
     "save-profile": "Save profile",
     "current-password": "Current password",
     "new-password": "New password",

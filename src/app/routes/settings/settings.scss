@@ -1,79 +1,66 @@
+@use 'breakpoints';
+
 :host {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
+  display: block;
+  flex-grow: 1;
 }
 
-.page {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  flex-direction: row;
-  gap: 2rem;
+main {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 3rem;
 }
 
-.settings-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: fit-content;
+h1 {
+  margin: 0 0 1.5rem;
+  text-transform: none;
+  letter-spacing: -0.035em;
+}
+
+.settings-fields,
+.preferences {
+  display: grid;
+  min-width: 0;
   gap: 1rem;
-  padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+}
+
+.settings-fields {
+  max-width: 38rem;
 }
 
 .avatar-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin: auto;
+  --avatar-size: clamp(6rem, 20vw, 9rem);
+  justify-self: center;
 }
 
 .avatar-preferences {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-}
-
-.preferences {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
 .avatar-button {
+  --button-hover: transparent;
   position: relative;
   padding: 0;
   border: 0;
-  background: transparent;
-  cursor: pointer;
   border-radius: 25%;
   display: inline-block;
   line-height: 0;
-  width: 160px;
-  height: 160px;
-
-  &:focus-visible {
-    outline: 3px solid rgba(255, 255, 255, 0.6);
-    outline-offset: 6px;
-  }
+  width: var(--avatar-size);
+  height: var(--avatar-size);
 
   .avatar {
-    width: 160px;
-    height: 160px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 25%;
     border: 3px solid rgba(255, 255, 255, 0.2);
   }
 }
 .avatar-overlay {
-  width: 160px;
-  height: 160px;
   position: absolute;
   inset: 0;
   border-radius: 25%;
@@ -114,21 +101,8 @@
   filter: brightness(0.75);
 }
 
-.settings-card h2 {
-  margin-top: 0;
-}
-
-.settings-card submit-button {
-  margin-top: 1rem;
-}
-
-@media (max-width: 768px) {
-  .settings-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .avatar {
-    width: 120px;
-    height: 120px;
+@media (width < breakpoints.$medium) {
+  .avatar-preferences {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
