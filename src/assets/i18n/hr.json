@@ -94,6 +94,9 @@
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
   },
   "admin-panel": {
+    "settings": "Administratorske postavke",
+    "themes": "Teme",
+    "publish-theme": "Objavi temu",
     "overview": "Administracija",
     "pending-invitations": "Pozivnice na čekanju",
     "select-role": "Odaberite ulogu",

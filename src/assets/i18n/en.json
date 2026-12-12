@@ -94,6 +94,9 @@
     "no-apps-message": "Contact me to be unlocked for applications."
   },
   "admin-panel": {
+    "settings": "Admin settings",
+    "themes": "Themes",
+    "publish-theme": "Publish theme",
     "overview": "Administration",
     "pending-invitations": "Pending invitations",
     "select-role": "Select role",

@@ -10,10 +10,12 @@ import { ApiMessage } from '../../../../model/ApiMessage';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
 import { RouterLink } from '@angular/router';
+import { Disclosure } from '../../../components/disclosure/disclosure';
+import { AdminThemes } from './admin-themes';
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, RouterLink],
+  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, RouterLink, Disclosure, AdminThemes],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-panel.scss', './admin-overview.scss'],

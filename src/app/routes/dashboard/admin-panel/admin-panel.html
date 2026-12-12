@@ -4,6 +4,7 @@
     <a class="button button--ghost" href="#admin-users">{{ 'admin-panel.users' | translate }}</a>
     <a class="button button--ghost" href="#admin-roles">{{ 'admin-panel.roles' | translate }}</a>
     <a class="button button--ghost" href="#admin-backlog">Backlog</a>
+    <a class="button button--ghost" href="#admin-settings">{{ 'admin-panel.settings' | translate }}</a>
     <a class="button button--ghost" routerLink="/settings">{{ 'header.userSettings' | translate }}</a>
   </nav>
   <dl>
@@ -137,3 +138,10 @@
     }
   </div>
 </div>
+<section id="admin-settings" class="admin-settings" [attr.aria-label]="'admin-panel.settings' | translate">
+  <details #themePanel app-disclosure [heading]="'admin-panel.themes' | translate">
+    @defer (on interaction(themePanel); prefetch on idle) {
+      <app-admin-themes />
+    }
+  </details>
+</section>

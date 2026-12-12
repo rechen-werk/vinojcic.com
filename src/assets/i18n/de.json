@@ -94,6 +94,9 @@
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
+    "settings": "Admin-Einstellungen",
+    "themes": "Themes",
+    "publish-theme": "Theme veröffentlichen",
     "overview": "Verwaltung",
     "pending-invitations": "Offene Einladungen",
     "select-role": "Rolle auswählen",
