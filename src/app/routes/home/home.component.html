@@ -13,11 +13,15 @@
 
   <div class="chapters">
     <details app-disclosure id="work" [heading]="'home.work' | translate">
-      <timeline [entries]="workTimeline" />
+      @defer (on immediate) {
+        <timeline [entries]="workTimeline" />
+      }
     </details>
 
     <details app-disclosure id="education" [heading]="'home.education' | translate">
-      <timeline [entries]="schoolTimeline" />
+      @defer (on immediate) {
+        <timeline [entries]="schoolTimeline" />
+      }
     </details>
 
     <details app-disclosure id="papers" [heading]="'home.thesis-and-papers' | translate">

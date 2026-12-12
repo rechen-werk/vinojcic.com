@@ -109,6 +109,14 @@
     "create-role": "Rolle erstellen"
   },
   "settings": {
+    "appearance": "Darstellung",
+    "save-theme": "Theme speichern",
+    "theme-base": "Grundmodus",
+    "theme-background": "Hintergrund",
+    "theme-surface": "Flächen",
+    "theme-text": "Textfarbe",
+    "theme-accent": "Akzentfarbe",
+    "theme-preview": "Vorschau",
     "crop-picture": "Ausschnitt übernehmen",
     "remove-picture": "Bild entfernen",
     "discard-picture": "Bildänderung verwerfen",

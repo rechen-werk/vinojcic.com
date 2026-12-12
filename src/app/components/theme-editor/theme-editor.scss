@@ -1,0 +1,28 @@
+:host {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+}
+
+label input {
+  display: block;
+}
+
+.sample,
+.sample > div {
+  padding: 0.75rem;
+  border-radius: var(--control-radius);
+}
+
+.sample span {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: 0.5rem;
+  border-radius: 50%;
+}

@@ -109,6 +109,14 @@
     "create-role": "Create Role"
   },
   "settings": {
+    "appearance": "Appearance",
+    "save-theme": "Save theme",
+    "theme-base": "Base mode",
+    "theme-background": "Background",
+    "theme-surface": "Surfaces",
+    "theme-text": "Text color",
+    "theme-accent": "Accent color",
+    "theme-preview": "Preview",
     "crop-picture": "Apply crop",
     "remove-picture": "Remove picture",
     "discard-picture": "Discard picture change",

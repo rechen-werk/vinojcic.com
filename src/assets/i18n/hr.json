@@ -110,6 +110,14 @@
     "create-role": "Stvori ulogu"
   },
   "settings": {
+    "appearance": "Izgled",
+    "save-theme": "Spremi temu",
+    "theme-base": "Osnovni način rada",
+    "theme-background": "Pozadina",
+    "theme-surface": "Površine",
+    "theme-text": "Boja teksta",
+    "theme-accent": "Boja naglaska",
+    "theme-preview": "Pretpregled",
     "crop-picture": "Primijeni izrez",
     "remove-picture": "Ukloni sliku",
     "discard-picture": "Poništi promjenu slike",

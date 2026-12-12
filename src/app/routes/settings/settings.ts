@@ -8,10 +8,11 @@ import { UserService } from '../../../services/auth-service/user.service';
 import { NotificationService } from '../../components/notifications/NotificationService';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AvatarCropper } from '../../components/avatar-cropper/avatar-cropper';
+import { ThemeSettings } from './theme-settings';
 
 @Component({
   selector: 'settings',
-  imports: [Disclosure, SubmitButton, FormsModule, TranslatePipe, AvatarCropper],
+  imports: [Disclosure, SubmitButton, FormsModule, TranslatePipe, AvatarCropper, ThemeSettings],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.scss',

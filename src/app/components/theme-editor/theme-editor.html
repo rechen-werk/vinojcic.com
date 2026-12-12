@@ -1,0 +1,21 @@
+<label>
+  {{ 'settings.theme-base' | translate }}
+  <select [ngModel]="palette().base" (ngModelChange)="change('base', $event)">
+    <option value="LIGHT">{{ 'settings.light' | translate }}</option>
+    <option value="DARK">{{ 'settings.dark' | translate }}</option>
+  </select>
+</label>
+<div class="colors">
+  @for (color of colors; track color) {
+    <label>
+      {{ 'settings.theme-' + color | translate }}
+      <input type="color" [ngModel]="palette()[color]" (ngModelChange)="change(color, $event)" />
+    </label>
+  }
+</div>
+<div class="sample" [style.background-color]="palette().background" [style.color]="palette().text">
+  <div [style.background-color]="palette().surface">
+    <strong>{{ 'settings.theme-preview' | translate }}</strong>
+    <span [style.background-color]="palette().accent" aria-hidden="true"></span>
+  </div>
+</div>

@@ -51,20 +51,15 @@
           <label for="email">{{ 'base.email' | translate }}</label>
           <input id="email" type="email" [value]="profile.email" disabled />
         </div>
-        <div>
-          <label for="theme">{{ 'settings.theme' | translate }}</label>
-          <select id="theme" [(ngModel)]="profile.theme">
-            <option value="LIGHT" disabled>{{ 'settings.light' | translate }}</option>
-            <option value="DARK">{{ 'settings.dark' | translate }}</option>
-            <option value="SYSTEM" disabled>{{ 'settings.system' | translate }}</option>
-            <option value="CUSTOM" disabled>{{ 'settings.custom' | translate }}</option>
-          </select>
-        </div>
         <submit-button
           [text]="'settings.save-profile' | translate"
           [action]="saveProfileAction"
           [disabled]="!!cropSource" />
       </div>
+    </details>
+
+    <details app-disclosure id="appearance" [heading]="'settings.appearance' | translate">
+      <app-theme-settings class="settings-fields" [legacyMode]="profile.theme" />
     </details>
 
     <details app-disclosure id="password" [heading]="'settings.change-password' | translate">

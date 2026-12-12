@@ -6,6 +6,7 @@ import { FooterComponent } from './footer/footer.component';
 import { Notification } from './components/notifications/notification/notification';
 import { TranslateService } from '@ngx-translate/core';
 import { UserService } from '../services/auth-service/user.service';
+import { AppearanceService } from '../services/appearance.service';
 import { parseLanguage } from '../model/Language';
 import { filter, map, withLatestFrom } from 'rxjs';
 
@@ -33,6 +34,7 @@ export class AppComponent {
     private readonly userService: UserService,
     private readonly translate: TranslateService,
   ) {
+    inject(AppearanceService);
     this.userService.user$
       .pipe(withLatestFrom(this.userService.loggedOutLanguage$), takeUntilDestroyed())
       .subscribe(([user, guestLanguage]) => {
