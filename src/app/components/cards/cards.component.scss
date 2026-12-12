@@ -5,13 +5,19 @@
   align-items: center;
   gap: 24px;
   .top {
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .track {
     display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    overflow-x: hidden;
-    width: 100%;
-    height: fit-content;
+    gap: var(--card-gap);
+
+    &.looping {
+      transform: translateX(calc(0px - min(100%, var(--card-width)) - var(--card-gap)));
+    }
+  }
+  .paper {
+    flex: 0 0 min(100%, var(--card-width));
   }
   .bottom {
     display: flex;
