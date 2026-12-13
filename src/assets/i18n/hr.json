@@ -34,7 +34,11 @@
     "ERROR_EMAIL_REQUIRED": "Unesi adresu e-pošte.",
     "ERROR_EMAIL_NOT_EMAIL": "{{ email }} nije valjana adresa e-pošte."
   },
-  "cards": { "previous": "Prethodna kartica", "next": "Sljedeća kartica", "show": "Prikaži karticu {{position}}" },
+  "cards": {
+    "previous": "Prethodna kartica",
+    "next": "Sljedeća kartica",
+    "show": "Prikaži karticu {{position}}"
+  },
   "base": {
     "username": "Korisničko ime",
     "password": "Lozinka",
@@ -60,20 +64,46 @@
     "navigation": "Navigacija",
     "open-navigation": "Otvori izbornik"
   },
-  "footer": { "navigation": "Poveznice u podnožju", "impressum": "Otisak", "legal-notice": "Sva prava pridržana." },
-  "not-found": { "text": "Ova stranica nije pronađena.", "image-alt": "404 not found" },
-  "login": { "title": "Prijava", "button": "Prijavi" },
-  "forgot-password": { "title": "Zaboravljena lozinka", "button": "Resetirajte lozinku" },
-  "register": { "hello": "Dobrodošli", "button": "Registriraj se" },
-  "reset-password": { "text": "Lozinka ovde more biti resetirana.", "button": "Resetirajte lozinku" },
+  "footer": {
+    "navigation": "Poveznice u podnožju",
+    "impressum": "Otisak",
+    "legal-notice": "Sva prava pridržana."
+  },
+  "not-found": {
+    "text": "Ova stranica nije pronađena.",
+    "image-alt": "404 not found"
+  },
+  "login": {
+    "title": "Prijava",
+    "button": "Prijavi"
+  },
+  "forgot-password": {
+    "title": "Zaboravljena lozinka",
+    "button": "Resetirajte lozinku"
+  },
+  "register": {
+    "hello": "Dobrodošli",
+    "button": "Registriraj se"
+  },
+  "reset-password": {
+    "text": "Lozinka ovde more biti resetirana.",
+    "button": "Resetirajte lozinku"
+  },
   "dashboard": {
     "empty-title": "Nema dostupnih aplikacija",
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
   },
   "admin-panel": {
+    "tab-users": "Korisnici + uloge",
+    "tab-backlog": "Backlog",
+    "tab-theming": "Teme",
     "themes": "Teme",
     "publish-theme": "Objavi temu",
     "overview": "Administracija",
+    "published-themes": "Objavljene teme",
+    "delete-theme": "Izbriši",
+    "delete-theme-label": "Izbriši temu „{{name}}“",
+    "confirm-delete-theme": "Izbrisati temu „{{name}}“? Profili koji je koriste prijeći će na temu sustava.",
     "select-role": "Odaberite ulogu",
     "add-role": "Dodaj ulogu",
     "remove-role": "Ukloni ulogu {{role}}",
@@ -84,12 +114,52 @@
     "invite": "Posovni korisnika",
     "roles": "Uloge",
     "new-role-name": "Oznaka nove uloge",
-    "create-role": "Stvori ulogu",
-    "tab-users": "Korisnici + uloge",
-    "tab-backlog": "Backlog",
-    "tab-theming": "Teme"
+
+    "create-role": "Stvori ulogu"
+  },
+  "theme-editor": {
+    "content": "Tekst i naglasci",
+    "surfaces": "Površine i obrubi",
+    "foundation": "Osnovne boje",
+    "danger-actions": "Opasne radnje",
+    "notifications": "Obavijesti",
+    "avatars": "Slike profila",
+    "panels": "Paneli",
+    "roles": "Uloge",
+    "override-help": "Odaberi boju ili unesi heksadekadski kod. Za prozirnost koristi #RRGGBBAA. Prazna polja koriste zadanu boju.",
+    "text-secondary": "Sekundarni tekst",
+    "footer-text": "Tekst podnožja",
+    "highlight": "Isticanje",
+    "on-accent": "Tekst na boji naglaska",
+    "surface-hover": "Površina pri prelasku pokazivačem",
+    "border": "Obrub",
+    "control-border": "Obrub polja za unos",
+    "site-chrome": "Zaglavlje i podnožje",
+    "overlay-shadow": "Sjena",
+    "scrollbar-thumb": "Klizač trake za pomicanje",
+    "scrollbar-thumb-hover": "Klizač pri prelasku pokazivačem",
+    "danger": "Boja opasnosti",
+    "danger-surface": "Pozadina opasne radnje",
+    "danger-hover": "Pozadina opasne radnje pri prelasku pokazivačem",
+    "danger-text": "Tekst opasne radnje",
+    "notification-success": "Obavijest o uspjehu",
+    "notification-error": "Obavijest o pogrešci",
+    "notification-warning": "Upozorenje",
+    "notification-info": "Informativna obavijest",
+    "avatar-placeholder": "Zamjenska slika profila",
+    "avatar-border": "Obrub slike profila",
+    "panel-surface": "Pozadina panela",
+    "panel-row": "Redak panela",
+    "panel-open": "Otvoreni panel",
+    "panel-chip": "Oznaka panela",
+    "panel-divider": "Razdjelnik panela",
+    "panel-border": "Obrub panela",
+    "panel-border-hover": "Obrub panela pri prelasku pokazivačem",
+    "role-protected": "Zaštićena uloga",
+    "role-deletable": "Uloga koja se može ukloniti"
   },
   "settings": {
+    "cancel": "Odustani",
     "theme-base": "Osnovni način rada",
     "theme-background": "Pozadina",
     "theme-surface": "Površine",
@@ -100,6 +170,8 @@
     "remove-picture": "Ukloni sliku",
     "discard-picture": "Poništi promjenu slike",
     "invalid-picture": "Ovu sliku nije bilo moguće otvoriti.",
+    "zoom-in": "Povećaj",
+    "zoom-out": "Smanji",
     "change-picture": "Prominite profilnu sliku",
     "theme": "Šema boja",
     "light": "Svjetlo",
@@ -110,10 +182,7 @@
     "current-password": "Trenutna lozinka",
     "new-password": "Nova lozinka",
     "confirm-password": "Potvrditi lozinku",
-    "change-password": "Prominiti lozinku",
-    "zoom-in": "Povećaj",
-    "zoom-out": "Smanji",
-    "cancel": "Odustani"
+    "change-password": "Prominiti lozinku"
   },
   "contact": {
     "success-message": "Hvala za poruku! Javit ću se uskoro.",

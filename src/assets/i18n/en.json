@@ -34,7 +34,11 @@
     "ERROR_EMAIL_REQUIRED": "Enter an email address.",
     "ERROR_EMAIL_NOT_EMAIL": "{{ email }} is not a valid email address."
   },
-  "cards": { "previous": "Previous card", "next": "Next card", "show": "Show card {{position}}" },
+  "cards": {
+    "previous": "Previous card",
+    "next": "Next card",
+    "show": "Show card {{position}}"
+  },
   "base": {
     "username": "Username",
     "password": "Password",
@@ -60,17 +64,46 @@
     "navigation": "Navigation",
     "open-navigation": "Open menu"
   },
-  "footer": { "navigation": "Footer links", "impressum": "Legal Notice", "legal-notice": "All rights reserved." },
-  "not-found": { "text": "Could not find the page you are looking for.", "image-alt": "404 not found" },
-  "login": { "title": "Login", "button": "Log in" },
-  "forgot-password": { "title": "Forgot password", "button": "Reset password" },
-  "register": { "hello": "Hello", "button": "Sign up" },
-  "reset-password": { "text": "The password can be set here.", "button": "Reset password" },
-  "dashboard": { "empty-title": "No apps available", "no-apps-message": "Contact me to be unlocked for applications." },
+  "footer": {
+    "navigation": "Footer links",
+    "impressum": "Legal Notice",
+    "legal-notice": "All rights reserved."
+  },
+  "not-found": {
+    "text": "Could not find the page you are looking for.",
+    "image-alt": "404 not found"
+  },
+  "login": {
+    "title": "Login",
+    "button": "Log in"
+  },
+  "forgot-password": {
+    "title": "Forgot password",
+    "button": "Reset password"
+  },
+  "register": {
+    "hello": "Hello",
+    "button": "Sign up"
+  },
+  "reset-password": {
+    "text": "The password can be set here.",
+    "button": "Reset password"
+  },
+  "dashboard": {
+    "empty-title": "No apps available",
+    "no-apps-message": "Contact me to be unlocked for applications."
+  },
   "admin-panel": {
+    "tab-users": "Users + roles",
+    "tab-backlog": "Backlog",
+    "tab-theming": "Theming",
     "themes": "Themes",
     "publish-theme": "Publish theme",
     "overview": "Administration",
+    "published-themes": "Published themes",
+    "delete-theme": "Delete",
+    "delete-theme-label": "Delete theme “{{name}}”",
+    "confirm-delete-theme": "Delete theme “{{name}}”? Affected profiles will switch to the system theme.",
     "select-role": "Select role",
     "add-role": "Add role",
     "remove-role": "Remove role {{role}}",
@@ -81,12 +114,51 @@
     "invite": "Invite User",
     "roles": "Roles",
     "new-role-name": "New role name",
-    "create-role": "Create Role",
-    "tab-users": "Users + roles",
-    "tab-backlog": "Backlog",
-    "tab-theming": "Theming"
+    "create-role": "Create Role"
+  },
+  "theme-editor": {
+    "content": "Text and accents",
+    "surfaces": "Surfaces and borders",
+    "foundation": "Base colors",
+    "danger-actions": "Dangerous actions",
+    "notifications": "Notifications",
+    "avatars": "Avatars",
+    "panels": "Panels",
+    "roles": "Roles",
+    "override-help": "Pick a color or enter a hex code. Use #RRGGBBAA for transparency. Blank fields use the default color.",
+    "text-secondary": "Secondary text",
+    "footer-text": "Footer text",
+    "highlight": "Highlight",
+    "on-accent": "Text on accent color",
+    "surface-hover": "Surface on hover",
+    "border": "Border",
+    "control-border": "Input border",
+    "site-chrome": "Header and footer",
+    "overlay-shadow": "Shadow",
+    "scrollbar-thumb": "Scrollbar thumb",
+    "scrollbar-thumb-hover": "Scrollbar thumb on hover",
+    "danger": "Danger color",
+    "danger-surface": "Danger background",
+    "danger-hover": "Danger background on hover",
+    "danger-text": "Danger action text",
+    "notification-success": "Success notification",
+    "notification-error": "Error notification",
+    "notification-warning": "Warning notification",
+    "notification-info": "Info notification",
+    "avatar-placeholder": "Avatar placeholder",
+    "avatar-border": "Avatar border",
+    "panel-surface": "Panel background",
+    "panel-row": "Panel row",
+    "panel-open": "Open panel",
+    "panel-chip": "Panel badge",
+    "panel-divider": "Panel divider",
+    "panel-border": "Panel border",
+    "panel-border-hover": "Panel border on hover",
+    "role-protected": "Protected role",
+    "role-deletable": "Removable role"
   },
   "settings": {
+    "cancel": "Cancel",
     "theme-base": "Base mode",
     "theme-background": "Background",
     "theme-surface": "Surfaces",
@@ -97,6 +169,8 @@
     "remove-picture": "Remove picture",
     "discard-picture": "Discard picture change",
     "invalid-picture": "This image could not be opened.",
+    "zoom-in": "Zoom in",
+    "zoom-out": "Zoom out",
     "change-picture": "Change profile picture",
     "theme": "Theme",
     "light": "Light",
@@ -107,10 +181,7 @@
     "current-password": "Current password",
     "new-password": "New password",
     "confirm-password": "Confirm password",
-    "change-password": "Change password",
-    "zoom-in": "Zoom in",
-    "zoom-out": "Zoom out",
-    "cancel": "Cancel"
+    "change-password": "Change password"
   },
   "contact": {
     "success-message": "Thank you for your message! I will get back to you shortly.",

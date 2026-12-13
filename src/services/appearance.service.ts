@@ -4,17 +4,10 @@ import { DestroyRef, Injectable, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, distinctUntilChanged, firstValueFrom, of, startWith, switchMap } from 'rxjs';
 import { environment } from '../environments/environment';
-import { PublishedTheme, ThemeCatalog, ThemePalette, ThemePreferences } from '../model/Theme';
+import { PublishedTheme, ThemeCatalog, ThemePreferences, paletteStyles } from '../model/Theme';
 import { UserService } from './auth-service/user.service';
 
 const EMPTY_CATALOG: ThemeCatalog = { published: [], preferences: null };
-const PALETTE_PROPERTIES = [
-  '--color-background',
-  '--color-surface',
-  '--color-text',
-  '--color-link',
-  '--color-on-accent',
-];
 
 @Injectable({ providedIn: 'root' })
 export class AppearanceService {
@@ -52,6 +45,7 @@ export class AppearanceService {
         this.catalogReady.set(catalog !== null);
       });
 
+    let appliedProperties: string[] = [];
     effect(() => {
       const { preferences, published } = this.catalog();
       const mode = preferences?.mode ?? this.user()?.theme ?? 'SYSTEM';
@@ -60,24 +54,13 @@ export class AppearanceService {
       const element = this.document.documentElement;
       element.dataset['theme'] = base === 'LIGHT' || (base === 'SYSTEM' && !dark()) ? 'light' : 'dark';
       element.toggleAttribute('data-custom-theme', !!palette);
-      if (palette) {
-        const values = [palette.background, palette.surface, palette.text, palette.accent, accentText(palette.accent)];
-        PALETTE_PROPERTIES.forEach((property, index) => element.style.setProperty(property, values[index]));
-      } else {
-        PALETTE_PROPERTIES.forEach((property) => element.style.removeProperty(property));
+      const styles = palette ? paletteStyles(palette) : {};
+      for (const property of appliedProperties) {
+        if (!(property in styles)) element.style.removeProperty(property);
       }
+      for (const [property, value] of Object.entries(styles)) element.style.setProperty(property, value);
+      appliedProperties = Object.keys(styles);
     });
-  }
-
-  defaultPalette(): ThemePalette {
-    const style = this.document.defaultView?.getComputedStyle(this.document.documentElement);
-    return {
-      base: 'DARK',
-      background: style?.getPropertyValue('--color-dark-background').trim() ?? '',
-      surface: style?.getPropertyValue('--color-dark-surface').trim() ?? '',
-      text: style?.getPropertyValue('--color-dark-text').trim() ?? '',
-      accent: style?.getPropertyValue('--color-dark-accent').trim() ?? '',
-    };
   }
 
   async save(preferences: ThemePreferences): Promise<void> {
@@ -99,14 +82,18 @@ export class AppearanceService {
       this.catalogState.update((catalog) => ({ ...catalog, published: [...catalog.published, published] }));
     }
   }
-}
 
-function accentText(hex: string): string {
-  const channels = [1, 3, 5].map((index) => {
-    const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722 > 0.179
-    ? 'var(--color-on-bright-accent)'
-    : 'var(--color-on-dark-accent)';
+  async deletePublished(id: number): Promise<void> {
+    const username = this.user()?.username;
+    await firstValueFrom(
+      this.http.delete<void>(`${environment.API_BASE_URL}/admin/themes/${id}`, { withCredentials: true }),
+    );
+    if (username === this.user()?.username) {
+      this.catalogState.update(({ published, preferences }) => ({
+        published: published.filter((theme) => theme.id !== id),
+        preferences:
+          preferences?.publishedId === id ? { ...preferences, mode: 'SYSTEM', publishedId: null } : preferences,
+      }));
+    }
+  }
 }

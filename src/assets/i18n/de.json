@@ -34,7 +34,11 @@
     "ERROR_EMAIL_REQUIRED": "Gib eine E-Mail-Adresse ein.",
     "ERROR_EMAIL_NOT_EMAIL": "{{ email }} ist keine gültige E-Mail-Adresse."
   },
-  "cards": { "previous": "Vorherige Karte", "next": "Nächste Karte", "show": "Karte {{position}} anzeigen" },
+  "cards": {
+    "previous": "Vorherige Karte",
+    "next": "Nächste Karte",
+    "show": "Karte {{position}} anzeigen"
+  },
   "base": {
     "username": "Benutzername",
     "password": "Passwort",
@@ -60,20 +64,46 @@
     "navigation": "Navigation",
     "open-navigation": "Menü öffnen"
   },
-  "footer": { "navigation": "Links im Footer", "impressum": "Impressum", "legal-notice": "Alle Rechte vorbehalten." },
-  "not-found": { "text": "Diese Seite konnte nicht gefunden werden.", "image-alt": "404 Nicht gefunden" },
-  "login": { "title": "Login", "button": "Log in" },
-  "forgot-password": { "title": "Passwort vergessen", "button": "Passwort zurücksetzen" },
-  "register": { "hello": "Hallo", "button": "Registrieren" },
-  "reset-password": { "text": "Hier kann das Passwort neu vergeben werden.", "button": "Passwort zurücksetzen" },
+  "footer": {
+    "navigation": "Links im Footer",
+    "impressum": "Impressum",
+    "legal-notice": "Alle Rechte vorbehalten."
+  },
+  "not-found": {
+    "text": "Diese Seite konnte nicht gefunden werden.",
+    "image-alt": "404 Nicht gefunden"
+  },
+  "login": {
+    "title": "Login",
+    "button": "Log in"
+  },
+  "forgot-password": {
+    "title": "Passwort vergessen",
+    "button": "Passwort zurücksetzen"
+  },
+  "register": {
+    "hello": "Hallo",
+    "button": "Registrieren"
+  },
+  "reset-password": {
+    "text": "Hier kann das Passwort neu vergeben werden.",
+    "button": "Passwort zurücksetzen"
+  },
   "dashboard": {
     "empty-title": "Keine Apps verfügbar",
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
+    "tab-users": "Benutzer + Rollen",
+    "tab-backlog": "Backlog",
+    "tab-theming": "Theming",
     "themes": "Themes",
     "publish-theme": "Theme veröffentlichen",
     "overview": "Verwaltung",
+    "published-themes": "Veröffentlichte Themes",
+    "delete-theme": "Löschen",
+    "delete-theme-label": "Theme „{{name}}“ löschen",
+    "confirm-delete-theme": "Theme „{{name}}“ löschen? Betroffene Profile wechseln zum System-Theme.",
     "select-role": "Rolle auswählen",
     "add-role": "Rolle hinzufügen",
     "remove-role": "Rolle {{role}} entfernen",
@@ -84,12 +114,51 @@
     "invite": "Benutzer einladen",
     "roles": "Rollen",
     "new-role-name": "Neue Rollenbezeichnung",
-    "create-role": "Rolle erstellen",
-    "tab-users": "Benutzer + Rollen",
-    "tab-backlog": "Backlog",
-    "tab-theming": "Theming"
+    "create-role": "Rolle erstellen"
+  },
+  "theme-editor": {
+    "content": "Text und Akzente",
+    "surfaces": "Flächen und Rahmen",
+    "foundation": "Grundfarben",
+    "danger-actions": "Gefährliche Aktionen",
+    "notifications": "Benachrichtigungen",
+    "avatars": "Profilbilder",
+    "panels": "Panel-Ansichten",
+    "roles": "Rollen",
+    "override-help": "Farben auswählen oder als Hex-Code eingeben. #RRGGBBAA enthält die Transparenz. Leere Felder verwenden die Standardfarbe.",
+    "text-secondary": "Sekundärer Text",
+    "footer-text": "Text in der Fußzeile",
+    "highlight": "Hervorhebung",
+    "on-accent": "Text auf Akzentfarbe",
+    "surface-hover": "Fläche beim Darüberfahren",
+    "border": "Rahmen",
+    "control-border": "Rahmen von Eingabefeldern",
+    "site-chrome": "Kopf- und Fußleiste",
+    "overlay-shadow": "Schatten",
+    "scrollbar-thumb": "Scrollgriff",
+    "scrollbar-thumb-hover": "Scrollgriff beim Darüberfahren",
+    "danger": "Gefahrenfarbe",
+    "danger-surface": "Gefahrenhintergrund",
+    "danger-hover": "Gefahrenfläche beim Darüberfahren",
+    "danger-text": "Text für gefährliche Aktionen",
+    "notification-success": "Erfolgsmeldung",
+    "notification-error": "Fehlermeldung",
+    "notification-warning": "Warnmeldung",
+    "notification-info": "Infomeldung",
+    "avatar-placeholder": "Avatar-Platzhalter",
+    "avatar-border": "Avatar-Rahmen",
+    "panel-surface": "Panel-Hintergrund",
+    "panel-row": "Panel-Zeile",
+    "panel-open": "Geöffnetes Panel",
+    "panel-chip": "Panel-Plakette",
+    "panel-divider": "Panel-Trennlinie",
+    "panel-border": "Panel-Rahmen",
+    "panel-border-hover": "Panel-Rahmen beim Darüberfahren",
+    "role-protected": "Geschützte Rolle",
+    "role-deletable": "Löschbare Rolle"
   },
   "settings": {
+    "cancel": "Abbrechen",
     "theme-base": "Grundmodus",
     "theme-background": "Hintergrund",
     "theme-surface": "Flächen",
@@ -100,6 +169,8 @@
     "remove-picture": "Bild entfernen",
     "discard-picture": "Bildänderung verwerfen",
     "invalid-picture": "Dieses Bild konnte nicht geöffnet werden.",
+    "zoom-in": "Vergrößern",
+    "zoom-out": "Verkleinern",
     "change-picture": "Profilbild ändern",
     "theme": "Farbschema",
     "light": "Hell",
@@ -110,10 +181,7 @@
     "current-password": "Aktuelles Passwort",
     "new-password": "Neues Passwort",
     "confirm-password": "Passwort bestätigen",
-    "change-password": "Passwort ändern",
-    "zoom-in": "Vergrößern",
-    "zoom-out": "Verkleinern",
-    "cancel": "Abbrechen"
+    "change-password": "Passwort ändern"
   },
   "contact": {
     "success-message": "Danke für deine Nachricht! Ich melde mich in kürze.",

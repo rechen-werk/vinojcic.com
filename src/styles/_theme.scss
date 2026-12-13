@@ -1,9 +1,14 @@
-:root {
+:root,
+.theme-preview {
   color-scheme: dark;
   --color-dark-text: #f2f1ef;
   --color-dark-background: #1d1e20;
   --color-dark-surface: #252629;
   --color-dark-accent: #e4aeb9;
+  --color-light-text: #242328;
+  --color-light-background: #f7f6f7;
+  --color-light-surface: #ffffff;
+  --color-light-accent: #963d5c;
   --color-text: var(--color-dark-text);
   --color-text-secondary: #bfc0c4;
   --color-background: var(--color-dark-background);
@@ -14,8 +19,6 @@
   --color-link: var(--color-dark-accent);
   --color-highlight: #f0c4cd;
   --color-on-accent: #211b20;
-  --color-on-bright-accent: #000000;
-  --color-on-dark-accent: #ffffff;
   --color-danger: #d68692;
   --color-danger-surface: #48262b;
   --color-danger-hover: #5c2e36;
@@ -45,16 +48,16 @@
   --color-role-deletable: #4caf50;
 }
 
-:root[data-theme='light'] {
+:is(:root, .theme-preview)[data-theme='light'] {
   color-scheme: light;
-  --color-text: #242328;
+  --color-text: var(--color-light-text);
   --color-text-secondary: #59545e;
-  --color-background: #f7f6f7;
-  --color-surface: #ffffff;
+  --color-background: var(--color-light-background);
+  --color-surface: var(--color-light-surface);
   --color-surface-hover: #f1ebee;
   --color-border: #d7ced4;
   --color-control-border: #8c8089;
-  --color-link: #963d5c;
+  --color-link: var(--color-light-accent);
   --color-highlight: #782d48;
   --color-on-accent: #ffffff;
   --color-danger: #a1293d;
@@ -82,7 +85,7 @@
   --color-role-deletable: #247a43;
 }
 
-:root[data-custom-theme] {
+:is(:root, .theme-preview)[data-custom-theme] {
   --color-text-secondary: color-mix(in srgb, var(--color-text) 76%, var(--color-background));
   --color-site-chrome: var(--color-surface);
   --color-surface-hover: color-mix(in srgb, var(--color-surface) 89%, var(--color-text));

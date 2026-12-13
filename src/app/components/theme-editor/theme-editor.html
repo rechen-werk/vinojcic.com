@@ -1,21 +1,129 @@
-<label>
-  {{ 'settings.theme-base' | translate }}
-  <select [ngModel]="palette().base" (ngModelChange)="change('base', $event)">
-    <option value="LIGHT">{{ 'settings.light' | translate }}</option>
-    <option value="DARK">{{ 'settings.dark' | translate }}</option>
-  </select>
-</label>
-<div class="colors">
-  @for (color of colors; track color) {
+<details open>
+  <summary>{{ 'theme-editor.foundation' | translate }}</summary>
+  <div class="group">
     <label>
-      {{ 'settings.theme-' + color | translate }}
-      <input type="color" [ngModel]="palette()[color]" (ngModelChange)="change(color, $event)" />
+      {{ 'settings.theme-base' | translate }}
+      <select [ngModel]="palette().base" (ngModelChange)="changeBase($event)">
+        <option value="LIGHT">{{ 'settings.light' | translate }}</option>
+        <option value="DARK">{{ 'settings.dark' | translate }}</option>
+      </select>
     </label>
-  }
-</div>
-<div class="sample" [style.background-color]="palette().background" [style.color]="palette().text">
-  <div [style.background-color]="palette().surface">
-    <strong>{{ 'settings.theme-preview' | translate }}</strong>
-    <span [style.background-color]="palette().accent" aria-hidden="true"></span>
+    <div class="colors">
+      @for (color of colors; track color) {
+        <label>
+          {{ 'settings.theme-' + color | translate }}
+          <input type="color" [ngModel]="palette()[color]" (ngModelChange)="change(color, $event)" />
+        </label>
+      }
+    </div>
+    <div
+      #preview
+      class="theme-preview sample"
+      data-custom-theme
+      [attr.data-theme]="palette().base.toLowerCase()"
+      [style]="styles()">
+      <div class="sample-card">
+        <strong>{{ 'settings.theme-preview' | translate }}</strong>
+        <span class="sample-accent">{{ 'settings.theme-accent' | translate }}</span>
+      </div>
+    </div>
   </div>
-</div>
+</details>
+<p>{{ 'theme-editor.override-help' | translate }}</p>
+@for (group of groups; track group[0]) {
+  <details>
+    <summary>{{ 'theme-editor.' + group[0] | translate }}</summary>
+    <div class="group">
+      <div class="colors">
+        @for (token of group[1]; track token) {
+          @let value = palette().overrides?.[token] ?? '';
+          @let label = 'theme-editor.' + token | translate;
+          <div class="color-field">
+            <label [for]="'theme-hex-' + token">{{ label }}</label>
+            <div class="color-value">
+              <input
+                type="color"
+                [attr.aria-label]="label"
+                [ngModel]="pickerColors()[token]?.slice(0, 7) ?? '#000000'"
+                (ngModelChange)="pickOverride(token, $event)" />
+              <input
+                [id]="'theme-hex-' + token"
+                type="text"
+                placeholder="#RRGGBB"
+                maxlength="9"
+                spellcheck="false"
+                [ngModel]="value"
+                [attr.aria-invalid]="value && !validColor(value) ? true : null"
+                (ngModelChange)="changeOverride(token, $event)" />
+            </div>
+          </div>
+        }
+      </div>
+      <div
+        class="theme-preview sample"
+        data-custom-theme
+        [attr.data-theme]="palette().base.toLowerCase()"
+        [style]="styles()">
+        @switch (group[0]) {
+          @case ('content') {
+            <div class="sample-card">
+              <span class="sample-secondary">{{ 'theme-editor.text-secondary' | translate }}</span>
+              <strong class="sample-highlight">{{ 'theme-editor.highlight' | translate }}</strong>
+              <span class="sample-accent">{{ 'theme-editor.on-accent' | translate }}</span>
+              <span class="sample-footer">{{ 'theme-editor.footer-text' | translate }}</span>
+            </div>
+          }
+          @case ('surfaces') {
+            <div class="sample-card sample-chrome">
+              <span class="sample-control">{{ 'theme-editor.control-border' | translate }}</span>
+              <span class="sample-hover">{{ 'theme-editor.surface-hover' | translate }}</span>
+              <span class="sample-scrollbar" aria-hidden="true"><i></i><i></i></span>
+            </div>
+          }
+          @case ('danger-actions') {
+            <div class="sample-card">
+              <span class="sample-danger">{{ 'theme-editor.danger' | translate }}</span>
+              <span class="sample-danger sample-danger-hover">{{ 'theme-editor.danger-hover' | translate }}</span>
+            </div>
+          }
+          @case ('notifications') {
+            <div class="sample-card">
+              @for (token of group[1]; track token) {
+                <span class="sample-pill" [style.background]="'var(--color-' + token + ')'">
+                  {{ 'theme-editor.' + token | translate }}
+                </span>
+              }
+            </div>
+          }
+          @case ('avatars') {
+            <div class="sample-card">
+              <span class="sample-avatar default-avatar" aria-hidden="true"></span>
+              <span>{{ 'theme-editor.avatar-placeholder' | translate }}</span>
+            </div>
+          }
+          @case ('panels') {
+            <div class="sample-panel">
+              <div class="sample-row">{{ 'theme-editor.panel-row' | translate }}</div>
+              <div class="sample-row sample-open">
+                {{ 'theme-editor.panel-open' | translate }}
+                <div class="sample-divider">
+                  <span class="sample-pill">{{ 'theme-editor.panel-chip' | translate }}</span>
+                </div>
+              </div>
+            </div>
+          }
+          @case ('roles') {
+            <div class="sample-card">
+              @for (token of group[1]; track token) {
+                <span
+                  ><i class="sample-dot" [style.background]="'var(--color-' + token + ')'" aria-hidden="true"></i>
+                  {{ 'theme-editor.' + token | translate }}</span
+                >
+              }
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </details>
+}

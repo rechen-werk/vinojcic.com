@@ -1,0 +1,127 @@
+.sample,
+.sample-card,
+.sample-panel {
+  padding: 0.75rem;
+  border-radius: var(--control-radius);
+}
+
+.sample {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.sample-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.sample-secondary {
+  color: var(--color-text-secondary);
+}
+
+.sample-highlight {
+  color: var(--color-highlight);
+}
+
+.sample-footer {
+  color: var(--color-footer-text);
+}
+
+.sample-accent,
+.sample-pill,
+.sample-hover,
+.sample-control,
+.sample-danger {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--control-radius);
+}
+
+.sample-accent {
+  background: var(--color-link);
+  color: var(--color-on-accent);
+}
+
+.sample-chrome {
+  background: var(--color-site-chrome);
+  box-shadow: 0 0.25rem 0.65rem var(--color-overlay-shadow);
+}
+
+.sample-control {
+  border: 1px solid var(--color-control-border);
+}
+
+.sample-hover {
+  background: var(--color-surface-hover);
+}
+
+.sample-scrollbar {
+  display: grid;
+  gap: 0.25rem;
+
+  i {
+    width: 2rem;
+    height: 0.3rem;
+    border-radius: 999px;
+    background: var(--color-scrollbar-thumb);
+
+    + i {
+      background: var(--color-scrollbar-thumb-hover);
+    }
+  }
+}
+
+.sample-danger {
+  background: var(--color-danger-surface);
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger-text);
+}
+
+.sample-danger-hover {
+  background: var(--color-danger-hover);
+}
+
+.sample-avatar {
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 3px solid var(--color-avatar-border);
+  border-radius: 25%;
+}
+
+.sample-panel {
+  display: grid;
+  gap: 0.5rem;
+  background: var(--color-panel-surface);
+  border: 1px solid var(--color-panel-border);
+}
+
+.sample-row {
+  padding: 0.5rem;
+  border-radius: var(--control-radius);
+  background: var(--color-panel-row);
+}
+
+.sample-open {
+  background: var(--color-panel-open);
+  border: 1px solid var(--color-panel-border-hover);
+}
+
+.sample-divider {
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-panel-divider);
+
+  .sample-pill {
+    background: var(--color-panel-chip);
+  }
+}
+
+.sample-dot {
+  display: inline-block;
+  width: 0.65rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}

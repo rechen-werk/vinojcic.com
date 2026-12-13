@@ -1,28 +1,46 @@
-:host {
+:host,
+.group {
   display: grid;
   gap: 0.75rem;
 }
 
-.colors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: 0.5rem;
+.group {
+  margin-block: 0.75rem;
 }
 
-label input {
-  display: block;
+p {
+  margin: 0;
+  color: var(--color-text-secondary);
 }
 
-.sample,
-.sample > div {
-  padding: 0.75rem;
+summary {
+  cursor: pointer;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
   border-radius: var(--control-radius);
 }
 
-.sample span {
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
-  margin-inline-start: 0.5rem;
-  border-radius: 50%;
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem;
+}
+
+.color-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input[type='color'] {
+  width: 3rem;
+  padding: 0.25rem;
+}
+
+.color-value input[type='color'] {
+  flex: 0 0 3rem;
+}
+
+.color-value input[type='text'] {
+  min-width: 0;
 }
