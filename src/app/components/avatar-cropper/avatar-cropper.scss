@@ -10,6 +10,10 @@ canvas {
   border-radius: var(--control-radius);
   touch-action: none;
   cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
 }
 
 .actions {

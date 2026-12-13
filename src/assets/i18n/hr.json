@@ -102,9 +102,6 @@
     "remove-picture": "Ukloni sliku",
     "discard-picture": "Poništi promjenu slike",
     "invalid-picture": "Ovu sliku nije bilo moguće otvoriti.",
-    "zoom": "Povećanje",
-    "horizontal": "Vodoravni položaj",
-    "vertical": "Okomiti položaj",
     "change-picture": "Prominite profilnu sliku",
     "theme": "Šema boja",
     "light": "Svjetlo",
@@ -116,7 +113,9 @@
     "current-password": "Trenutna lozinka",
     "new-password": "Nova lozinka",
     "confirm-password": "Potvrditi lozinku",
-    "change-password": "Prominiti lozinku"
+    "change-password": "Prominiti lozinku",
+    "zoom-in": "Povećaj",
+    "zoom-out": "Smanji"
   },
   "contact": {
     "success-message": "Hvala za poruku! Javit ću se uskoro.",

@@ -2,24 +2,31 @@
   #canvas
   width="512"
   height="512"
+  tabindex="0"
   [attr.aria-label]="'settings.crop-picture' | translate"
-  (pointerdown)="startDrag($event, canvas)"
-  (pointermove)="moveDrag($event, canvas)"
-  (lostpointercapture)="stopDrag($event)">
+  (pointerdown)="startGesture($event, canvas)"
+  (pointermove)="moveGesture($event, canvas)"
+  (lostpointercapture)="stopGesture($event)"
+  (wheel)="wheel($event, canvas)"
+  (keydown)="handleKey($event)">
 </canvas>
-<label>
-  {{ 'settings.zoom' | translate }}
-  <input type="range" min="100" max="300" [ngModel]="zoom()" (ngModelChange)="zoom.set($event)" />
-</label>
-<label>
-  {{ 'settings.horizontal' | translate }}
-  <input type="range" min="0" max="100" [ngModel]="x()" (ngModelChange)="x.set($event)" />
-</label>
-<label>
-  {{ 'settings.vertical' | translate }}
-  <input type="range" min="0" max="100" [ngModel]="y()" (ngModelChange)="y.set($event)" />
-</label>
 <div class="actions">
+  <button
+    type="button"
+    class="button--ghost"
+    [attr.aria-label]="'settings.zoom-out' | translate"
+    [disabled]="crop().zoom <= 1"
+    (click)="zoomBy(-1)">
+    −
+  </button>
+  <button
+    type="button"
+    class="button--ghost"
+    [attr.aria-label]="'settings.zoom-in' | translate"
+    [disabled]="crop().zoom >= maxZoom"
+    (click)="zoomBy(1)">
+    +
+  </button>
   <button type="button" class="button--primary" (click)="apply()">{{ 'settings.crop-picture' | translate }}</button>
   <button type="button" class="button--ghost" (click)="cancelled.emit()">{{ 'base.close' | translate }}</button>
 </div>
