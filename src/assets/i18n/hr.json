@@ -34,11 +34,7 @@
     "ERROR_EMAIL_REQUIRED": "Unesi adresu e-pošte.",
     "ERROR_EMAIL_NOT_EMAIL": "{{ email }} nije valjana adresa e-pošte."
   },
-  "cards": {
-    "previous": "Prethodna kartica",
-    "next": "Sljedeća kartica",
-    "show": "Prikaži karticu {{position}}"
-  },
+  "cards": { "previous": "Prethodna kartica", "next": "Sljedeća kartica", "show": "Prikaži karticu {{position}}" },
   "base": {
     "username": "Korisničko ime",
     "password": "Lozinka",
@@ -64,41 +60,20 @@
     "navigation": "Navigacija",
     "open-navigation": "Otvori izbornik"
   },
-  "footer": {
-    "navigation": "Poveznice u podnožju",
-    "impressum": "Otisak",
-    "legal-notice": "Sva prava pridržana."
-  },
-  "not-found": {
-    "text": "Ova stranica nije pronađena.",
-    "image-alt": "404 not found"
-  },
-  "login": {
-    "title": "Prijava",
-    "button": "Prijavi"
-  },
-  "forgot-password": {
-    "title": "Zaboravljena lozinka",
-    "button": "Resetirajte lozinku"
-  },
-  "register": {
-    "hello": "Dobrodošli",
-    "button": "Registriraj se"
-  },
-  "reset-password": {
-    "text": "Lozinka ovde more biti resetirana.",
-    "button": "Resetirajte lozinku"
-  },
+  "footer": { "navigation": "Poveznice u podnožju", "impressum": "Otisak", "legal-notice": "Sva prava pridržana." },
+  "not-found": { "text": "Ova stranica nije pronađena.", "image-alt": "404 not found" },
+  "login": { "title": "Prijava", "button": "Prijavi" },
+  "forgot-password": { "title": "Zaboravljena lozinka", "button": "Resetirajte lozinku" },
+  "register": { "hello": "Dobrodošli", "button": "Registriraj se" },
+  "reset-password": { "text": "Lozinka ovde more biti resetirana.", "button": "Resetirajte lozinku" },
   "dashboard": {
     "empty-title": "Nema dostupnih aplikacija",
     "no-apps-message": "Kontaktiraj me za otključavanje aplikacija."
   },
   "admin-panel": {
-    "settings": "Administratorske postavke",
     "themes": "Teme",
     "publish-theme": "Objavi temu",
     "overview": "Administracija",
-    "pending-invitations": "Pozivnice na čekanju",
     "select-role": "Odaberite ulogu",
     "add-role": "Dodaj ulogu",
     "remove-role": "Ukloni ulogu {{role}}",
@@ -109,8 +84,10 @@
     "invite": "Posovni korisnika",
     "roles": "Uloge",
     "new-role-name": "Oznaka nove uloge",
-
-    "create-role": "Stvori ulogu"
+    "create-role": "Stvori ulogu",
+    "tab-users": "Korisnici + uloge",
+    "tab-backlog": "Backlog",
+    "tab-theming": "Teme"
   },
   "settings": {
     "appearance": "Izgled",

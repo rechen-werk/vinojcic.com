@@ -34,11 +34,7 @@
     "ERROR_EMAIL_REQUIRED": "Enter an email address.",
     "ERROR_EMAIL_NOT_EMAIL": "{{ email }} is not a valid email address."
   },
-  "cards": {
-    "previous": "Previous card",
-    "next": "Next card",
-    "show": "Show card {{position}}"
-  },
+  "cards": { "previous": "Previous card", "next": "Next card", "show": "Show card {{position}}" },
   "base": {
     "username": "Username",
     "password": "Password",
@@ -64,41 +60,17 @@
     "navigation": "Navigation",
     "open-navigation": "Open menu"
   },
-  "footer": {
-    "navigation": "Footer links",
-    "impressum": "Legal Notice",
-    "legal-notice": "All rights reserved."
-  },
-  "not-found": {
-    "text": "Could not find the page you are looking for.",
-    "image-alt": "404 not found"
-  },
-  "login": {
-    "title": "Login",
-    "button": "Log in"
-  },
-  "forgot-password": {
-    "title": "Forgot password",
-    "button": "Reset password"
-  },
-  "register": {
-    "hello": "Hello",
-    "button": "Sign up"
-  },
-  "reset-password": {
-    "text": "The password can be set here.",
-    "button": "Reset password"
-  },
-  "dashboard": {
-    "empty-title": "No apps available",
-    "no-apps-message": "Contact me to be unlocked for applications."
-  },
+  "footer": { "navigation": "Footer links", "impressum": "Legal Notice", "legal-notice": "All rights reserved." },
+  "not-found": { "text": "Could not find the page you are looking for.", "image-alt": "404 not found" },
+  "login": { "title": "Login", "button": "Log in" },
+  "forgot-password": { "title": "Forgot password", "button": "Reset password" },
+  "register": { "hello": "Hello", "button": "Sign up" },
+  "reset-password": { "text": "The password can be set here.", "button": "Reset password" },
+  "dashboard": { "empty-title": "No apps available", "no-apps-message": "Contact me to be unlocked for applications." },
   "admin-panel": {
-    "settings": "Admin settings",
     "themes": "Themes",
     "publish-theme": "Publish theme",
     "overview": "Administration",
-    "pending-invitations": "Pending invitations",
     "select-role": "Select role",
     "add-role": "Add role",
     "remove-role": "Remove role {{role}}",
@@ -109,7 +81,10 @@
     "invite": "Invite User",
     "roles": "Roles",
     "new-role-name": "New role name",
-    "create-role": "Create Role"
+    "create-role": "Create Role",
+    "tab-users": "Users + roles",
+    "tab-backlog": "Backlog",
+    "tab-theming": "Theming"
   },
   "settings": {
     "appearance": "Appearance",

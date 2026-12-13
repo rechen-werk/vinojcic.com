@@ -34,11 +34,7 @@
     "ERROR_EMAIL_REQUIRED": "Gib eine E-Mail-Adresse ein.",
     "ERROR_EMAIL_NOT_EMAIL": "{{ email }} ist keine gültige E-Mail-Adresse."
   },
-  "cards": {
-    "previous": "Vorherige Karte",
-    "next": "Nächste Karte",
-    "show": "Karte {{position}} anzeigen"
-  },
+  "cards": { "previous": "Vorherige Karte", "next": "Nächste Karte", "show": "Karte {{position}} anzeigen" },
   "base": {
     "username": "Benutzername",
     "password": "Passwort",
@@ -64,41 +60,20 @@
     "navigation": "Navigation",
     "open-navigation": "Menü öffnen"
   },
-  "footer": {
-    "navigation": "Links im Footer",
-    "impressum": "Impressum",
-    "legal-notice": "Alle Rechte vorbehalten."
-  },
-  "not-found": {
-    "text": "Diese Seite konnte nicht gefunden werden.",
-    "image-alt": "404 Nicht gefunden"
-  },
-  "login": {
-    "title": "Login",
-    "button": "Log in"
-  },
-  "forgot-password": {
-    "title": "Passwort vergessen",
-    "button": "Passwort zurücksetzen"
-  },
-  "register": {
-    "hello": "Hallo",
-    "button": "Registrieren"
-  },
-  "reset-password": {
-    "text": "Hier kann das Passwort neu vergeben werden.",
-    "button": "Passwort zurücksetzen"
-  },
+  "footer": { "navigation": "Links im Footer", "impressum": "Impressum", "legal-notice": "Alle Rechte vorbehalten." },
+  "not-found": { "text": "Diese Seite konnte nicht gefunden werden.", "image-alt": "404 Nicht gefunden" },
+  "login": { "title": "Login", "button": "Log in" },
+  "forgot-password": { "title": "Passwort vergessen", "button": "Passwort zurücksetzen" },
+  "register": { "hello": "Hallo", "button": "Registrieren" },
+  "reset-password": { "text": "Hier kann das Passwort neu vergeben werden.", "button": "Passwort zurücksetzen" },
   "dashboard": {
     "empty-title": "Keine Apps verfügbar",
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
-    "settings": "Admin-Einstellungen",
     "themes": "Themes",
     "publish-theme": "Theme veröffentlichen",
     "overview": "Verwaltung",
-    "pending-invitations": "Offene Einladungen",
     "select-role": "Rolle auswählen",
     "add-role": "Rolle hinzufügen",
     "remove-role": "Rolle {{role}} entfernen",
@@ -109,7 +84,10 @@
     "invite": "Benutzer einladen",
     "roles": "Rollen",
     "new-role-name": "Neue Rollenbezeichnung",
-    "create-role": "Rolle erstellen"
+    "create-role": "Rolle erstellen",
+    "tab-users": "Benutzer + Rollen",
+    "tab-backlog": "Backlog",
+    "tab-theming": "Theming"
   },
   "settings": {
     "appearance": "Darstellung",

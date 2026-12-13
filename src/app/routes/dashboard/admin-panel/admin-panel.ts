@@ -1,21 +1,23 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { Component, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { FormsModule, NgForm } from '@angular/forms';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
-import { finalize, firstValueFrom } from 'rxjs';
+import { finalize, firstValueFrom, map } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 import { Role } from '../../../../model/Role';
 import { ApiMessage } from '../../../../model/ApiMessage';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
-import { RouterLink } from '@angular/router';
-import { Disclosure } from '../../../components/disclosure/disclosure';
 import { AdminThemes } from './admin-themes';
+
+const NARROW_LAYOUT = '(max-width: 48rem)';
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, RouterLink, Disclosure, AdminThemes],
+  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, AdminThemes],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-panel.scss', './admin-overview.scss'],
@@ -26,6 +28,14 @@ export class AdminPanel {
   roles: Role[] = [];
   newRoleName = '';
   protected readonly assigningRoles = new Set<string>();
+  protected readonly tabs = ['users', 'backlog', 'theming'] as const;
+  protected activeTab: (typeof this.tabs)[number] = 'users';
+  protected readonly horizontalTabs = toSignal(
+    inject(BreakpointObserver)
+      .observe(NARROW_LAYOUT)
+      .pipe(map((state) => state.matches)),
+    { requireSync: true },
+  );
 
   @ViewChild('inviteForm') private inviteForm!: NgForm;
 
@@ -36,6 +46,31 @@ export class AdminPanel {
     this.getUsers();
     this.getInvitedUsers();
     this.getRoles();
+  }
+
+  protected navigateTabs(event: KeyboardEvent, tablist: HTMLElement): void {
+    const index = this.tabs.indexOf(this.activeTab);
+    const last = this.tabs.length - 1;
+    let next: number;
+    switch (event.key) {
+      case this.horizontalTabs() ? 'ArrowRight' : 'ArrowDown':
+        next = (index + 1) % this.tabs.length;
+        break;
+      case this.horizontalTabs() ? 'ArrowLeft' : 'ArrowUp':
+        next = index === 0 ? last : index - 1;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = last;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.activeTab = this.tabs[next];
+    tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   }
 
   getUsers() {
