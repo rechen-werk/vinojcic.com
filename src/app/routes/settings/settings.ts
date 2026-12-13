@@ -1,18 +1,22 @@
-import { Component, ChangeDetectionStrategy, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, computed, inject, linkedSignal, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Disclosure } from '../../components/disclosure/disclosure';
 import { SubmitButton } from '../../components/submit-button/submit-button';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Theme } from '../../../model/Theme';
 import { User } from '../../../model/User';
 import { UserService } from '../../../services/auth-service/user.service';
 import { NotificationService } from '../../components/notifications/NotificationService';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AvatarCropper } from '../../components/avatar-cropper/avatar-cropper';
-import { ThemeSettings } from './theme-settings';
+import { AppearanceService } from '../../../services/appearance.service';
+
+type ThemeChoice = Exclude<Theme, 'CUSTOM'> | `published:${number}`;
 
 @Component({
   selector: 'settings',
-  imports: [Disclosure, SubmitButton, FormsModule, TranslatePipe, AvatarCropper, ThemeSettings],
+  imports: [Disclosure, SubmitButton, FormsModule, RouterLink, TranslatePipe, AvatarCropper],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.scss',
@@ -26,6 +30,17 @@ export class Settings {
   };
 
   protected readonly cropSource = signal<ImageBitmap | null>(null);
+  protected readonly appearance = inject(AppearanceService);
+  protected readonly savingProfile = signal(false);
+  private readonly legacyTheme = signal<Theme>('SYSTEM');
+  private readonly savedTheme = computed<ThemeChoice>(() => {
+    const { preferences, published } = this.appearance.catalog();
+    const publishedId = preferences?.publishedId;
+    if (publishedId != null && published.some(({ id }) => id === publishedId)) return `published:${publishedId}`;
+    const mode = preferences?.mode ?? this.legacyTheme();
+    return mode === 'CUSTOM' ? 'SYSTEM' : mode;
+  });
+  protected readonly themeChoice = linkedSignal(this.savedTheme);
   private readonly savedImage = signal<string | null>(null);
   private readonly draft = signal<{ file?: File; url: string | null } | null>(null);
   protected readonly profileImageUpdated = computed(() => this.draft() !== null);
@@ -40,7 +55,10 @@ export class Settings {
     private notification: NotificationService,
     private translate: TranslateService,
   ) {
-    userService.user$.pipe(takeUntilDestroyed()).subscribe((user) => (this.user = user ? { ...user } : null));
+    userService.user$.pipe(takeUntilDestroyed()).subscribe((user) => {
+      this.user = user ? { ...user } : null;
+      this.legacyTheme.set(user?.theme ?? 'SYSTEM');
+    });
     userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => this.savedImage.set(image));
     inject(DestroyRef).onDestroy(() => {
       this.cancelCrop();
@@ -94,10 +112,29 @@ export class Settings {
 
   saveProfileAction = async () => {
     if (!this.user || this.cropSource()) return;
+    const user = this.user;
     const selection = this.selection;
     const draft = this.draft();
-    const saved = await this.userService.updateUserSettings(this.user, draft !== null, draft?.file);
-    if (saved && draft && selection === this.selection && draft === this.draft()) this.discardPicture();
+    const choice = this.themeChoice();
+    const themeChanged = this.appearance.ready() && choice !== this.savedTheme();
+    this.savingProfile.set(true);
+    try {
+      const saved = await this.userService.updateUserSettings(user, draft !== null, draft?.file);
+      if (!saved) return;
+      if (draft && selection === this.selection && draft === this.draft()) this.discardPicture();
+      if (themeChanged && this.user?.username === user.username) {
+        const publishedId = choice.startsWith('published:') ? Number(choice.slice('published:'.length)) : null;
+        await this.appearance.save({
+          mode: publishedId === null ? (choice as Exclude<Theme, 'CUSTOM'>) : 'CUSTOM',
+          publishedId,
+          custom: null,
+        });
+      }
+    } catch (error) {
+      this.notification.apiError(error);
+    } finally {
+      this.savingProfile.set(false);
+    }
   };
 
   changePasswordAction = async () => {

@@ -24,6 +24,8 @@ export class AppearanceService {
   private readonly user = toSignal(this.userService.user$, { initialValue: null });
   private readonly catalogState = signal(EMPTY_CATALOG);
   readonly catalog = this.catalogState.asReadonly();
+  private readonly catalogReady = signal(false);
+  readonly ready = this.catalogReady.asReadonly();
 
   constructor() {
     const system = this.document.defaultView?.matchMedia('(prefers-color-scheme: dark)');
@@ -38,25 +40,23 @@ export class AppearanceService {
         switchMap((user) =>
           user
             ? this.http.get<ThemeCatalog>(`${environment.API_BASE_URL}/themes`, { withCredentials: true }).pipe(
-                startWith(EMPTY_CATALOG),
-                catchError(() => of(EMPTY_CATALOG)),
+                startWith(null),
+                catchError(() => of(null)),
               )
-            : of(EMPTY_CATALOG),
+            : of(null),
         ),
         takeUntilDestroyed(),
       )
-      .subscribe((catalog) => this.catalogState.set(catalog));
+      .subscribe((catalog) => {
+        this.catalogState.set(catalog ?? EMPTY_CATALOG);
+        this.catalogReady.set(catalog !== null);
+      });
 
     effect(() => {
       const { preferences, published } = this.catalog();
       const mode = preferences?.mode ?? this.user()?.theme ?? 'SYSTEM';
-      const palette =
-        mode === 'CUSTOM'
-          ? preferences?.publishedId
-            ? published.find((theme) => theme.id === preferences.publishedId)?.palette
-            : preferences?.custom
-          : null;
-      const base = palette?.base ?? mode;
+      const palette = published.find((theme) => theme.id === preferences?.publishedId)?.palette;
+      const base = palette?.base ?? (mode === 'CUSTOM' ? 'SYSTEM' : mode);
       const element = this.document.documentElement;
       element.dataset['theme'] = base === 'LIGHT' || (base === 'SYSTEM' && !dark()) ? 'light' : 'dark';
       element.toggleAttribute('data-custom-theme', !!palette);

@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { User } from '../../../model/User';
+import { AppearanceService } from '../../../services/appearance.service';
 import { UserService } from '../../../services/auth-service/user.service';
 
 import { Settings } from './settings';
@@ -29,6 +30,7 @@ describe('Settings', () => {
       imports: [Settings],
       providers: [
         provideHttpClientTesting(),
+        provideRouter([]),
         provideTranslateService(),
         { provide: UserService, useValue: { user$, image$: of(null) } },
       ],
@@ -78,6 +80,7 @@ describe('Settings', () => {
         ]),
         provideTranslateService(),
         provideHttpClientTesting(),
+        { provide: AppearanceService, useValue: {} },
         { provide: UserService, useValue: { user$, image$ } },
       ],
     });

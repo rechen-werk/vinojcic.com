@@ -23,6 +23,12 @@ h1 {
   gap: 1rem;
 }
 
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 1rem;
+}
+
 .avatar-section,
 .avatar-actions {
   display: flex;

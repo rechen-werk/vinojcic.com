@@ -51,15 +51,22 @@
           <label for="email">{{ 'base.email' | translate }}</label>
           <input id="email" type="email" [value]="profile.email" disabled />
         </div>
+        <label>
+          {{ 'settings.theme' | translate }}
+          <select id="theme" [(ngModel)]="themeChoice" [disabled]="!appearance.ready() || savingProfile()">
+            <option value="SYSTEM">{{ 'settings.system' | translate }}</option>
+            <option value="LIGHT">{{ 'settings.light' | translate }}</option>
+            <option value="DARK">{{ 'settings.dark' | translate }}</option>
+            @for (theme of appearance.catalog().published; track theme.id) {
+              <option [value]="'published:' + theme.id">{{ theme.name }}</option>
+            }
+          </select>
+        </label>
         <submit-button
           [text]="'settings.save-profile' | translate"
           [action]="saveProfileAction"
           [disabled]="!!cropSource()" />
       </div>
-    </details>
-
-    <details app-disclosure id="appearance" [heading]="'settings.appearance' | translate">
-      <app-theme-settings class="settings-fields" [legacyMode]="profile.theme" />
     </details>
 
     <details app-disclosure id="password" [heading]="'settings.change-password' | translate">
@@ -79,5 +86,12 @@
         <submit-button [text]="'settings.change-password' | translate" [action]="changePasswordAction" />
       </div>
     </details>
+    <div class="settings-actions">
+      @if (savingProfile()) {
+        <button type="button" class="button--ghost" disabled>{{ 'settings.cancel' | translate }}</button>
+      } @else {
+        <a class="button button--ghost" routerLink="/dashboard">{{ 'settings.cancel' | translate }}</a>
+      }
+    </div>
   </main>
 }

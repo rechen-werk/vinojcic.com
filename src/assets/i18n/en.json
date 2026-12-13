@@ -87,8 +87,6 @@
     "tab-theming": "Theming"
   },
   "settings": {
-    "appearance": "Appearance",
-    "save-theme": "Save theme",
     "theme-base": "Base mode",
     "theme-background": "Background",
     "theme-surface": "Surfaces",
@@ -104,7 +102,6 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "custom": "Custom",
     "profile": "Profile",
     "save-profile": "Save profile",
     "current-password": "Current password",
@@ -112,7 +109,8 @@
     "confirm-password": "Confirm password",
     "change-password": "Change password",
     "zoom-in": "Zoom in",
-    "zoom-out": "Zoom out"
+    "zoom-out": "Zoom out",
+    "cancel": "Cancel"
   },
   "contact": {
     "success-message": "Thank you for your message! I will get back to you shortly.",
