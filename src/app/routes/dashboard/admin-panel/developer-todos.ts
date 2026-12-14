@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -27,7 +26,7 @@ interface DeveloperTodo {
 
 @Component({
   selector: 'app-developer-todos',
-  imports: [DatePipe, FormsModule, SubmitButton, TranslatePipe],
+  imports: [FormsModule, SubmitButton, TranslatePipe],
   templateUrl: './developer-todos.html',
   styleUrl: './developer-todos.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -36,6 +35,7 @@ export class DeveloperTodos implements OnInit {
   todos: DeveloperTodo[] = [];
   protected readonly priorities = todoPriorities;
   protected readonly statuses = todoStatuses;
+  private readonly timestamp = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   protected statusFilter: 'all' | TodoStatus = 'all';
   protected priorityFilter: 'all' | TodoPriority = 'all';
   protected searchQuery = '';
@@ -75,6 +75,11 @@ export class DeveloperTodos implements OnInit {
 
   protected get completedCount(): number {
     return this.todos.filter((todo) => todo.status === 'COMPLETED').length;
+  }
+
+  protected formatTimestamp(value: string): string {
+    const time = Date.parse(value);
+    return Number.isNaN(time) ? '' : this.timestamp.format(time);
   }
 
   async ngOnInit() {

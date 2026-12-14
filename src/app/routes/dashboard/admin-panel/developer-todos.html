@@ -99,9 +99,9 @@
         </p>
         <p>
           {{ 'developer-todos.created' | translate }}:
-          <time [attr.datetime]="todo.createdAt">{{ todo.createdAt | date: 'yyyy-MM-dd HH:mm' }}</time>
+          <time [attr.datetime]="todo.createdAt">{{ formatTimestamp(todo.createdAt) }}</time>
           · {{ 'developer-todos.updated' | translate }}:
-          <time [attr.datetime]="todo.updatedAt">{{ todo.updatedAt | date: 'yyyy-MM-dd HH:mm' }}</time>
+          <time [attr.datetime]="todo.updatedAt">{{ formatTimestamp(todo.updatedAt) }}</time>
         </p>
         <button type="button" (click)="edit(todo)" [disabled]="saving">{{ 'developer-todos.edit' | translate }}</button>
         <button type="button" (click)="toggle(todo)" [disabled]="saving">
