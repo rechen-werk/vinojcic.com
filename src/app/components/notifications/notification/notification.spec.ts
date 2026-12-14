@@ -24,7 +24,7 @@ describe('Notification', () => {
     expect(component).toBeTruthy();
   });
 
-  it('updates the live region and keeps errors available until dismissed', async () => {
+  it('announces notifications, then dismisses them automatically or with the close button', async () => {
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('en', { base: { close: 'Close' } });
     await firstValueFrom(translate.use('en'));
@@ -37,16 +37,17 @@ describe('Notification', () => {
       const notifications = TestBed.inject(NotificationService);
       notifications.success('Saved');
       notifications.error('Could not upload the image');
+      notifications.info('Dismiss this message');
       fixture.detectChanges();
       expect(region.textContent).toContain('Saved');
       expect(region.textContent).toContain('Could not upload the image');
 
-      vi.advanceTimersByTime(6000);
+      region.querySelector<HTMLButtonElement>('.info button[aria-label="Close"]')!.click();
       fixture.detectChanges();
-      expect(region.textContent).not.toContain('Saved');
+      expect(region.textContent).not.toContain('Dismiss this message');
       expect(region.textContent).toContain('Could not upload the image');
 
-      region.querySelector<HTMLButtonElement>('button[aria-label="Close"]')!.click();
+      vi.advanceTimersByTime(5000);
       fixture.detectChanges();
       expect(region.textContent?.trim()).toBe('');
     } finally {
