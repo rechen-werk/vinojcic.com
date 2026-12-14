@@ -1,6 +1,5 @@
 import { mapToCanActivate, Routes } from '@angular/router';
 import { HomeComponent } from './routes/home/home.component';
-import { NotFoundComponent } from './routes/not-found/not-found.component';
 import { RoleGuard } from '../services/guards/RoleGuard';
 import { RegisteredGuard } from '../services/guards/RegisteredGuard';
 import { UUIDGuard } from '../services/guards/UUIDGuard';
@@ -48,5 +47,8 @@ export const routes: Routes = [
     canActivate: mapToCanActivate([RoleGuard]),
     data: { roles: ['ROLE_ADMIN'], hideFooter: true },
   },
-  { path: '**', component: NotFoundComponent },
+  {
+    path: '**',
+    loadComponent: () => import('./routes/not-found/not-found.component').then((module) => module.NotFoundComponent),
+  },
 ];
