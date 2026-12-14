@@ -1,5 +1,24 @@
-This is the repository for my personal website.
-For more information click [here](https://vinojcic.com).
+# Frontend für vinojcic.com
+
+## Lokal starten
+
+Eine von `package.json` unterstützte Node.js-Version installieren und im
+Frontend-Repository ausführen:
+
+```sh
+npm ci
+npm start
+```
+
+Das Frontend ist unter `http://localhost:4200/` erreichbar. Für Anmeldung und
+Dashboard die API aus dem Repository `api.vinojcic.com` parallel starten. Ihre
+README beschreibt die lokale PostgreSQL-Datenbank und die Flyway-Migrationen;
+das Frontend führt selbst keine Datenbankmigrationen aus.
+
+Das Frontend benötigt keine Laufzeit-Umgebungsvariablen. Die API-Adresse steht
+für die Entwicklung in `src/environments/environment.ts` (`http://localhost:8080`)
+und für den Produktions-Build in `src/environments/environment.prod.ts`
+(`https://api.vinojcic.com`). Den Produktions-Build mit `npm run build` erstellen.
 
 ## Frontend-Tests
 
