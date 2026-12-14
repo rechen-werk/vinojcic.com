@@ -1,11 +1,12 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, ViewChild, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { FormsModule, NgForm } from '@angular/forms';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
-import { finalize, firstValueFrom, map } from 'rxjs';
+import { finalize, firstValueFrom, map, Subscription } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 import { Role } from '../../../../model/Role';
 import { ApiMessage } from '../../../../model/ApiMessage';
@@ -15,16 +16,41 @@ import { AdminThemes } from './admin-themes';
 
 const NARROW_LAYOUT = '(max-width: 48rem)';
 
+interface UserListPage<T> {
+  items: T[];
+  total: number;
+}
+
+class UserList<T> {
+  readonly pageSize = 20;
+  items: T[] = [];
+  total = 0;
+  page = 0;
+  query = '';
+  sort: 'ACCOUNT' | 'NAME' = 'ACCOUNT';
+  appliedQuery = '';
+  appliedSort: UserList<T>['sort'] = 'ACCOUNT';
+  loading = false;
+  request?: Subscription;
+
+  constructor(readonly resource: string) {}
+
+  get lastPage(): number {
+    return Math.max(0, Math.ceil(this.total / this.pageSize) - 1);
+  }
+}
+
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, SubmitButton, TranslatePipe, DeveloperTodos, AdminThemes],
+  imports: [FormsModule, NgTemplateOutlet, SubmitButton, TranslatePipe, DeveloperTodos, AdminThemes],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-panel.scss', './admin-overview.scss'],
 })
 export class AdminPanel {
-  users: { name: string; username: string; roles: string[] }[] = [];
-  invitedUsers: { name: string; email: string }[] = [];
+  protected readonly users = new UserList<{ name: string; username: string; roles: string[] }>('list');
+  protected readonly invitedUsers = new UserList<{ name: string; email: string }>('list-invited');
+  private readonly destroyRef = inject(DestroyRef);
   roles: Role[] = [];
   newRoleName = '';
   protected readonly assigningRoles = new Set<string>();
@@ -74,25 +100,42 @@ export class AdminPanel {
   }
 
   getUsers() {
-    this.http
-      .get<{ name: string; username: string; roles: string[] }[]>(`${environment.API_BASE_URL}/admin/users/list`, {
-        withCredentials: true,
-      })
-      .subscribe({
-        next: (res) => {
-          this.users = res;
-        },
-      });
+    this.loadUserList(this.users, this.users.page);
   }
 
   getInvitedUsers() {
-    this.http
-      .get<{ name: string; email: string }[]>(`${environment.API_BASE_URL}/admin/users/list-invited`, {
+    this.loadUserList(this.invitedUsers, this.invitedUsers.page);
+  }
+
+  protected applyUserFilter<T>(list: UserList<T>) {
+    list.appliedQuery = list.query.trim();
+    list.appliedSort = list.sort;
+    this.loadUserList(list, 0);
+  }
+
+  protected loadUserList<T>(list: UserList<T>, page: number) {
+    list.request?.unsubscribe();
+    list.loading = true;
+    list.request = this.http
+      .get<UserListPage<T>>(`${environment.API_BASE_URL}/admin/users/${list.resource}`, {
         withCredentials: true,
+        params: { page, size: list.pageSize, query: list.appliedQuery, sort: list.appliedSort },
       })
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (res) => {
-          this.invitedUsers = res;
+        next: ({ items, total }) => {
+          list.total = total;
+          if (page > list.lastPage) {
+            this.loadUserList(list, list.lastPage);
+            return;
+          }
+          list.page = page;
+          list.items = items;
+          list.loading = false;
+        },
+        error: (error) => {
+          list.loading = false;
+          this.notification.apiError(error);
         },
       });
   }

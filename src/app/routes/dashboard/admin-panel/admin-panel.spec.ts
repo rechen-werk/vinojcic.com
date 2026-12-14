@@ -24,9 +24,12 @@ describe('AdminPanel', () => {
 
     const http = TestBed.inject(HttpTestingController);
     for (const resource of ['users/list', 'users/list-invited', 'roles/list', 'developer-todos']) {
-      const request = http.expectOne(`${environment.API_BASE_URL}/admin/${resource}`);
+      const request = http.expectOne((req) => req.url === `${environment.API_BASE_URL}/admin/${resource}`);
       if (resource === 'users/list') {
-        request.flush([user]);
+        expect(request.request.params.get('page')).toBe('0');
+        request.flush({ items: [user], total: 1 });
+      } else if (resource === 'users/list-invited') {
+        request.flush({ items: [], total: 0 });
       } else if (resource === 'roles/list') {
         request.flush([{ name: 'EDITOR', deletable: true }]);
       } else {
@@ -64,7 +67,9 @@ describe('AdminPanel', () => {
     const assign = http.expectOne(`${environment.API_BASE_URL}/admin/users/assign-role`);
     expect(assign.request.body).toEqual({ username: user.username, role: 'EDITOR' });
     assign.flush(null);
-    http.expectOne(`${environment.API_BASE_URL}/admin/users/list`).flush([{ ...user, roles: ['EDITOR'] }]);
+    http
+      .expectOne((req) => req.url === `${environment.API_BASE_URL}/admin/users/list`)
+      .flush({ items: [{ ...user, roles: ['EDITOR'] }], total: 1 });
     fixture.detectChanges();
 
     const remove = host.querySelector<HTMLButtonElement>('.role-chip button')!;
@@ -74,6 +79,8 @@ describe('AdminPanel', () => {
     const removal = http.expectOne(`${environment.API_BASE_URL}/admin/users/remove-role`);
     expect(removal.request.body).toEqual({ username: user.username, role: 'EDITOR' });
     removal.flush(null);
-    http.expectOne(`${environment.API_BASE_URL}/admin/users/list`).flush([user]);
+    http
+      .expectOne((req) => req.url === `${environment.API_BASE_URL}/admin/users/list`)
+      .flush({ items: [user], total: 1 });
   });
 });

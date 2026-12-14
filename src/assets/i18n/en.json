@@ -94,6 +94,17 @@
     "no-apps-message": "Contact me to be unlocked for applications."
   },
   "admin-panel": {
+    "invited-users": "Invited users",
+    "registered-users": "Registered users",
+    "user-search": "Search users",
+    "user-sort": "Sort by",
+    "sort-account": "Username or email",
+    "sort-name": "Name",
+    "apply-user-filter": "Apply",
+    "loading-users": "Loading users …",
+    "user-page": "Page {{page}} of {{pages}} · {{total}} results",
+    "previous-page": "Previous",
+    "next-page": "Next",
     "tab-users": "Users + roles",
     "tab-backlog": "Backlog",
     "tab-theming": "Theming",

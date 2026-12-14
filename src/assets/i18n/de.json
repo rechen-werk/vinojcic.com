@@ -94,6 +94,17 @@
     "no-apps-message": "Kontaktiere mich um Applikationen freizuschalten."
   },
   "admin-panel": {
+    "invited-users": "Eingeladene Benutzer",
+    "registered-users": "Registrierte Benutzer",
+    "user-search": "Benutzer suchen",
+    "user-sort": "Sortieren nach",
+    "sort-account": "Benutzername oder E-Mail",
+    "sort-name": "Name",
+    "apply-user-filter": "Anwenden",
+    "loading-users": "Benutzer werden geladen …",
+    "user-page": "Seite {{page}} von {{pages}} · {{total}} Treffer",
+    "previous-page": "Zurück",
+    "next-page": "Weiter",
     "tab-users": "Benutzer + Rollen",
     "tab-backlog": "Backlog",
     "tab-theming": "Theming",
