@@ -20,8 +20,24 @@
       }
     </fieldset>
   </form>
+  @if (!loading && todos.length > 0) {
+    <div class="todo-filters" role="group" aria-label="Todos filtern">
+      <label for="todo-status-filter">
+        Status
+        <select id="todo-status-filter" [(ngModel)]="statusFilter">
+          <option value="all">Alle Todos</option>
+          <option value="open">Nur offene</option>
+          <option value="completed">Nur erledigte</option>
+        </select>
+      </label>
+      <label for="todo-search">
+        Suche
+        <input id="todo-search" type="search" [(ngModel)]="searchQuery" placeholder="Titel oder Beschreibung" />
+      </label>
+    </div>
+  }
   <ul>
-    @for (todo of todos; track todo.id) {
+    @for (todo of filteredTodos; track todo.id) {
       <li [class.completed]="todo.completed">
         <h3>{{ todo.title }}</h3>
         <p class="description">{{ todo.description }}</p>
@@ -33,7 +49,7 @@
       </li>
     } @empty {
       @if (!loading) {
-        <li>Noch keine Todos vorhanden.</li>
+        <li role="status">{{ todos.length ? 'Keine Todos passen zu den Filtern.' : 'Noch keine Todos vorhanden.' }}</li>
       }
     }
   </ul>

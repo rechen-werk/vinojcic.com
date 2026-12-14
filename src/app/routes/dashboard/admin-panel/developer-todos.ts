@@ -22,6 +22,8 @@ interface DeveloperTodo {
 })
 export class DeveloperTodos implements OnInit {
   todos: DeveloperTodo[] = [];
+  protected statusFilter: 'all' | 'open' | 'completed' = 'all';
+  protected searchQuery = '';
   title = '';
   description = '';
   editingId: number | null = null;
@@ -34,6 +36,19 @@ export class DeveloperTodos implements OnInit {
     private readonly http: HttpClient,
     private readonly notification: NotificationService,
   ) {}
+
+  protected get filteredTodos(): DeveloperTodo[] {
+    const query = this.searchQuery.trim().toLocaleLowerCase();
+    return this.todos.filter((todo) => {
+      const matchesStatus = this.statusFilter === 'all' || todo.completed === (this.statusFilter === 'completed');
+      return (
+        matchesStatus &&
+        (!query ||
+          todo.title.toLocaleLowerCase().includes(query) ||
+          todo.description.toLocaleLowerCase().includes(query))
+      );
+    });
+  }
 
   async ngOnInit() {
     try {
