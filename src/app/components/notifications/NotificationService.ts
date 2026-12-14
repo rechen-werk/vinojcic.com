@@ -18,7 +18,7 @@ export class NotificationService {
   success(message: string, duration = this.defaultDuration) {
     this.show(message, 'success', duration);
   }
-  error(message: string, duration = this.defaultDuration) {
+  error(message: string, duration?: number) {
     this.show(message, 'error', duration);
   }
   warning(message: string, duration = this.defaultDuration) {
@@ -53,7 +53,7 @@ export class NotificationService {
     );
   }
 
-  private show(message: string, type: NotificationItem['type'], duration: number) {
+  private show(message: string, type: NotificationItem['type'], duration?: number) {
     const notification: NotificationItem = {
       id: ++this.currentId,
       message,
@@ -62,9 +62,9 @@ export class NotificationService {
 
     const current = this.notificationsSubject.value;
     this.notificationsSubject.next([...current, notification]);
-    setTimeout(() => {
-      this.remove(notification.id);
-    }, duration);
+    if (duration !== undefined) {
+      setTimeout(() => this.remove(notification.id), duration);
+    }
   }
 
   remove(id: number) {
