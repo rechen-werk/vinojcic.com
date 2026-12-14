@@ -50,6 +50,9 @@
     "name": "Ime",
     "invalid-url": "Nevažeća URL.",
     "passwords-no-match": "Lozinke nisu skladne.",
+    "password-length": "Lozinka mora imati između 8 i 128 znakova.",
+    "required-field": "Ovo je polje obavezno.",
+    "valid-email-required": "Unesi valjanu adresu e-pošte.",
     "repeat-password": "Ponovi lozinku"
   },
   "header": {

@@ -1,26 +1,40 @@
 <div class="page">
   <h2>{{ 'register.hello' | translate }} {{ name }}</h2>
-  <form #registerForm="ngForm">
+  <form [formGroup]="registerForm" (ngSubmit)="registerSubmit.run()">
     <label for="email">{{ 'base.email' | translate }}: </label>
     <input type="email" id="email" disabled value="{{ email }}" />
     <label for="username">{{ 'base.username' | translate }}: </label>
-    <input type="text" id="username" name="username" placeholder="{{ 'base.username' | translate }}" ngModel required />
+    <input type="text" id="username" formControlName="username" autocomplete="username" maxlength="255" required />
     <label for="password">{{ 'base.password' | translate }}: </label>
     <input
       type="password"
       id="password"
-      name="password"
-      placeholder="{{ 'base.password' | translate }}"
-      ngModel
+      formControlName="password"
+      autocomplete="new-password"
+      aria-describedby="password-length"
+      [attr.aria-invalid]="registerForm.controls.password.touched && registerForm.controls.password.invalid"
       required />
+    <small id="password-length">{{ 'base.password-length' | translate }}</small>
     <label for="confirmPassword">{{ 'base.repeat-password' | translate }}: </label>
     <input
       type="password"
       id="confirmPassword"
-      name="confirmPassword"
-      placeholder="{{ 'base.password' | translate }}"
-      ngModel
+      formControlName="confirmPassword"
+      autocomplete="new-password"
+      [attr.aria-describedby]="
+        registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')
+          ? 'password-mismatch'
+          : null
+      "
+      [attr.aria-invalid]="registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')"
       required />
-    <submit-button text="{{ 'register.button' | translate }}" [action]="registerAction" />
+    @if (registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')) {
+      <small id="password-mismatch">{{ 'base.passwords-no-match' | translate }}</small>
+    }
+    <submit-button
+      #registerSubmit
+      [text]="'register.button' | translate"
+      [action]="registerAction"
+      [disabled]="registerForm.invalid" />
   </form>
 </div>

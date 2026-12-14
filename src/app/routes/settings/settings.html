@@ -3,7 +3,7 @@
     <h1>{{ 'header.userSettings' | translate }}</h1>
 
     <details app-disclosure id="profile" [heading]="'settings.profile' | translate" open>
-      <div class="settings-fields">
+      <form class="settings-fields" [formGroup]="profileForm" (ngSubmit)="profileSubmit.run()">
         <div class="avatar-section">
           @if (profileImagePreview(); as image) {
             <img class="avatar" [src]="image" [alt]="'base.image-alt-profile' | translate" />
@@ -37,7 +37,7 @@
         }
         <label>
           {{ 'base.language' | translate }}
-          <select id="language" [(ngModel)]="profile.language">
+          <select id="language" formControlName="language">
             <option value="EN">English</option>
             <option value="DE">Deutsch</option>
             <option value="HR">Hrvatski</option>
@@ -45,7 +45,7 @@
         </label>
         <div>
           <label for="name">{{ 'base.name' | translate }}</label>
-          <input id="name" type="text" [(ngModel)]="profile.name" />
+          <input id="name" type="text" formControlName="name" maxlength="255" />
         </div>
         <div>
           <label for="email">{{ 'base.email' | translate }}</label>
@@ -53,7 +53,11 @@
         </div>
         <label>
           {{ 'settings.theme' | translate }}
-          <select id="theme" [(ngModel)]="themeChoice" [disabled]="!appearance.ready() || savingProfile()">
+          <select
+            id="theme"
+            [(ngModel)]="themeChoice"
+            [ngModelOptions]="{ standalone: true }"
+            [disabled]="!appearance.ready() || savingProfile()">
             <option value="SYSTEM">{{ 'settings.system' | translate }}</option>
             <option value="LIGHT">{{ 'settings.light' | translate }}</option>
             <option value="DARK">{{ 'settings.dark' | translate }}</option>
@@ -63,28 +67,59 @@
           </select>
         </label>
         <submit-button
+          #profileSubmit
           [text]="'settings.save-profile' | translate"
           [action]="saveProfileAction"
-          [disabled]="!!cropSource()" />
-      </div>
+          [disabled]="!!cropSource() || profileForm.invalid || savingProfile()" />
+      </form>
     </details>
 
     <details app-disclosure id="password" [heading]="'settings.change-password' | translate">
-      <div class="settings-fields">
+      <form class="settings-fields" [formGroup]="passwordForm" (ngSubmit)="passwordSubmit.run()">
         <div>
           <label for="currentPassword">{{ 'settings.current-password' | translate }}</label>
-          <input id="currentPassword" type="password" [(ngModel)]="password.currentPassword" />
+          <input
+            id="currentPassword"
+            type="password"
+            autocomplete="current-password"
+            formControlName="currentPassword" />
         </div>
         <div>
           <label for="newPassword">{{ 'settings.new-password' | translate }}</label>
-          <input id="newPassword" type="password" [(ngModel)]="password.newPassword" />
+          <input
+            id="newPassword"
+            type="password"
+            autocomplete="new-password"
+            formControlName="password"
+            aria-describedby="new-password-help"
+            [attr.aria-invalid]="passwordForm.controls.password.touched && passwordForm.controls.password.invalid" />
+          <small id="new-password-help">{{ 'base.password-length' | translate }}</small>
         </div>
         <div>
           <label for="confirmPassword">{{ 'settings.confirm-password' | translate }}</label>
-          <input id="confirmPassword" type="password" [(ngModel)]="password.confirmPassword" />
+          <input
+            id="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            formControlName="confirmPassword"
+            [attr.aria-describedby]="
+              passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')
+                ? 'password-mismatch'
+                : null
+            "
+            [attr.aria-invalid]="
+              passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')
+            " />
+          @if (passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')) {
+            <small id="password-mismatch">{{ 'base.passwords-no-match' | translate }}</small>
+          }
         </div>
-        <submit-button [text]="'settings.change-password' | translate" [action]="changePasswordAction" />
-      </div>
+        <submit-button
+          #passwordSubmit
+          [text]="'settings.change-password' | translate"
+          [action]="changePasswordAction"
+          [disabled]="passwordForm.invalid" />
+      </form>
     </details>
     <div class="settings-actions">
       @if (savingProfile()) {

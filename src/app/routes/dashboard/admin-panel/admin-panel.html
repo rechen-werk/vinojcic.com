@@ -36,22 +36,42 @@
   [hidden]="activeTab !== 'users'">
   <div id="admin-users" class="panel" role="region" aria-labelledby="admin-users-heading" tabindex="0">
     <h2 id="admin-users-heading">{{ 'admin-panel.users' | translate }}</h2>
-    <form class="panel-form invite-form" #inviteForm="ngForm">
+    <form class="panel-form invite-form" [formGroup]="inviteForm" (ngSubmit)="inviteSubmit.run()">
       <input
         type="text"
         id="name"
-        name="name"
+        formControlName="name"
+        [attr.aria-label]="'base.name' | translate"
         placeholder="{{ 'admin-panel.mustermann' | translate }}"
-        ngModel
+        maxlength="255"
+        [attr.aria-invalid]="inviteForm.controls.name.touched && inviteForm.controls.name.invalid"
+        [attr.aria-describedby]="
+          inviteForm.controls.name.touched && inviteForm.controls.name.invalid ? 'invite-name-error' : null
+        "
         required />
+      @if (inviteForm.controls.name.touched && inviteForm.controls.name.invalid) {
+        <small id="invite-name-error">{{ 'base.required-field' | translate }}</small>
+      }
       <input
         type="email"
         id="invite-email"
-        name="email"
+        formControlName="email"
+        [attr.aria-label]="'base.email' | translate"
         placeholder="{{ 'admin-panel.mustermail' | translate }}"
-        ngModel
+        maxlength="255"
+        [attr.aria-invalid]="inviteForm.controls.email.touched && inviteForm.controls.email.invalid"
+        [attr.aria-describedby]="
+          inviteForm.controls.email.touched && inviteForm.controls.email.invalid ? 'invite-email-error' : null
+        "
         required />
-      <submit-button text="{{ 'admin-panel.invite' | translate }}" [action]="inviteUserAction" />
+      @if (inviteForm.controls.email.touched && inviteForm.controls.email.invalid) {
+        <small id="invite-email-error">{{ 'base.valid-email-required' | translate }}</small>
+      }
+      <submit-button
+        #inviteSubmit
+        [text]="'admin-panel.invite' | translate"
+        [action]="inviteUserAction"
+        [disabled]="inviteForm.invalid" />
     </form>
     <h3>{{ 'admin-panel.invited-users' | translate }}</h3>
     <ng-container *ngTemplateOutlet="userListControls; context: { $implicit: invitedUsers }" />
@@ -120,14 +140,24 @@
   </div>
   <div id="admin-roles" class="panel" role="region" aria-labelledby="admin-roles-heading" tabindex="0">
     <h2 id="admin-roles-heading">{{ 'admin-panel.roles' | translate }}</h2>
-    <form class="panel-form create-role-form">
+    <form class="panel-form create-role-form" (submit)="$event.preventDefault(); roleSubmit.run()">
       <input
         type="text"
-        [(ngModel)]="newRoleName"
-        name="newRole"
+        [formControl]="roleName"
+        [attr.aria-label]="'admin-panel.new-role-name' | translate"
         placeholder="{{ 'admin-panel.new-role-name' | translate }}"
+        maxlength="255"
+        [attr.aria-invalid]="roleName.touched && roleName.invalid"
+        [attr.aria-describedby]="roleName.touched && roleName.invalid ? 'create-role-error' : null"
         required />
-      <submit-button text="{{ 'admin-panel.create-role' | translate }}" [action]="createRoleAction" />
+      @if (roleName.touched && roleName.invalid) {
+        <small id="create-role-error">{{ 'base.required-field' | translate }}</small>
+      }
+      <submit-button
+        #roleSubmit
+        [text]="'admin-panel.create-role' | translate"
+        [action]="createRoleAction"
+        [disabled]="roleName.invalid" />
     </form>
     <div class="list">
       @for (role of roles; track role.name) {

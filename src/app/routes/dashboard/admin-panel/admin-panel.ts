@@ -1,10 +1,10 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, ViewChild, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormBuilder, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
 import { finalize, firstValueFrom, map, Subscription } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
@@ -13,6 +13,7 @@ import { ApiMessage } from '../../../../model/ApiMessage';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
 import { AdminThemes } from './admin-themes';
+import { nonBlank } from '../../../forms/validators';
 
 const NARROW_LAYOUT = '(max-width: 48rem)';
 
@@ -42,7 +43,15 @@ class UserList<T> {
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [FormsModule, NgTemplateOutlet, SubmitButton, TranslatePipe, DeveloperTodos, AdminThemes],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    NgTemplateOutlet,
+    SubmitButton,
+    TranslatePipe,
+    DeveloperTodos,
+    AdminThemes,
+  ],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-panel.scss', './admin-overview.scss'],
@@ -51,8 +60,13 @@ export class AdminPanel {
   protected readonly users = new UserList<{ name: string; username: string; roles: string[] }>('list');
   protected readonly invitedUsers = new UserList<{ name: string; email: string }>('list-invited');
   private readonly destroyRef = inject(DestroyRef);
+  private readonly forms = inject(FormBuilder).nonNullable;
+  protected readonly inviteForm = this.forms.group({
+    name: ['', [nonBlank, Validators.maxLength(255)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
+  });
+  protected readonly roleName = this.forms.control('', [nonBlank, Validators.maxLength(255)]);
   roles: Role[] = [];
-  newRoleName = '';
   protected readonly assigningRoles = new Set<string>();
   protected readonly tabs = ['users', 'backlog', 'theming'] as const;
   protected activeTab: (typeof this.tabs)[number] = 'users';
@@ -62,8 +76,6 @@ export class AdminPanel {
       .pipe(map((state) => state.matches)),
     { requireSync: true },
   );
-
-  @ViewChild('inviteForm') private inviteForm!: NgForm;
 
   constructor(
     private http: HttpClient,
@@ -149,19 +161,15 @@ export class AdminPanel {
   }
 
   inviteUserAction = async (): Promise<void> => {
+    if (this.inviteForm.invalid) return;
     try {
       const res = await firstValueFrom(
-        this.http.post<ApiMessage>(
-          `${environment.API_BASE_URL}/admin/users/add`,
-          {
-            name: this.inviteForm.value.name,
-            email: this.inviteForm.value.email,
-          },
-          { withCredentials: true },
-        ),
+        this.http.post<ApiMessage>(`${environment.API_BASE_URL}/admin/users/add`, this.inviteForm.getRawValue(), {
+          withCredentials: true,
+        }),
       );
       this.notification.apiSuccess(res);
-      this.inviteForm.resetForm();
+      this.inviteForm.reset();
       this.getInvitedUsers();
     } catch (err) {
       this.notification.apiError(err);
@@ -169,17 +177,14 @@ export class AdminPanel {
   };
 
   createRoleAction = async (): Promise<void> => {
-    if (!this.newRoleName.trim()) {
-      this.notification.info('No role name provided.');
-      return;
-    }
+    if (this.roleName.invalid) return;
     try {
       await firstValueFrom(
-        this.http.post(`${environment.API_BASE_URL}/admin/roles/create`, this.newRoleName, {
+        this.http.post(`${environment.API_BASE_URL}/admin/roles/create`, this.roleName.value.trim(), {
           withCredentials: true,
         }),
       );
-      this.newRoleName = '';
+      this.roleName.reset();
       this.getRoles();
     } catch (err) {
       this.notification.apiError(err);

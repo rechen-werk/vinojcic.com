@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
 import { NotificationService } from '../../../components/notifications/NotificationService';
+import { nonBlank } from '../../../forms/validators';
 
 const todoPriorities = ['LOW', 'MEDIUM', 'HIGH'] as const;
 const todoStatuses = ['OPEN', 'IN_PROGRESS', 'COMPLETED'] as const;
@@ -26,7 +27,7 @@ interface DeveloperTodo {
 
 @Component({
   selector: 'app-developer-todos',
-  imports: [FormsModule, SubmitButton, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, SubmitButton, TranslatePipe],
   templateUrl: './developer-todos.html',
   styleUrl: './developer-todos.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -36,17 +37,20 @@ export class DeveloperTodos implements OnInit {
   protected readonly priorities = todoPriorities;
   protected readonly statuses = todoStatuses;
   private readonly timestamp = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  private readonly forms = inject(FormBuilder).nonNullable;
+  protected readonly todoForm = this.forms.group({
+    title: ['', [nonBlank, Validators.maxLength(200)]],
+    description: ['', Validators.maxLength(5000)],
+    status: this.forms.control<TodoStatus>('OPEN'),
+    priority: this.forms.control<TodoPriority>('MEDIUM'),
+    category: ['', Validators.maxLength(80)],
+  });
   protected statusFilter: 'all' | TodoStatus = 'all';
   protected priorityFilter: 'all' | TodoPriority = 'all';
   protected searchQuery = '';
-  title = '';
-  description = '';
   editingId: number | null = null;
   protected conflictingTodo: DeveloperTodo | null = null;
   private editingVersion: number | null = null;
-  protected status: TodoStatus = 'OPEN';
-  protected priority: TodoPriority = 'MEDIUM';
-  protected category = '';
   loading = true;
   saving = false;
   private readonly url = `${environment.API_BASE_URL}/admin/developer-todos`;
@@ -96,34 +100,27 @@ export class DeveloperTodos implements OnInit {
     this.editingId = todo.id;
     this.editingVersion = todo.version;
     this.conflictingTodo = null;
-    this.title = todo.title;
-    this.description = todo.description;
-    this.status = todo.status;
-    this.priority = todo.priority;
-    this.category = todo.category;
+    this.todoForm.reset({
+      title: todo.title,
+      description: todo.description,
+      status: todo.status,
+      priority: todo.priority,
+      category: todo.category,
+    });
   }
 
   reset() {
     this.editingId = null;
     this.editingVersion = null;
     this.conflictingTodo = null;
-    this.title = '';
-    this.description = '';
-    this.status = 'OPEN';
-    this.priority = 'MEDIUM';
-    this.category = '';
+    this.todoForm.reset();
   }
 
   save = async () => {
-    if (this.saving || this.loading || this.conflictingTodo || !this.title.trim()) return;
+    if (this.saving || this.loading || this.conflictingTodo || this.todoForm.invalid) return;
     this.saving = true;
-    const input = {
-      title: this.title.trim(),
-      description: this.description,
-      status: this.status,
-      priority: this.priority,
-      category: this.category.trim(),
-    };
+    const form = this.todoForm.getRawValue();
+    const input = { ...form, title: form.title.trim(), category: form.category.trim() };
     try {
       const saved = await firstValueFrom(
         this.editingId === null
@@ -167,7 +164,8 @@ export class DeveloperTodos implements OnInit {
       this.todos = this.todos.map((item) => (item.id === saved.id ? saved : item));
       if (this.editingId === saved.id && this.editingVersion === todo.version) {
         this.editingVersion = saved.version;
-        if (this.status === todo.status) this.status = saved.status;
+        const status = this.todoForm.controls.status;
+        if (status.value === todo.status) status.setValue(saved.status);
       }
     } catch (error) {
       if (!(await this.refreshAfterConflict(error, todo.id))) {

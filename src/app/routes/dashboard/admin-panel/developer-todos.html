@@ -4,23 +4,34 @@
   @if (loading) {
     <p role="status">{{ 'developer-todos.loading' | translate }}</p>
   }
-  <form (ngSubmit)="save()" #todoForm="ngForm">
+  <form (ngSubmit)="todoSubmit.run()" [formGroup]="todoForm">
     <fieldset [disabled]="saving || loading">
       <legend>{{ (editingId === null ? 'developer-todos.add' : 'developer-todos.edit-title') | translate }}</legend>
       <label for="todo-title">{{ 'developer-todos.item-title' | translate }}</label>
-      <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200" />
+      <input
+        id="todo-title"
+        formControlName="title"
+        required
+        maxlength="200"
+        [attr.aria-invalid]="todoForm.controls.title.touched && todoForm.controls.title.invalid"
+        [attr.aria-describedby]="
+          todoForm.controls.title.touched && todoForm.controls.title.invalid ? 'todo-title-error' : null
+        " />
+      @if (todoForm.controls.title.touched && todoForm.controls.title.invalid) {
+        <small id="todo-title-error">{{ 'base.required-field' | translate }}</small>
+      }
       <label for="todo-description">{{ 'developer-todos.description' | translate }}</label>
-      <textarea id="todo-description" name="description" [(ngModel)]="description" maxlength="5000" rows="4"></textarea>
+      <textarea id="todo-description" formControlName="description" maxlength="5000" rows="4"></textarea>
       <label for="todo-category">{{ 'developer-todos.category' | translate }}</label>
-      <input id="todo-category" name="category" [(ngModel)]="category" maxlength="80" />
+      <input id="todo-category" formControlName="category" maxlength="80" />
       <label for="todo-priority">{{ 'developer-todos.priority' | translate }}</label>
-      <select id="todo-priority" name="priority" [(ngModel)]="priority">
+      <select id="todo-priority" formControlName="priority">
         @for (option of priorities; track option) {
           <option [value]="option">{{ 'developer-todos.priority-' + option | translate }}</option>
         }
       </select>
       <label for="todo-status">{{ 'developer-todos.status' | translate }}</label>
-      <select id="todo-status" name="status" [(ngModel)]="status">
+      <select id="todo-status" formControlName="status">
         @for (option of statuses; track option) {
           <option [value]="option">{{ 'developer-todos.status-' + option | translate }}</option>
         }
@@ -43,9 +54,10 @@
         </button>
       }
       <submit-button
+        #todoSubmit
         [text]="'developer-todos.save' | translate"
         [action]="save"
-        [disabled]="saving || loading || !!conflictingTodo || todoForm.invalid || !title.trim()" />
+        [disabled]="saving || loading || !!conflictingTodo || todoForm.invalid" />
       @if (editingId !== null) {
         <button type="button" (click)="reset()">{{ 'developer-todos.cancel' | translate }}</button>
       }

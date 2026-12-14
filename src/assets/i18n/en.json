@@ -50,6 +50,9 @@
     "name": "Name",
     "invalid-url": "Invalid URL.",
     "passwords-no-match": "Passwords do not match.",
+    "password-length": "The password must be between 8 and 128 characters.",
+    "required-field": "This field is required.",
+    "valid-email-required": "Enter a valid email address.",
     "repeat-password": "Repeat Password"
   },
   "header": {

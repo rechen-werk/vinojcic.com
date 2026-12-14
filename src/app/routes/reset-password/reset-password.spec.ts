@@ -36,4 +36,28 @@ describe('ResetPassword', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('associates the confirmation error with its input and only enables matching valid passwords', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const password = host.querySelector<HTMLInputElement>('#password')!;
+    const confirmation = host.querySelector<HTMLInputElement>('#confirmPassword')!;
+    const submit = host.querySelector<HTMLButtonElement>('submit-button button')!;
+    const enter = (input: HTMLInputElement, value: string) => {
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      input.dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+    };
+
+    expect(submit.disabled).toBe(true);
+    enter(password, 'new-password');
+    enter(confirmation, 'does-not-match');
+    expect(submit.disabled).toBe(true);
+    expect(confirmation.getAttribute('aria-describedby')).toBe('password-mismatch');
+    expect(host.querySelector('#password-mismatch')).not.toBeNull();
+
+    enter(confirmation, 'new-password');
+    expect(submit.disabled).toBe(false);
+    expect(confirmation.hasAttribute('aria-describedby')).toBe(false);
+  });
 });

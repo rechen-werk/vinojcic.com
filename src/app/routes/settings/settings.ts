@@ -2,32 +2,42 @@ import { Component, ChangeDetectionStrategy, DestroyRef, computed, inject, linke
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Disclosure } from '../../components/disclosure/disclosure';
 import { SubmitButton } from '../../components/submit-button/submit-button';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Theme } from '../../../model/Theme';
 import { User } from '../../../model/User';
+import { Language } from '../../../model/Language';
 import { UserService } from '../../../services/auth-service/user.service';
 import { NotificationService } from '../../components/notifications/NotificationService';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AvatarCropper } from '../../components/avatar-cropper/avatar-cropper';
 import { AppearanceService } from '../../../services/appearance.service';
+import { matchingPasswords, newPasswordValidators } from '../../forms/validators';
 
 type ThemeChoice = Exclude<Theme, 'CUSTOM'> | `published:${number}`;
 
 @Component({
   selector: 'settings',
-  imports: [Disclosure, SubmitButton, FormsModule, RouterLink, TranslatePipe, AvatarCropper],
+  imports: [Disclosure, SubmitButton, FormsModule, ReactiveFormsModule, RouterLink, TranslatePipe, AvatarCropper],
   templateUrl: './settings.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.scss',
 })
 export class Settings {
   user: User | null = null;
-  password = {
-    currentPassword: '',
-    confirmPassword: '',
-    newPassword: '',
-  };
+  private readonly forms = inject(FormBuilder).nonNullable;
+  protected readonly profileForm = this.forms.group({
+    name: ['', Validators.maxLength(255)],
+    language: this.forms.control<Language>('EN'),
+  });
+  protected readonly passwordForm = this.forms.group(
+    {
+      currentPassword: ['', Validators.required],
+      confirmPassword: ['', Validators.required],
+      password: ['', newPasswordValidators],
+    },
+    { validators: matchingPasswords },
+  );
 
   protected readonly cropSource = signal<ImageBitmap | null>(null);
   protected readonly appearance = inject(AppearanceService);
@@ -56,7 +66,8 @@ export class Settings {
     private translate: TranslateService,
   ) {
     userService.user$.pipe(takeUntilDestroyed()).subscribe((user) => {
-      this.user = user ? { ...user } : null;
+      this.user = user;
+      this.profileForm.reset({ name: user?.name ?? '', language: user?.language ?? 'EN' });
       this.legacyTheme.set(user?.theme ?? 'SYSTEM');
     });
     userService.image$.pipe(takeUntilDestroyed()).subscribe((image) => this.savedImage.set(image));
@@ -111,8 +122,8 @@ export class Settings {
   }
 
   saveProfileAction = async () => {
-    if (!this.user || this.cropSource()) return;
-    const user = this.user;
+    if (!this.user || this.cropSource() || this.profileForm.invalid || this.savingProfile()) return;
+    const user = { ...this.user, ...this.profileForm.getRawValue() };
     const selection = this.selection;
     const draft = this.draft();
     const choice = this.themeChoice();
@@ -138,10 +149,8 @@ export class Settings {
   };
 
   changePasswordAction = async () => {
-    if (this.password.newPassword !== this.password.confirmPassword) {
-      this.notification.info(this.translate.instant('base.passwords-no-match'));
-      return;
-    }
-    await this.userService.updatePassword(this.password.currentPassword, this.password.newPassword);
+    if (this.passwordForm.invalid) return;
+    const { currentPassword, password } = this.passwordForm.getRawValue();
+    await this.userService.updatePassword(currentPassword, password);
   };
 }
