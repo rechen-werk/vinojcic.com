@@ -20,8 +20,8 @@ details[app-disclosure] {
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-link);
-      outline-offset: -2px;
+      outline: var(--focus-width) solid var(--color-link);
+      outline-offset: calc(-1 * var(--focus-offset));
     }
 
     &::after {

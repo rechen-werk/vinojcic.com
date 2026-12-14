@@ -22,7 +22,7 @@ main {
 
 .empty-state {
   max-width: 32rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
+  padding: var(--space-panel-padding);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   background-color: var(--color-surface);

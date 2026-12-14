@@ -1,3 +1,12 @@
+:root {
+  --control-height: 2.75rem;
+  --control-radius: 0.5rem;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --space-panel-padding: clamp(1rem, 3vw, 1.5rem);
+  --space-control-gap: 0.75rem;
+}
+
 :root,
 .theme-preview {
   color-scheme: dark;
