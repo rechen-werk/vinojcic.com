@@ -6,10 +6,16 @@ pipeline {
     disableConcurrentBuilds()
   }
 
+  parameters {
+    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy the built image to Docker')
+    booleanParam(name: 'PULL_BASE_IMAGES', defaultValue: false, description: 'Pull updated Docker base images')
+    string(name: 'VERSION_PREFIX', defaultValue: '1.1', trim: true, description: 'Frontend version as major.minor')
+  }
+
   environment {
-    IMAGE_NAME = 'vinojcic-com-img'
-    CONTAINER_NAME = 'vinojcic-com'
-    VERSION = "1.1.${env.BUILD_NUMBER}"
+    IMAGE_NAME = "${env.VINO_WEB_IMAGE_NAME ?: 'vinojcic-com-img'}"
+    CONTAINER_NAME = "${env.VINO_WEB_CONTAINER_NAME ?: 'vinojcic-com'}"
+    HOST_PORT = "${env.VINO_WEB_HOST_PORT ?: '8082'}"
   }
 
   stages {
@@ -24,6 +30,13 @@ pipeline {
 
     stage('Build') {
       steps {
+        script {
+          def prefix = params.VERSION_PREFIX != null ? params.VERSION_PREFIX : '1.1'
+          if (!(prefix ==~ /[0-9]+\.[0-9]+/)) {
+            error 'VERSION_PREFIX must use major.minor, for example 1.1'
+          }
+          env.VERSION = "${prefix}.${env.BUILD_NUMBER}"
+        }
         sh '''
           version_file=src/environments/environment.prod.ts
           original="$(mktemp)"
@@ -31,23 +44,29 @@ pipeline {
           trap 'cp "$original" "$version_file"; rm -f "$original"' EXIT
 
           sed -i "s/version: .*/version: 'v${VERSION}',/" "$version_file"
-          docker build --build-arg PROFILE=prod -t "$IMAGE_NAME:$TAG" .
+          set --
+          if [ "${PULL_BASE_IMAGES:-false}" = true ]; then
+            set -- --pull
+          fi
+          docker build "$@" -t "$IMAGE_NAME:$TAG" .
         '''
       }
     }
 
     stage('Deploy') {
+      when {
+        expression { params.DEPLOY != false }
+      }
       steps {
         sh '''
-          existing="$(docker container ls -aq --filter "name=^/${CONTAINER_NAME}$")"
-          if [ -n "$existing" ]; then
+          if docker container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
             docker rm -f "$CONTAINER_NAME"
           fi
 
           docker run -d \\
             --name "$CONTAINER_NAME" \\
             --restart unless-stopped \\
-            -p 8082:80 \\
+            -p "$HOST_PORT:80" \\
             "$IMAGE_NAME:$TAG"
         '''
       }
@@ -56,7 +75,13 @@ pipeline {
 
   post {
     success {
-      echo "Deployed ${env.IMAGE_NAME}:${env.TAG} as ${env.CONTAINER_NAME}"
+      script {
+        if (params.DEPLOY != false) {
+          echo "Deployed ${env.IMAGE_NAME}:${env.TAG} as ${env.CONTAINER_NAME}"
+        } else {
+          echo "Built ${env.IMAGE_NAME}:${env.TAG} without deploying"
+        }
+      }
     }
     failure {
       echo 'Build or deploy failed'
