@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withXhr(), withInterceptors([csrfInterceptor])),
     provideTranslateService({
       fallbackLang: 'en',
-      loader: provideTranslateHttpLoader(),
+      loader: provideTranslateHttpLoader({ enforceLoading: true }),
     }),
   ],
 };

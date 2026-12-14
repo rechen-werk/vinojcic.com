@@ -99,6 +99,7 @@
   "admin-panel": {
     "invited-users": "Pozvani korisnici",
     "registered-users": "Registrirani korisnici",
+    "confirm-delete-user": "Izbrisati korisnika „{{username}}“?",
     "user-search": "Pretraži korisnike",
     "user-sort": "Sortiraj prema",
     "sort-account": "Korisničko ime ili e-pošta",

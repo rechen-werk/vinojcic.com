@@ -99,6 +99,7 @@
   "admin-panel": {
     "invited-users": "Invited users",
     "registered-users": "Registered users",
+    "confirm-delete-user": "Delete user “{{username}}”?",
     "user-search": "Search users",
     "user-sort": "Sort by",
     "sort-account": "Username or email",

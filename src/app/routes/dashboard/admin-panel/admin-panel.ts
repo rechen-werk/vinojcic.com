@@ -10,7 +10,7 @@ import { finalize, firstValueFrom, map, Subscription } from 'rxjs';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 import { Role } from '../../../../model/Role';
 import { ApiMessage } from '../../../../model/ApiMessage';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DeveloperTodos } from './developer-todos';
 import { AdminThemes } from './admin-themes';
 import { nonBlank } from '../../../forms/validators';
@@ -80,6 +80,7 @@ export class AdminPanel {
   constructor(
     private http: HttpClient,
     private notification: NotificationService,
+    private translate: TranslateService,
   ) {
     this.getUsers();
     this.getInvitedUsers();
@@ -206,7 +207,7 @@ export class AdminPanel {
   deleteUser(event: Event, username: string) {
     event.preventDefault();
     event.stopPropagation();
-    if (!confirm(`Delete user "${username}"?`)) return;
+    if (!confirm(this.translate.instant('admin-panel.confirm-delete-user', { username }))) return;
 
     this.http
       .delete<ApiMessage>(`${environment.API_BASE_URL}/admin/users/${username}`, { withCredentials: true })

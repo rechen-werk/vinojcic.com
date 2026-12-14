@@ -1,8 +1,10 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 import { userEvent } from 'vitest/browser';
+import de from '../../../../assets/i18n/de.json';
 import { environment } from '../../../../environments/environment';
 
 import { AdminPanel } from './admin-panel';
@@ -42,6 +44,28 @@ describe('AdminPanel', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('renders the user list labels and delete confirmation in the selected language', async () => {
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('de', de);
+    await firstValueFrom(translate.use('de'));
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const panel = host.querySelector('#admin-users')!;
+    expect(panel.textContent).toContain('Registrierte Benutzer');
+    expect(panel.textContent).toContain('Eingeladene Benutzer');
+    expect(panel.textContent).toContain('Seite 1 von 1 · 1 Treffer');
+    expect(panel.textContent).not.toContain('admin-panel.');
+
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    try {
+      panel.querySelector<HTMLButtonElement>('.user-summary button')!.click();
+      expect(confirm).toHaveBeenCalledWith('Benutzer „example“ löschen?');
+    } finally {
+      confirm.mockRestore();
+    }
   });
 
   it('assigns and removes a role through form controls without dragging', async () => {
