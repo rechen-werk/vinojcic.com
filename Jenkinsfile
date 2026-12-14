@@ -28,6 +28,18 @@ pipeline {
       }
     }
 
+    stage('Test') {
+      steps {
+        sh '''
+          set --
+          if [ "${PULL_BASE_IMAGES:-false}" = true ]; then
+            set -- --pull
+          fi
+          docker build "$@" --target test --build-arg "TEST_RUN_ID=$BUILD_TAG" .
+        '''
+      }
+    }
+
     stage('Build') {
       steps {
         script {
@@ -84,7 +96,7 @@ pipeline {
       }
     }
     failure {
-      echo 'Build or deploy failed'
+      echo 'Test, build or deploy failed'
     }
   }
 }
