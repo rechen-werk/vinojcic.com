@@ -10,7 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [AsyncPipe, TranslatePipe],
   standalone: true,
   templateUrl: './notification.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './notification.scss',
 })
 export class Notification {
