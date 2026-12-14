@@ -11,12 +11,33 @@
       <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200" />
       <label for="todo-description">{{ 'developer-todos.description' | translate }}</label>
       <textarea id="todo-description" name="description" [(ngModel)]="description" maxlength="5000" rows="4"></textarea>
+      <label for="todo-category">{{ 'developer-todos.category' | translate }}</label>
+      <input id="todo-category" name="category" [(ngModel)]="category" maxlength="80" />
+      <label for="todo-priority">{{ 'developer-todos.priority' | translate }}</label>
+      <select id="todo-priority" name="priority" [(ngModel)]="priority">
+        @for (option of priorities; track option) {
+          <option [value]="option">{{ 'developer-todos.priority-' + option | translate }}</option>
+        }
+      </select>
+      <label for="todo-status">{{ 'developer-todos.status' | translate }}</label>
+      <select id="todo-status" name="status" [(ngModel)]="status">
+        @for (option of statuses; track option) {
+          <option [value]="option">{{ 'developer-todos.status-' + option | translate }}</option>
+        }
+      </select>
       @if (conflictingTodo; as latest) {
         <p role="status">{{ 'developer-todos.conflict' | translate }}</p>
         <p>
           <strong>{{ 'developer-todos.latest' | translate }}:</strong> {{ latest.title }}
         </p>
         <p class="description">{{ latest.description }}</p>
+        <p>
+          {{ 'developer-todos.priority-' + latest.priority | translate }} ·
+          {{ 'developer-todos.status-' + latest.status | translate }}
+          @if (latest.category) {
+            · {{ latest.category }}
+          }
+        </p>
         <button type="button" (click)="reviewComplete()">
           {{ 'developer-todos.keep-draft' | translate }}
         </button>
@@ -31,13 +52,27 @@
     </fieldset>
   </form>
   @if (!loading && todos.length > 0) {
+    @let completed = completedCount;
+    <p>
+      {{ 'developer-todos.counts' | translate: { open: todos.length - completed, completed: completed } }}
+    </p>
     <div class="todo-filters" role="group" [attr.aria-label]="'developer-todos.filters' | translate">
       <label for="todo-status-filter">
         {{ 'developer-todos.status' | translate }}
         <select id="todo-status-filter" [(ngModel)]="statusFilter">
           <option value="all">{{ 'developer-todos.all' | translate }}</option>
-          <option value="open">{{ 'developer-todos.open-only' | translate }}</option>
-          <option value="completed">{{ 'developer-todos.completed-only' | translate }}</option>
+          @for (option of statuses; track option) {
+            <option [value]="option">{{ 'developer-todos.status-' + option | translate }}</option>
+          }
+        </select>
+      </label>
+      <label for="todo-priority-filter">
+        {{ 'developer-todos.priority' | translate }}
+        <select id="todo-priority-filter" [(ngModel)]="priorityFilter">
+          <option value="all">{{ 'developer-todos.all' | translate }}</option>
+          @for (option of priorities; track option) {
+            <option [value]="option">{{ 'developer-todos.priority-' + option | translate }}</option>
+          }
         </select>
       </label>
       <label for="todo-search">
@@ -52,16 +87,25 @@
   }
   <ul>
     @for (todo of filteredTodos; track todo.id) {
-      <li [class.completed]="todo.completed">
+      <li [class.completed]="todo.status === 'COMPLETED'">
         <h3>{{ todo.title }}</h3>
         <p class="description">{{ todo.description }}</p>
         <p>
-          {{ 'developer-todos.status' | translate }}:
-          {{ (todo.completed ? 'developer-todos.completed' : 'developer-todos.open') | translate }}
+          {{ 'developer-todos.priority-' + todo.priority | translate }} ·
+          {{ 'developer-todos.status-' + todo.status | translate }}
+          @if (todo.category) {
+            · {{ todo.category }}
+          }
+        </p>
+        <p>
+          {{ 'developer-todos.created' | translate }}:
+          <time [attr.datetime]="todo.createdAt">{{ todo.createdAt | date: 'yyyy-MM-dd HH:mm' }}</time>
+          · {{ 'developer-todos.updated' | translate }}:
+          <time [attr.datetime]="todo.updatedAt">{{ todo.updatedAt | date: 'yyyy-MM-dd HH:mm' }}</time>
         </p>
         <button type="button" (click)="edit(todo)" [disabled]="saving">{{ 'developer-todos.edit' | translate }}</button>
         <button type="button" (click)="toggle(todo)" [disabled]="saving">
-          {{ (todo.completed ? 'developer-todos.reopen' : 'developer-todos.complete') | translate }}
+          {{ (todo.status === 'COMPLETED' ? 'developer-todos.reopen' : 'developer-todos.complete') | translate }}
         </button>
       </li>
     } @empty {

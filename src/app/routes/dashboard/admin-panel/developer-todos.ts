@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -7,31 +8,45 @@ import { environment } from '../../../../environments/environment';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
 import { NotificationService } from '../../../components/notifications/NotificationService';
 
+const todoPriorities = ['LOW', 'MEDIUM', 'HIGH'] as const;
+const todoStatuses = ['OPEN', 'IN_PROGRESS', 'COMPLETED'] as const;
+type TodoPriority = (typeof todoPriorities)[number];
+type TodoStatus = (typeof todoStatuses)[number];
+
 interface DeveloperTodo {
   id: number;
   title: string;
   description: string;
-  completed: boolean;
+  status: TodoStatus;
+  priority: TodoPriority;
+  category: string;
+  createdAt: string;
+  updatedAt: string;
   version: number;
 }
 
 @Component({
   selector: 'app-developer-todos',
-  imports: [FormsModule, SubmitButton, TranslatePipe],
+  imports: [DatePipe, FormsModule, SubmitButton, TranslatePipe],
   templateUrl: './developer-todos.html',
   styleUrl: './developer-todos.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DeveloperTodos implements OnInit {
   todos: DeveloperTodo[] = [];
-  protected statusFilter: 'all' | 'open' | 'completed' = 'all';
+  protected readonly priorities = todoPriorities;
+  protected readonly statuses = todoStatuses;
+  protected statusFilter: 'all' | TodoStatus = 'all';
+  protected priorityFilter: 'all' | TodoPriority = 'all';
   protected searchQuery = '';
   title = '';
   description = '';
   editingId: number | null = null;
   protected conflictingTodo: DeveloperTodo | null = null;
   private editingVersion: number | null = null;
-  completed = false;
+  protected status: TodoStatus = 'OPEN';
+  protected priority: TodoPriority = 'MEDIUM';
+  protected category = '';
   loading = true;
   saving = false;
   private readonly url = `${environment.API_BASE_URL}/admin/developer-todos`;
@@ -45,14 +60,21 @@ export class DeveloperTodos implements OnInit {
   protected get filteredTodos(): DeveloperTodo[] {
     const query = this.searchQuery.trim().toLocaleLowerCase();
     return this.todos.filter((todo) => {
-      const matchesStatus = this.statusFilter === 'all' || todo.completed === (this.statusFilter === 'completed');
+      const matchesStatus = this.statusFilter === 'all' || todo.status === this.statusFilter;
+      const matchesPriority = this.priorityFilter === 'all' || todo.priority === this.priorityFilter;
       return (
         matchesStatus &&
+        matchesPriority &&
         (!query ||
           todo.title.toLocaleLowerCase().includes(query) ||
-          todo.description.toLocaleLowerCase().includes(query))
+          todo.description.toLocaleLowerCase().includes(query) ||
+          todo.category.toLocaleLowerCase().includes(query))
       );
     });
+  }
+
+  protected get completedCount(): number {
+    return this.todos.filter((todo) => todo.status === 'COMPLETED').length;
   }
 
   async ngOnInit() {
@@ -71,7 +93,9 @@ export class DeveloperTodos implements OnInit {
     this.conflictingTodo = null;
     this.title = todo.title;
     this.description = todo.description;
-    this.completed = todo.completed;
+    this.status = todo.status;
+    this.priority = todo.priority;
+    this.category = todo.category;
   }
 
   reset() {
@@ -80,13 +104,21 @@ export class DeveloperTodos implements OnInit {
     this.conflictingTodo = null;
     this.title = '';
     this.description = '';
-    this.completed = false;
+    this.status = 'OPEN';
+    this.priority = 'MEDIUM';
+    this.category = '';
   }
 
   save = async () => {
     if (this.saving || this.loading || this.conflictingTodo || !this.title.trim()) return;
     this.saving = true;
-    const input = { title: this.title.trim(), description: this.description, completed: this.completed };
+    const input = {
+      title: this.title.trim(),
+      description: this.description,
+      status: this.status,
+      priority: this.priority,
+      category: this.category.trim(),
+    };
     try {
       const saved = await firstValueFrom(
         this.editingId === null
@@ -118,14 +150,19 @@ export class DeveloperTodos implements OnInit {
       const saved = await firstValueFrom(
         this.http.put<DeveloperTodo>(
           `${this.url}/${todo.id}`,
-          { ...todo, completed: !todo.completed },
+          {
+            title: todo.title,
+            description: todo.description,
+            status: todo.status === 'COMPLETED' ? 'OPEN' : 'COMPLETED',
+            version: todo.version,
+          },
           { withCredentials: true },
         ),
       );
       this.todos = this.todos.map((item) => (item.id === saved.id ? saved : item));
       if (this.editingId === saved.id && this.editingVersion === todo.version) {
         this.editingVersion = saved.version;
-        this.completed = saved.completed;
+        if (this.status === todo.status) this.status = saved.status;
       }
     } catch (error) {
       if (!(await this.refreshAfterConflict(error, todo.id))) {
@@ -139,7 +176,6 @@ export class DeveloperTodos implements OnInit {
   protected reviewComplete() {
     if (this.conflictingTodo) {
       this.editingVersion = this.conflictingTodo.version;
-      this.completed = this.conflictingTodo.completed;
       this.conflictingTodo = null;
     }
   }
