@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from './header/header.component';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -8,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { UserService } from '../services/auth-service/user.service';
 import { AppearanceService } from '../services/appearance.service';
 import { parseLanguage } from '../model/Language';
-import { filter, map, withLatestFrom } from 'rxjs';
+import { catchError, combineLatest, distinctUntilChanged, EMPTY, filter, map, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -35,11 +36,21 @@ export class AppComponent {
     private readonly translate: TranslateService,
   ) {
     inject(AppearanceService);
-    this.userService.user$
-      .pipe(withLatestFrom(this.userService.loggedOutLanguage$), takeUntilDestroyed())
-      .subscribe(([user, guestLanguage]) => {
-        const language = parseLanguage(user?.language) ?? guestLanguage;
-        this.translate.use(language.toLowerCase());
+    const document = inject(DOCUMENT);
+    combineLatest([this.userService.user$, this.userService.loggedOutLanguage$])
+      .pipe(
+        map(([user, guestLanguage]) => (parseLanguage(user?.language) ?? guestLanguage).toLowerCase()),
+        distinctUntilChanged(),
+        switchMap((language) =>
+          this.translate.use(language).pipe(
+            map(() => language),
+            catchError(() => EMPTY),
+          ),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((language) => {
+        document.documentElement.lang = language;
       });
   }
 }

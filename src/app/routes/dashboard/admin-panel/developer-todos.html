@@ -1,38 +1,42 @@
 <section aria-labelledby="developer-todos-title">
-  <h2 id="developer-todos-title">Developer-Todos</h2>
-  <p>Gemeinsame Entwicklungsliste für Administratoren. Änderungen werden dauerhaft gespeichert.</p>
+  <h2 id="developer-todos-title">{{ 'developer-todos.title' | translate }}</h2>
+  <p>{{ 'developer-todos.intro' | translate }}</p>
   @if (loading) {
-    <p role="status">Todos werden geladen …</p>
+    <p role="status">{{ 'developer-todos.loading' | translate }}</p>
   }
   <form (ngSubmit)="save()" #todoForm="ngForm">
     <fieldset [disabled]="saving || loading">
-      <legend>{{ editingId === null ? 'Todo hinzufügen' : 'Todo bearbeiten' }}</legend>
-      <label for="todo-title">Titel</label>
+      <legend>{{ (editingId === null ? 'developer-todos.add' : 'developer-todos.edit-title') | translate }}</legend>
+      <label for="todo-title">{{ 'developer-todos.item-title' | translate }}</label>
       <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200" />
-      <label for="todo-description">Beschreibung</label>
+      <label for="todo-description">{{ 'developer-todos.description' | translate }}</label>
       <textarea id="todo-description" name="description" [(ngModel)]="description" maxlength="5000" rows="4"></textarea>
       <submit-button
-        text="Speichern"
+        [text]="'developer-todos.save' | translate"
         [action]="save"
         [disabled]="saving || loading || todoForm.invalid || !title.trim()" />
       @if (editingId !== null) {
-        <button type="button" (click)="reset()">Abbrechen</button>
+        <button type="button" (click)="reset()">{{ 'developer-todos.cancel' | translate }}</button>
       }
     </fieldset>
   </form>
   @if (!loading && todos.length > 0) {
-    <div class="todo-filters" role="group" aria-label="Todos filtern">
+    <div class="todo-filters" role="group" [attr.aria-label]="'developer-todos.filters' | translate">
       <label for="todo-status-filter">
-        Status
+        {{ 'developer-todos.status' | translate }}
         <select id="todo-status-filter" [(ngModel)]="statusFilter">
-          <option value="all">Alle Todos</option>
-          <option value="open">Nur offene</option>
-          <option value="completed">Nur erledigte</option>
+          <option value="all">{{ 'developer-todos.all' | translate }}</option>
+          <option value="open">{{ 'developer-todos.open-only' | translate }}</option>
+          <option value="completed">{{ 'developer-todos.completed-only' | translate }}</option>
         </select>
       </label>
       <label for="todo-search">
-        Suche
-        <input id="todo-search" type="search" [(ngModel)]="searchQuery" placeholder="Titel oder Beschreibung" />
+        {{ 'developer-todos.search' | translate }}
+        <input
+          id="todo-search"
+          type="search"
+          [(ngModel)]="searchQuery"
+          [placeholder]="'developer-todos.search-placeholder' | translate" />
       </label>
     </div>
   }
@@ -41,15 +45,20 @@
       <li [class.completed]="todo.completed">
         <h3>{{ todo.title }}</h3>
         <p class="description">{{ todo.description }}</p>
-        <p>Status: {{ todo.completed ? 'Erledigt' : 'Offen' }}</p>
-        <button type="button" (click)="edit(todo)" [disabled]="saving">Bearbeiten</button>
+        <p>
+          {{ 'developer-todos.status' | translate }}:
+          {{ (todo.completed ? 'developer-todos.completed' : 'developer-todos.open') | translate }}
+        </p>
+        <button type="button" (click)="edit(todo)" [disabled]="saving">{{ 'developer-todos.edit' | translate }}</button>
         <button type="button" (click)="toggle(todo)" [disabled]="saving">
-          {{ todo.completed ? 'Wieder öffnen' : 'Als erledigt markieren' }}
+          {{ (todo.completed ? 'developer-todos.reopen' : 'developer-todos.complete') | translate }}
         </button>
       </li>
     } @empty {
       @if (!loading) {
-        <li role="status">{{ todos.length ? 'Keine Todos passen zu den Filtern.' : 'Noch keine Todos vorhanden.' }}</li>
+        <li role="status">
+          {{ (todos.length ? 'developer-todos.no-matches' : 'developer-todos.empty') | translate }}
+        </li>
       }
     }
   </ul>

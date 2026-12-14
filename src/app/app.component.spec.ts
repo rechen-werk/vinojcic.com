@@ -81,6 +81,11 @@ describe('AppComponent', () => {
     TestBed.createComponent(AppComponent);
     const translate = TestBed.inject(TranslateService);
     expect(translate.getCurrentLang()).toBe('de');
+    expect(document.documentElement.lang).toBe('de');
+
+    loggedOutLanguage$.next('EN');
+    expect(translate.getCurrentLang()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
 
     user$.next({
       email: 'user@example.com',
@@ -92,9 +97,12 @@ describe('AppComponent', () => {
       uuid: 'example',
     });
     expect(translate.getCurrentLang()).toBe('hr');
+    expect(document.documentElement.lang).toBe('hr');
 
-    loggedOutLanguage$.next('EN');
+    loggedOutLanguage$.next('DE');
+    expect(translate.getCurrentLang()).toBe('hr');
     user$.next(null);
-    expect(translate.getCurrentLang()).toBe('en');
+    expect(translate.getCurrentLang()).toBe('de');
+    expect(document.documentElement.lang).toBe('de');
   });
 });

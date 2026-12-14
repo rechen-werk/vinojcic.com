@@ -40,10 +40,8 @@ export class UserService {
     const language = parseLanguage(value);
     if (!language) return;
 
-    const code = language.toLowerCase();
-    this.translate.use(code);
     this.loggedOutLanguageSubject.next(language);
-    localStorage.setItem('lang', code);
+    localStorage.setItem('lang', language.toLowerCase());
   }
 
   logout() {

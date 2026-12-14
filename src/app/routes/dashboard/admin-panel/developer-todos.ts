@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { SubmitButton } from '../../../components/submit-button/submit-button';
 import { NotificationService } from '../../../components/notifications/NotificationService';
@@ -15,7 +16,7 @@ interface DeveloperTodo {
 
 @Component({
   selector: 'app-developer-todos',
-  imports: [FormsModule, SubmitButton],
+  imports: [FormsModule, SubmitButton, TranslatePipe],
   templateUrl: './developer-todos.html',
   styleUrl: './developer-todos.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -35,6 +36,7 @@ export class DeveloperTodos implements OnInit {
   constructor(
     private readonly http: HttpClient,
     private readonly notification: NotificationService,
+    private readonly translate: TranslateService,
   ) {}
 
   protected get filteredTodos(): DeveloperTodo[] {
@@ -54,7 +56,7 @@ export class DeveloperTodos implements OnInit {
     try {
       this.todos = await firstValueFrom(this.http.get<DeveloperTodo[]>(this.url, { withCredentials: true }));
     } catch {
-      this.notification.error('Die Developer-Todos konnten nicht geladen werden.');
+      this.notification.error(this.translate.instant('developer-todos.load-error'));
     } finally {
       this.loading = false;
     }
@@ -90,7 +92,7 @@ export class DeveloperTodos implements OnInit {
           : this.todos.map((todo) => (todo.id === saved.id ? saved : todo));
       this.reset();
     } catch {
-      this.notification.error('Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten.');
+      this.notification.error(this.translate.instant('developer-todos.save-error'));
     } finally {
       this.saving = false;
     }
@@ -110,7 +112,7 @@ export class DeveloperTodos implements OnInit {
       this.todos = this.todos.map((item) => (item.id === saved.id ? saved : item));
       if (this.editingId === saved.id) this.completed = saved.completed;
     } catch {
-      this.notification.error('Der Status konnte nicht gespeichert werden.');
+      this.notification.error(this.translate.instant('developer-todos.status-error'));
     } finally {
       this.saving = false;
     }
