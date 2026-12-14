@@ -210,7 +210,10 @@
     "empty": "Još nema zadataka.",
     "load-error": "Zadaci se nisu mogli učitati.",
     "save-error": "Spremanje nije uspjelo. Uneseni podaci ostaju u obrascu.",
-    "status-error": "Status se nije mogao spremiti."
+    "status-error": "Status se nije mogao spremiti.",
+    "conflict": "Zadatak je u međuvremenu promijenjen. Prije spremanja provjeri najnoviju verziju.",
+    "latest": "Najnovija verzija",
+    "keep-draft": "Zadrži moj nacrt za sljedeće spremanje"
   },
   "contact": {
     "success-message": "Hvala za poruku! Javit ću se uskoro.",

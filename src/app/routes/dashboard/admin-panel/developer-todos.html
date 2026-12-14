@@ -11,10 +11,20 @@
       <input id="todo-title" name="title" [(ngModel)]="title" required maxlength="200" />
       <label for="todo-description">{{ 'developer-todos.description' | translate }}</label>
       <textarea id="todo-description" name="description" [(ngModel)]="description" maxlength="5000" rows="4"></textarea>
+      @if (conflictingTodo; as latest) {
+        <p role="status">{{ 'developer-todos.conflict' | translate }}</p>
+        <p>
+          <strong>{{ 'developer-todos.latest' | translate }}:</strong> {{ latest.title }}
+        </p>
+        <p class="description">{{ latest.description }}</p>
+        <button type="button" (click)="reviewComplete()">
+          {{ 'developer-todos.keep-draft' | translate }}
+        </button>
+      }
       <submit-button
         [text]="'developer-todos.save' | translate"
         [action]="save"
-        [disabled]="saving || loading || todoForm.invalid || !title.trim()" />
+        [disabled]="saving || loading || !!conflictingTodo || todoForm.invalid || !title.trim()" />
       @if (editingId !== null) {
         <button type="button" (click)="reset()">{{ 'developer-todos.cancel' | translate }}</button>
       }

@@ -209,7 +209,10 @@
     "empty": "Noch keine Todos vorhanden.",
     "load-error": "Die Developer-Todos konnten nicht geladen werden.",
     "save-error": "Speichern fehlgeschlagen. Deine Eingaben bleiben erhalten.",
-    "status-error": "Der Status konnte nicht gespeichert werden."
+    "status-error": "Der Status konnte nicht gespeichert werden.",
+    "conflict": "Der Eintrag wurde inzwischen geändert. Prüfe die aktuelle Fassung vor dem Speichern.",
+    "latest": "Aktuelle Fassung",
+    "keep-draft": "Eigenen Entwurf für den nächsten Speicherversuch behalten"
   },
   "contact": {
     "success-message": "Danke für deine Nachricht! Ich melde mich in kürze.",

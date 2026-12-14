@@ -209,7 +209,10 @@
     "empty": "There are no backlog items yet.",
     "load-error": "The backlog could not be loaded.",
     "save-error": "Could not save. Your changes are still in the form.",
-    "status-error": "The status could not be saved."
+    "status-error": "The status could not be saved.",
+    "conflict": "This item has changed. Check the latest version before saving.",
+    "latest": "Latest version",
+    "keep-draft": "Keep my draft for the next save"
   },
   "contact": {
     "success-message": "Thank you for your message! I will get back to you shortly.",
