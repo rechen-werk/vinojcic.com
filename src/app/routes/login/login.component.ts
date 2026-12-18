@@ -1,5 +1,4 @@
-import { Component, OnInit, ViewChild, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -19,9 +18,7 @@ import { DialogService } from '../../components/dialogs/DialogService';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: 'login.component.scss',
 })
-export class LoginComponent implements OnInit {
-  private readonly destroyRef = inject(DestroyRef);
-
+export class LoginComponent {
   constructor(
     private http: HttpClient,
     private userService: UserService,
@@ -52,17 +49,6 @@ export class LoginComponent implements OnInit {
       this.notification.apiError(err);
     }
   };
-
-  ngOnInit(): void {
-    this.userService
-      .isUserRegistered()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((registered) => {
-        if (registered) {
-          this.router.navigateByUrl('/dashboard');
-        }
-      });
-  }
 
   openForgotPassword(trigger: HTMLElement): void {
     this.dialog.openComponent(ForgotPassword, { title: this.translate.instant('forgot-password.title'), trigger });

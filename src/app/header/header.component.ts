@@ -39,10 +39,12 @@ export class HeaderComponent {
       .pipe(map((state) => state.matches)),
     { requireSync: true },
   );
-  protected readonly navigationLinks = [
-    { path: '/contact', label: 'header.contact' },
-    { path: '/login', label: 'header.dashboard' },
-  ];
+  protected get navigationLinks() {
+    return [
+      { path: '/contact', label: 'header.contact' },
+      { path: this.currentUser ? '/dashboard' : '/login', label: 'header.dashboard' },
+    ];
+  }
   protected readonly menuPositions: ConnectedPosition[] = [
     { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 8 },
     { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -8 },

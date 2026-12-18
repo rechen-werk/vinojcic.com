@@ -85,6 +85,7 @@ describe('HeaderComponent', () => {
     fixture.detectChanges();
 
     const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('nav a[href="/dashboard"]')).not.toBeNull();
     const trigger = host.querySelector<HTMLButtonElement>('#header-account-trigger')!;
     trigger.focus();
     await userEvent.keyboard('{Enter}');
@@ -113,6 +114,7 @@ describe('HeaderComponent', () => {
     await userEvent.keyboard('{Enter}');
 
     const drawer = page.getByRole('dialog', { name: 'vinojcic.com' });
+    await expect.element(drawer.getByRole('link', { name: 'header.dashboard' })).toHaveAttribute('href', '/login');
     await expect.element(drawer.getByRole('link', { name: 'header.contact' })).toBeVisible();
     expect(document.activeElement).toBe(drawer.getByRole('button', { name: 'base.close' }).element());
 
@@ -146,6 +148,7 @@ describe('HeaderComponent', () => {
     expect(fixture.nativeElement.querySelector('.profile-picture')).toBeNull();
 
     const drawer = page.getByRole('dialog', { name: 'vinojcic.com' });
+    await expect.element(drawer.getByRole('link', { name: 'header.dashboard' })).toHaveAttribute('href', '/dashboard');
     await expect.element(drawer.getByRole('button', { name: 'base.language' })).not.toBeInTheDocument();
     const settings = drawer.getByRole('link', { name: 'header.userSettings' });
     await settings.click();

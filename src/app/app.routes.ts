@@ -3,6 +3,7 @@ import { HomeComponent } from './routes/home/home.component';
 import { RoleGuard } from '../services/guards/RoleGuard';
 import { RegisteredGuard } from '../services/guards/RegisteredGuard';
 import { UUIDGuard } from '../services/guards/UUIDGuard';
+import { guestGuard } from '../services/guards/GuestGuard';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -17,6 +18,7 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./routes/login/login.component').then((module) => module.LoginComponent),
+    canActivate: [guestGuard],
   },
   {
     path: 'dashboard',
