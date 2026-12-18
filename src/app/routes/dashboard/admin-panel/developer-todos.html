@@ -7,19 +7,20 @@
   <form (ngSubmit)="todoSubmit.run()" [formGroup]="todoForm">
     <fieldset [disabled]="saving || loading">
       <legend>{{ (editingId === null ? 'developer-todos.add' : 'developer-todos.edit-title') | translate }}</legend>
-      <label for="todo-title">{{ 'developer-todos.item-title' | translate }}</label>
-      <input
-        id="todo-title"
-        formControlName="title"
-        required
-        maxlength="200"
-        [attr.aria-invalid]="todoForm.controls.title.touched && todoForm.controls.title.invalid"
-        [attr.aria-describedby]="
-          todoForm.controls.title.touched && todoForm.controls.title.invalid ? 'todo-title-error' : null
-        " />
-      @if (todoForm.controls.title.touched && todoForm.controls.title.invalid) {
-        <small id="todo-title-error">{{ 'base.required-field' | translate }}</small>
-      }
+      <div>
+        @let titleInvalid = todoForm.controls.title.touched && todoForm.controls.title.invalid;
+        <label for="todo-title">{{ 'developer-todos.item-title' | translate }}</label>
+        <input
+          id="todo-title"
+          formControlName="title"
+          required
+          maxlength="200"
+          [attr.aria-invalid]="titleInvalid"
+          [attr.aria-describedby]="titleInvalid ? 'todo-title-error' : null" />
+        @if (titleInvalid) {
+          <small id="todo-title-error" class="field-message">{{ 'base.required-field' | translate }}</small>
+        }
+      </div>
       <label for="todo-description">{{ 'developer-todos.description' | translate }}</label>
       <textarea id="todo-description" formControlName="description" maxlength="5000" rows="4"></textarea>
       <label for="todo-category">{{ 'developer-todos.category' | translate }}</label>
@@ -68,7 +69,7 @@
     <p>
       {{ 'developer-todos.counts' | translate: { open: todos.length - completed, completed: completed } }}
     </p>
-    <div class="todo-filters" role="group" [attr.aria-label]="'developer-todos.filters' | translate">
+    <div class="form-row todo-filters" role="group" [attr.aria-label]="'developer-todos.filters' | translate">
       <label for="todo-status-filter">
         {{ 'developer-todos.status' | translate }}
         <select id="todo-status-filter" [(ngModel)]="statusFilter">

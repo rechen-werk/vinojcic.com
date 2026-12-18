@@ -43,7 +43,7 @@ html {
   }
 
   p,
-  a,
+  a:where(:not(.button)),
   tr {
     margin-bottom: 6px;
   }

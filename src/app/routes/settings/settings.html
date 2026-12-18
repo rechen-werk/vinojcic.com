@@ -10,7 +10,7 @@
           } @else {
             <span class="avatar default-avatar" aria-hidden="true"></span>
           }
-          <div class="avatar-actions">
+          <div class="form-row avatar-actions">
             <button type="button" (click)="profileImageInput.click()">
               {{ 'settings.change-picture' | translate }}
             </button>
@@ -93,7 +93,7 @@
             formControlName="password"
             aria-describedby="new-password-help"
             [attr.aria-invalid]="passwordForm.controls.password.touched && passwordForm.controls.password.invalid" />
-          <small id="new-password-help">{{ 'base.password-length' | translate }}</small>
+          <small id="new-password-help" class="field-message">{{ 'base.password-length' | translate }}</small>
         </div>
         <div>
           <label for="confirmPassword">{{ 'settings.confirm-password' | translate }}</label>
@@ -111,7 +111,7 @@
               passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')
             " />
           @if (passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')) {
-            <small id="password-mismatch">{{ 'base.passwords-no-match' | translate }}</small>
+            <small id="password-mismatch" class="field-message">{{ 'base.passwords-no-match' | translate }}</small>
           }
         </div>
         <submit-button
@@ -121,7 +121,7 @@
           [disabled]="passwordForm.invalid" />
       </form>
     </details>
-    <div class="settings-actions">
+    <div class="form-row settings-actions">
       @if (savingProfile()) {
         <button type="button" class="button--ghost" disabled>{{ 'settings.cancel' | translate }}</button>
       } @else {

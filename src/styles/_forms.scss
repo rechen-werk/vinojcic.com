@@ -53,7 +53,8 @@
   color: var(--color-text);
   background-color: var(--color-surface);
 
-  :where(form) > & {
+  :where(form) > &:where(:not(:has(+ .field-message))),
+  :where(form) > & + :where(.field-message) {
     margin-block-end: clamp(0.625rem, 0.54rem + 0.35vw, 0.875rem);
   }
 
@@ -76,11 +77,48 @@
 
   &:where(:user-invalid, [aria-invalid='true']) {
     border-color: var(--color-danger);
+    box-shadow:
+      0 0 0 1px var(--color-surface),
+      0 0 0 2px var(--color-danger);
+
+    &:focus-visible {
+      outline-offset: calc(var(--focus-offset) + 2px);
+    }
   }
 
   &:where([readonly], :disabled) {
     background-color: var(--color-site-chrome);
   }
+}
+
+:where(.form-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+
+  > :where(label) {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    margin: 0;
+
+    > :where(input, select) {
+      margin-block-start: 0;
+    }
+  }
+}
+
+:where(.field-message) {
+  display: block;
+  margin-block-start: 0.375rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+:where(:user-invalid, [aria-invalid='true']) + :where(.field-message) {
+  color: var(--color-danger-text);
 }
 
 :where(textarea) {

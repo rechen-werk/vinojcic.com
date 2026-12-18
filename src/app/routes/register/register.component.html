@@ -14,7 +14,7 @@
       aria-describedby="password-length"
       [attr.aria-invalid]="registerForm.controls.password.touched && registerForm.controls.password.invalid"
       required />
-    <small id="password-length">{{ 'base.password-length' | translate }}</small>
+    <small id="password-length" class="field-message">{{ 'base.password-length' | translate }}</small>
     <label for="confirmPassword">{{ 'base.repeat-password' | translate }}: </label>
     <input
       type="password"
@@ -29,7 +29,7 @@
       [attr.aria-invalid]="registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')"
       required />
     @if (registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')) {
-      <small id="password-mismatch">{{ 'base.passwords-no-match' | translate }}</small>
+      <small id="password-mismatch" class="field-message">{{ 'base.passwords-no-match' | translate }}</small>
     }
     <submit-button
       #registerSubmit

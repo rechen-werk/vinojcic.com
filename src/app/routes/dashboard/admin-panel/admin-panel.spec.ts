@@ -10,7 +10,9 @@ import { environment } from '../../../../environments/environment';
 import { AdminPanel } from './admin-panel';
 
 describe('AdminPanel', () => {
-  const user = { name: 'Example User', username: 'example', roles: [] as string[] };
+  const user = { name: 'Example User', account: 'example', invited: false, roles: [] as string[] };
+  const invitation = { name: 'Example Invite', account: 'invite@example.com', invited: true, roles: [] as string[] };
+  const usersUrl = `${environment.API_BASE_URL}/admin/users`;
   let component: AdminPanel;
   let fixture: ComponentFixture<AdminPanel>;
 
@@ -25,13 +27,12 @@ describe('AdminPanel', () => {
     fixture.detectChanges();
 
     const http = TestBed.inject(HttpTestingController);
-    for (const resource of ['users/list', 'users/list-invited', 'roles/list', 'developer-todos']) {
+    for (const resource of ['users', 'roles/list', 'developer-todos']) {
       const request = http.expectOne((req) => req.url === `${environment.API_BASE_URL}/admin/${resource}`);
-      if (resource === 'users/list') {
+      if (resource === 'users') {
         expect(request.request.params.get('page')).toBe('0');
+        expect(request.request.params.get('scope')).toBe('ALL');
         request.flush({ items: [user], total: 1 });
-      } else if (resource === 'users/list-invited') {
-        request.flush({ items: [], total: 0 });
       } else if (resource === 'roles/list') {
         request.flush([{ name: 'EDITOR', deletable: true }]);
       } else {
@@ -46,6 +47,59 @@ describe('AdminPanel', () => {
     expect(component).toBeTruthy();
   });
 
+  it('renders one mixed list and keeps the filters when paging', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const form = host.querySelector<HTMLFormElement>('.user-filter')!;
+    const search = form.querySelector<HTMLInputElement>('input[type="search"]')!;
+    const sort = form.querySelector<HTMLSelectElement>('[formControlName="sort"]')!;
+    const scope = form.querySelector<HTMLSelectElement>('[formControlName="scope"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const http = TestBed.inject(HttpTestingController);
+    const cards = () => [...host.querySelectorAll('#admin-users .list > .user-card')];
+
+    await userEvent.fill(search, ' example ');
+    await userEvent.selectOptions(sort, 'NAME');
+    await userEvent.click(submit);
+
+    const firstPage = http.expectOne((req) => req.url === usersUrl);
+    expect(firstPage.request.params.get('query')).toBe('example');
+    expect(firstPage.request.params.get('sort')).toBe('NAME');
+    expect(firstPage.request.params.get('page')).toBe('0');
+    expect(firstPage.request.params.get('scope')).toBe('ALL');
+    firstPage.flush({ items: [invitation, user], total: 21 });
+    fixture.detectChanges();
+
+    expect(cards().map((card) => card.querySelector('h3')?.textContent)).toEqual([invitation.name, user.name]);
+    expect(cards()[0].classList.contains('user-card--invited')).toBe(true);
+    expect(cards()[0].querySelector('button')).toBeNull();
+    expect(cards()[1].querySelector('.user-summary button')).not.toBeNull();
+
+    await userEvent.click(host.querySelector<HTMLButtonElement>('.user-list-pagination button:last-child')!);
+    const nextPage = http.expectOne((req) => req.url === usersUrl);
+    expect(nextPage.request.params.get('page')).toBe('1');
+    expect(nextPage.request.params.get('query')).toBe('example');
+    expect(nextPage.request.params.get('sort')).toBe('NAME');
+    expect(nextPage.request.params.get('scope')).toBe('ALL');
+    nextPage.flush({ items: [user], total: 21 });
+
+    for (const [selection, entry] of [
+      ['INVITED', invitation],
+      ['REGISTERED', user],
+    ] as const) {
+      await userEvent.selectOptions(scope, selection);
+      await userEvent.click(submit);
+      const request = http.expectOne((req) => req.url === usersUrl);
+      expect(request.request.params.get('scope')).toBe(selection);
+      expect(request.request.params.get('page')).toBe('0');
+      request.flush({ items: [entry], total: 1 });
+      fixture.detectChanges();
+      expect(cards().map((card) => card.querySelector('h3')?.textContent)).toEqual([entry.name]);
+    }
+  });
+
   it('renders the user list labels and delete confirmation in the selected language', async () => {
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('de', de);
@@ -54,8 +108,9 @@ describe('AdminPanel', () => {
 
     const host: HTMLElement = fixture.nativeElement;
     const panel = host.querySelector('#admin-users')!;
-    expect(panel.textContent).toContain('Registrierte Benutzer');
-    expect(panel.textContent).toContain('Eingeladene Benutzer');
+    expect(panel.textContent).toContain('Benutzerstatus');
+    expect(panel.textContent).toContain('Registriert');
+    expect(panel.textContent).toContain('Eingeladen');
     expect(panel.textContent).toContain('Seite 1 von 1 · 1 Treffer');
     expect(panel.textContent).not.toContain('admin-panel.');
 
@@ -89,22 +144,18 @@ describe('AdminPanel', () => {
     await userEvent.keyboard('{Enter}');
 
     const assign = http.expectOne(`${environment.API_BASE_URL}/admin/users/assign-role`);
-    expect(assign.request.body).toEqual({ username: user.username, role: 'EDITOR' });
+    expect(assign.request.body).toEqual({ username: user.account, role: 'EDITOR' });
     assign.flush(null);
-    http
-      .expectOne((req) => req.url === `${environment.API_BASE_URL}/admin/users/list`)
-      .flush({ items: [{ ...user, roles: ['EDITOR'] }], total: 1 });
+    http.expectOne((req) => req.url === usersUrl).flush({ items: [{ ...user, roles: ['EDITOR'] }], total: 1 });
     fixture.detectChanges();
 
-    const remove = host.querySelector<HTMLButtonElement>('.role-chip button')!;
+    const remove = host.querySelector<HTMLButtonElement>('.roles .chip button')!;
     expect(remove.getAttribute('aria-label')).toBeTruthy();
     remove.focus();
     await userEvent.keyboard('{Enter}');
     const removal = http.expectOne(`${environment.API_BASE_URL}/admin/users/remove-role`);
-    expect(removal.request.body).toEqual({ username: user.username, role: 'EDITOR' });
+    expect(removal.request.body).toEqual({ username: user.account, role: 'EDITOR' });
     removal.flush(null);
-    http
-      .expectOne((req) => req.url === `${environment.API_BASE_URL}/admin/users/list`)
-      .flush({ items: [user], total: 1 });
+    http.expectOne((req) => req.url === usersUrl).flush({ items: [user], total: 1 });
   });
 });

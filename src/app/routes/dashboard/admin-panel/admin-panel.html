@@ -37,122 +37,171 @@
   <div id="admin-users" class="panel" role="region" aria-labelledby="admin-users-heading" tabindex="0">
     <h2 id="admin-users-heading">{{ 'admin-panel.users' | translate }}</h2>
     <form class="panel-form invite-form" [formGroup]="inviteForm" (ngSubmit)="inviteSubmit.run()">
-      <input
-        type="text"
-        id="name"
-        formControlName="name"
-        [attr.aria-label]="'base.name' | translate"
-        placeholder="{{ 'admin-panel.mustermann' | translate }}"
-        maxlength="255"
-        [attr.aria-invalid]="inviteForm.controls.name.touched && inviteForm.controls.name.invalid"
-        [attr.aria-describedby]="
-          inviteForm.controls.name.touched && inviteForm.controls.name.invalid ? 'invite-name-error' : null
-        "
-        required />
-      @if (inviteForm.controls.name.touched && inviteForm.controls.name.invalid) {
-        <small id="invite-name-error">{{ 'base.required-field' | translate }}</small>
-      }
-      <input
-        type="email"
-        id="invite-email"
-        formControlName="email"
-        [attr.aria-label]="'base.email' | translate"
-        placeholder="{{ 'admin-panel.mustermail' | translate }}"
-        maxlength="255"
-        [attr.aria-invalid]="inviteForm.controls.email.touched && inviteForm.controls.email.invalid"
-        [attr.aria-describedby]="
-          inviteForm.controls.email.touched && inviteForm.controls.email.invalid ? 'invite-email-error' : null
-        "
-        required />
-      @if (inviteForm.controls.email.touched && inviteForm.controls.email.invalid) {
-        <small id="invite-email-error">{{ 'base.valid-email-required' | translate }}</small>
-      }
+      <div class="form-field">
+        @let nameInvalid = inviteForm.controls.name.touched && inviteForm.controls.name.invalid;
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          [attr.aria-label]="'base.name' | translate"
+          placeholder="{{ 'admin-panel.mustermann' | translate }}"
+          maxlength="255"
+          [attr.aria-invalid]="nameInvalid"
+          [attr.aria-describedby]="nameInvalid ? 'invite-name-error' : null"
+          required />
+        @if (nameInvalid) {
+          <small id="invite-name-error" class="field-message">{{ 'base.required-field' | translate }}</small>
+        }
+      </div>
+      <div class="form-field">
+        @let emailInvalid = inviteForm.controls.email.touched && inviteForm.controls.email.invalid;
+        <input
+          type="email"
+          id="invite-email"
+          formControlName="email"
+          [attr.aria-label]="'base.email' | translate"
+          placeholder="{{ 'admin-panel.mustermail' | translate }}"
+          maxlength="255"
+          [attr.aria-invalid]="emailInvalid"
+          [attr.aria-describedby]="emailInvalid ? 'invite-email-error' : null"
+          required />
+        @if (emailInvalid) {
+          <small id="invite-email-error" class="field-message">{{ 'base.valid-email-required' | translate }}</small>
+        }
+      </div>
       <submit-button
         #inviteSubmit
         [text]="'admin-panel.invite' | translate"
         [action]="inviteUserAction"
         [disabled]="inviteForm.invalid" />
     </form>
-    <h3>{{ 'admin-panel.invited-users' | translate }}</h3>
-    <ng-container *ngTemplateOutlet="userListControls; context: { $implicit: invitedUsers }" />
-    @if (invitedUsers.items.length > 0) {
-      <div class="list invite-list">
-        @for (user of invitedUsers.items; track user.email) {
-          <div class="panel-entry invite-card">
-            <div>
-              <strong>{{ user.name }}</strong>
-              <span>{{ user.email }}</span>
-            </div>
-          </div>
-        }
+    <form class="panel-form form-row user-filter" [formGroup]="userFilter" (ngSubmit)="applyUserFilter()">
+      <div class="user-filter-fields">
+        <label>
+          {{ 'admin-panel.user-search' | translate }}
+          <input type="search" formControlName="query" maxlength="255" />
+        </label>
+        <div class="user-filter-options">
+          <label>
+            {{ 'admin-panel.user-sort' | translate }}
+            <select formControlName="sort">
+              <option value="ACCOUNT">{{ 'admin-panel.sort-account' | translate }}</option>
+              <option value="NAME">{{ 'admin-panel.sort-name' | translate }}</option>
+            </select>
+          </label>
+          <label>
+            {{ 'admin-panel.user-scope' | translate }}
+            <select formControlName="scope">
+              <option value="ALL">{{ 'admin-panel.user-scope-all' | translate }}</option>
+              <option value="INVITED">{{ 'admin-panel.user-scope-invited' | translate }}</option>
+              <option value="REGISTERED">{{ 'admin-panel.user-scope-registered' | translate }}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="button--compact">{{ 'admin-panel.apply-user-filter' | translate }}</button>
+    </form>
+    <p class="user-list-status" role="status">
+      @if (users.loading) {
+        {{ 'admin-panel.loading-users' | translate }}
+      } @else {
+        {{
+          'admin-panel.user-page' | translate: { page: users.page + 1, pages: users.lastPage + 1, total: users.total }
+        }}
+      }
+    </p>
+    @if (users.lastPage > 0) {
+      <div class="panel-form form-row user-list-pagination">
+        <button type="button" [disabled]="users.loading || users.page === 0" (click)="loadUserList(users.page - 1)">
+          {{ 'admin-panel.previous-page' | translate }}
+        </button>
+        <button
+          type="button"
+          [disabled]="users.loading || users.page === users.lastPage"
+          (click)="loadUserList(users.page + 1)">
+          {{ 'admin-panel.next-page' | translate }}
+        </button>
       </div>
     }
-    <h3>{{ 'admin-panel.registered-users' | translate }}</h3>
-    <ng-container *ngTemplateOutlet="userListControls; context: { $implicit: users }" />
-    <div class="list">
-      @for (user of users.items; track user.username) {
-        <details class="panel-entry user-card" (dragover)="allowDrop($event)" (drop)="dropRole($event, user.username)">
-          <summary class="user-summary">
-            <div class="user-info">
-              <h3>{{ user.name }}</h3>
-              <span>{{ user.username }}</span>
-            </div>
-            <button type="button" class="button--danger button--compact" (click)="deleteUser($event, user.username)">
-              {{ 'base.delete' | translate }}
-            </button>
-          </summary>
-          <div class="roles">
-            @for (role of user.roles; track role) {
-              <div class="panel-entry role-chip">
-                <span>{{ role }}</span>
-                <button
-                  type="button"
-                  class="button--icon button--compact"
-                  [attr.aria-label]="'admin-panel.remove-role' | translate: { role: role }"
-                  (click)="removeRoleFromUser(user.username, role)">
-                  ✕
-                </button>
+    <div class="list user-list">
+      @for (user of users.items; track (user.invited ? 'invite:' : 'user:') + user.account) {
+        @if (user.invited) {
+          <article class="panel-entry user-card user-card--invited">
+            <div class="user-summary">
+              <div class="user-info">
+                <h3>{{ user.name }}</h3>
+                <span>{{ user.account }}</span>
               </div>
-            }
-          </div>
-          <form
-            class="panel-form"
-            #roleForm="ngForm"
-            (ngSubmit)="assignRole(user.username, roleForm.value.role, roleForm)">
-            <label>
-              {{ 'admin-panel.select-role' | translate }}
-              <select name="role" [ngModel]="''" required>
-                <option value="" disabled>{{ 'admin-panel.select-role' | translate }}</option>
-                @for (role of roles; track role.name) {
-                  @if (!user.roles.includes(role.name)) {
-                    <option [value]="role.name">{{ role.name }}</option>
+              <small>{{ 'admin-panel.user-scope-invited' | translate }}</small>
+            </div>
+          </article>
+        } @else {
+          <details class="panel-entry user-card" (dragover)="allowDrop($event)" (drop)="dropRole($event, user.account)">
+            <summary class="user-summary">
+              <div class="user-info">
+                <h3>{{ user.name }}</h3>
+                <span>{{ user.account }}</span>
+              </div>
+              <button type="button" class="button--danger button--compact" (click)="deleteUser($event, user.account)">
+                {{ 'base.delete' | translate }}
+              </button>
+            </summary>
+            <div class="roles">
+              @for (role of user.roles; track role) {
+                <div class="chip">
+                  <span>{{ role }}</span>
+                  <button
+                    type="button"
+                    class="button--icon button--compact"
+                    [attr.aria-label]="'admin-panel.remove-role' | translate: { role: role }"
+                    (click)="removeRoleFromUser(user.account, role)">
+                    ✕
+                  </button>
+                </div>
+              }
+            </div>
+            <form
+              class="form-row role-assignment"
+              #roleForm="ngForm"
+              (ngSubmit)="assignRole(user.account, roleForm.value.role, roleForm)">
+              <label>
+                {{ 'admin-panel.select-role' | translate }}
+                <select name="role" [ngModel]="''" required>
+                  <option value="" disabled>{{ 'admin-panel.select-role' | translate }}</option>
+                  @for (role of roles; track role.name) {
+                    @if (!user.roles.includes(role.name)) {
+                      <option [value]="role.name">{{ role.name }}</option>
+                    }
                   }
-                }
-              </select>
-            </label>
-            <button type="submit" [disabled]="roleForm.invalid || assigningRoles.has(user.username)">
-              {{ 'admin-panel.add-role' | translate }}
-            </button>
-          </form>
-        </details>
+                </select>
+              </label>
+              <button type="submit" [disabled]="roleForm.invalid || assigningRoles.has(user.account)">
+                {{ 'admin-panel.add-role' | translate }}
+              </button>
+            </form>
+          </details>
+        }
       }
     </div>
   </div>
   <div id="admin-roles" class="panel" role="region" aria-labelledby="admin-roles-heading" tabindex="0">
     <h2 id="admin-roles-heading">{{ 'admin-panel.roles' | translate }}</h2>
     <form class="panel-form create-role-form" (submit)="$event.preventDefault(); roleSubmit.run()">
-      <input
-        type="text"
-        [formControl]="roleName"
-        [attr.aria-label]="'admin-panel.new-role-name' | translate"
-        placeholder="{{ 'admin-panel.new-role-name' | translate }}"
-        maxlength="255"
-        [attr.aria-invalid]="roleName.touched && roleName.invalid"
-        [attr.aria-describedby]="roleName.touched && roleName.invalid ? 'create-role-error' : null"
-        required />
-      @if (roleName.touched && roleName.invalid) {
-        <small id="create-role-error">{{ 'base.required-field' | translate }}</small>
-      }
+      <div class="form-field">
+        @let roleInvalid = roleName.touched && roleName.invalid;
+        <input
+          type="text"
+          [formControl]="roleName"
+          [attr.aria-label]="'admin-panel.new-role-name' | translate"
+          placeholder="{{ 'admin-panel.new-role-name' | translate }}"
+          maxlength="255"
+          [attr.aria-invalid]="roleInvalid"
+          [attr.aria-describedby]="roleInvalid ? 'create-role-error' : null"
+          required />
+        @if (roleInvalid) {
+          <small id="create-role-error" class="field-message">{{ 'base.required-field' | translate }}</small>
+        }
+      </div>
       <submit-button
         #roleSubmit
         [text]="'admin-panel.create-role' | translate"
@@ -184,42 +233,6 @@
     </div>
   </div>
 </section>
-<ng-template #userListControls let-list>
-  <form class="panel-form" (ngSubmit)="applyUserFilter(list)">
-    <label>
-      {{ 'admin-panel.user-search' | translate }}
-      <input type="search" name="query" [(ngModel)]="list.query" maxlength="255" />
-    </label>
-    <label>
-      {{ 'admin-panel.user-sort' | translate }}
-      <select name="sort" [(ngModel)]="list.sort">
-        <option value="ACCOUNT">{{ 'admin-panel.sort-account' | translate }}</option>
-        <option value="NAME">{{ 'admin-panel.sort-name' | translate }}</option>
-      </select>
-    </label>
-    <button type="submit">{{ 'admin-panel.apply-user-filter' | translate }}</button>
-  </form>
-  <p role="status">
-    @if (list.loading) {
-      {{ 'admin-panel.loading-users' | translate }}
-    } @else {
-      {{ 'admin-panel.user-page' | translate: { page: list.page + 1, pages: list.lastPage + 1, total: list.total } }}
-    }
-  </p>
-  @if (list.lastPage > 0) {
-    <div class="panel-form">
-      <button type="button" [disabled]="list.loading || list.page === 0" (click)="loadUserList(list, list.page - 1)">
-        {{ 'admin-panel.previous-page' | translate }}
-      </button>
-      <button
-        type="button"
-        [disabled]="list.loading || list.page === list.lastPage"
-        (click)="loadUserList(list, list.page + 1)">
-        {{ 'admin-panel.next-page' | translate }}
-      </button>
-    </div>
-  }
-</ng-template>
 <section
   id="admin-panel-theming"
   role="tabpanel"

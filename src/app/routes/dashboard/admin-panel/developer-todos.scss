@@ -11,14 +11,7 @@ fieldset {
   gap: var(--space-control-gap);
 }
 .todo-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-control-gap);
   margin-top: 1rem;
-}
-.todo-filters label {
-  display: grid;
-  gap: 0.25rem;
 }
 button {
   margin: 0.25rem;

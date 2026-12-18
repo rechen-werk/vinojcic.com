@@ -10,6 +10,30 @@
   }
 }
 
+:where(.chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--color-panel-border);
+  border-radius: 999px;
+  background: var(--color-panel-chip);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+
+  &:has(> .button--icon) {
+    padding-inline-end: 0.25rem;
+  }
+
+  > .button--icon {
+    --button-height: 1.5rem;
+    border-radius: 50%;
+  }
+}
+
 html {
   .secondary {
     color: var(--color-text-secondary);

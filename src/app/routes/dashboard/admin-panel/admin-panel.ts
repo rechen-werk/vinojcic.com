@@ -1,5 +1,4 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { NgTemplateOutlet } from '@angular/common';
 import { Component, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
@@ -17,24 +16,31 @@ import { nonBlank } from '../../../forms/validators';
 
 const NARROW_LAYOUT = '(max-width: 48rem)';
 
-interface UserListPage<T> {
-  items: T[];
+interface UserListEntry {
+  name: string;
+  account: string;
+  invited: boolean;
+  roles: string[];
+}
+
+interface UserListPage {
+  items: UserListEntry[];
   total: number;
 }
 
-class UserList<T> {
+interface UserFilter {
+  query: string;
+  sort: 'ACCOUNT' | 'NAME';
+  scope: 'ALL' | 'INVITED' | 'REGISTERED';
+}
+
+class UserList {
   readonly pageSize = 20;
-  items: T[] = [];
+  items: UserListEntry[] = [];
   total = 0;
   page = 0;
-  query = '';
-  sort: 'ACCOUNT' | 'NAME' = 'ACCOUNT';
-  appliedQuery = '';
-  appliedSort: UserList<T>['sort'] = 'ACCOUNT';
   loading = false;
   request?: Subscription;
-
-  constructor(readonly resource: string) {}
 
   get lastPage(): number {
     return Math.max(0, Math.ceil(this.total / this.pageSize) - 1);
@@ -43,24 +49,21 @@ class UserList<T> {
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [
-    FormsModule,
-    ReactiveFormsModule,
-    NgTemplateOutlet,
-    SubmitButton,
-    TranslatePipe,
-    DeveloperTodos,
-    AdminThemes,
-  ],
+  imports: [FormsModule, ReactiveFormsModule, SubmitButton, TranslatePipe, DeveloperTodos, AdminThemes],
   templateUrl: './admin-panel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./admin-panel.scss', './admin-overview.scss'],
 })
 export class AdminPanel {
-  protected readonly users = new UserList<{ name: string; username: string; roles: string[] }>('list');
-  protected readonly invitedUsers = new UserList<{ name: string; email: string }>('list-invited');
+  protected readonly users = new UserList();
   private readonly destroyRef = inject(DestroyRef);
   private readonly forms = inject(FormBuilder).nonNullable;
+  protected readonly userFilter = this.forms.group({
+    query: '',
+    sort: this.forms.control<UserFilter['sort']>('ACCOUNT'),
+    scope: this.forms.control<UserFilter['scope']>('ALL'),
+  });
+  private appliedUserFilter: UserFilter = this.userFilter.getRawValue();
   protected readonly inviteForm = this.forms.group({
     name: ['', [nonBlank, Validators.maxLength(255)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
@@ -82,8 +85,7 @@ export class AdminPanel {
     private notification: NotificationService,
     private translate: TranslateService,
   ) {
-    this.getUsers();
-    this.getInvitedUsers();
+    this.loadUserList();
     this.getRoles();
   }
 
@@ -112,34 +114,30 @@ export class AdminPanel {
     tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   }
 
-  getUsers() {
-    this.loadUserList(this.users, this.users.page);
+  protected applyUserFilter() {
+    const filter = this.userFilter.getRawValue();
+    this.appliedUserFilter = { ...filter, query: filter.query.trim() };
+    this.users.items = [];
+    this.users.page = 0;
+    this.users.total = 0;
+    this.loadUserList();
   }
 
-  getInvitedUsers() {
-    this.loadUserList(this.invitedUsers, this.invitedUsers.page);
-  }
-
-  protected applyUserFilter<T>(list: UserList<T>) {
-    list.appliedQuery = list.query.trim();
-    list.appliedSort = list.sort;
-    this.loadUserList(list, 0);
-  }
-
-  protected loadUserList<T>(list: UserList<T>, page: number) {
+  protected loadUserList(page = this.users.page) {
+    const list = this.users;
     list.request?.unsubscribe();
     list.loading = true;
     list.request = this.http
-      .get<UserListPage<T>>(`${environment.API_BASE_URL}/admin/users/${list.resource}`, {
+      .get<UserListPage>(`${environment.API_BASE_URL}/admin/users`, {
         withCredentials: true,
-        params: { page, size: list.pageSize, query: list.appliedQuery, sort: list.appliedSort },
+        params: { page, size: list.pageSize, ...this.appliedUserFilter },
       })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ items, total }) => {
           list.total = total;
           if (page > list.lastPage) {
-            this.loadUserList(list, list.lastPage);
+            this.loadUserList(list.lastPage);
             return;
           }
           list.page = page;
@@ -171,7 +169,7 @@ export class AdminPanel {
       );
       this.notification.apiSuccess(res);
       this.inviteForm.reset();
-      this.getInvitedUsers();
+      this.loadUserList();
     } catch (err) {
       this.notification.apiError(err);
     }
@@ -196,7 +194,7 @@ export class AdminPanel {
     this.http.delete(`${environment.API_BASE_URL}/admin/roles/${role.name}`, { withCredentials: true }).subscribe({
       next: () => {
         this.getRoles();
-        this.getUsers();
+        this.loadUserList();
       },
       error: (err) => {
         this.notification.apiError(err);
@@ -214,7 +212,7 @@ export class AdminPanel {
       .subscribe({
         next: (res) => {
           this.notification.apiSuccess(res);
-          this.getUsers();
+          this.loadUserList();
         },
         error: (err) => {
           this.notification.apiError(err);
@@ -231,7 +229,7 @@ export class AdminPanel {
       .subscribe({
         next: () => {
           form?.resetForm({ role: '' });
-          this.getUsers();
+          this.loadUserList();
         },
         error: (error) => {
           this.notification.apiError(error, 'admin-panel.assign-role-error');
@@ -244,7 +242,7 @@ export class AdminPanel {
       .post(`${environment.API_BASE_URL}/admin/users/remove-role`, { username, role }, { withCredentials: true })
       .subscribe({
         next: () => {
-          this.getUsers();
+          this.loadUserList();
         },
         error: (err) => {
           this.notification.apiError(err);

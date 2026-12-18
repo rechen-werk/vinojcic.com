@@ -24,21 +24,19 @@ h1 {
 }
 
 .settings-actions {
-  display: flex;
   justify-content: flex-end;
   margin-block-start: 1rem;
 }
 
 .avatar-section,
 .avatar-actions {
-  display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .avatar-section {
+  display: flex;
   flex-direction: column;
 }
 
